@@ -1,6 +1,6 @@
 `timescale 1ps/1ps
 
-module sat_trunc #(
+module trunc_n_sat #(
     parameter NB_IN = 28,
     parameter NBF_IN = 22,
     parameter NB_OUT = 12,

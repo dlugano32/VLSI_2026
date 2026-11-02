@@ -1,63 +1,57 @@
 `timescale 1ps/1ps
 
 module interp_poly
+    import interp_poly_pkg ::*;
     import fir_pkg::*;
-    import interp_poly_pkg::*;
 (
-    input  logic  i_clk,
-    input  logic  i_rst,
-    input  logic  i_valid,
-    input  data_t  i_data,
+    input  logic      i_clk,
+    input  logic      i_rst,
+    input  logic      i_en,
+    input  data_t     i_fill,
+    input  par_din_t  i_data,
 
-    output logic  o_valid,
-    output data_t o_data
+    output logic      o_valid,
+    output par_dout_t o_data
 );
 
-    data_phases_t phase_data;
+    mem_t mem_r;
+    logic input_valid_r;
+    logic valid_r;
+
+    always_ff @(posedge i_clk) begin
+        if(i_rst) begin
+            mem_r         <= '0;
+            input_valid_r <= 1'b0;
+            valid_r       <= 1'b0;
+            o_valid       <= 1'b0;
+        end else begin
+            if(i_en) begin
+                mem_r <= i_data[PAR_IN-1 -: (N_TAPS-1)];
+            end
+            input_valid_r <= i_en;    // Etapa de entrada data
+            valid_r <= input_valid_r; // Etapa de producto
+            o_valid <= valid_r;       // Etapa de arbol de suma
+        end
+    end
+
+    regresor_t regresor;
+
+    assign regresor = {i_data, mem_r};
 
     generate
-        for(genvar ix = 0; ix < L; ix++) begin : gen_phases
-            fir u_fir_phase (
-                .i_clk    (i_clk),
-                .i_rst    (i_rst),
-                .i_en     (i_valid),
-                .i_data   (i_data),
-                .i_coeffs (COEFFS_PHASE[ix]),
-                .o_data   (phase_data[ix])
+        for (genvar ix = 0; ix < PAR_OUT; ix++) begin : FILTERS
+            localparam start_idx = (ix * M) / L;
+            localparam phase_idx = (ix * M) % L;
+
+            fir u_fir (
+                .i_clk(i_clk),
+                .i_rst(i_rst),
+                .i_en(i_en),
+                .i_data(regresor[start_idx +: N_TAPS]),
+                .i_coeffs(COEFFS_PHASE[phase_idx]),
+                .o_data(o_data[ix])
             );
         end
     endgenerate
-
-    logic input_seen;
-    logic phase_output_valid;
-
-    always_ff @(posedge i_clk or posedge i_rst) begin
-        if(i_rst) begin
-            input_seen <= 1'b0;
-        end else if(i_valid) begin
-            input_seen <= 1'b1;
-        end
-    end
-
-    // La primera salida válida ocurre L ciclos despues del primer i_valid
-    assign phase_output_valid = i_valid & input_seen;
-
-    phase_idx_t phase_sel;
-    logic       output_started;
-
-    always_ff @(posedge i_clk or posedge i_rst) begin
-        if(i_rst) begin
-            phase_sel      <= '0;
-            output_started <= 1'b0;
-        end else if(phase_output_valid) begin
-            phase_sel      <= '0;   // Siempre se comienza entregando la fase cero
-            output_started <= 1'b1;
-        end else if(output_started) begin
-            phase_sel <= phase_sel + phase_idx_t'(1);
-        end
-    end
-
-    assign o_valid = output_started;
-    assign o_data  = phase_data[phase_sel];
 
 endmodule

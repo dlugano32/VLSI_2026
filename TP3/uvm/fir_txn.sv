@@ -1,12 +1,6 @@
 class fir_txn;
-    import fir_pkg::*;
+    typedef enum { SEND_BLOCK, IDLE, STOP } op_t;
 
-    typedef enum {
-        SEND_SAMPLE,
-        IDLE,
-        STOP
-    } op_t;
-
-    rand op_t op;
-    rand data_t data;
+    rand op_t      op;
+    rand par_din_t data = '0;
 endclass

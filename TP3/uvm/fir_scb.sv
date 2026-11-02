@@ -1,5 +1,4 @@
 class fir_scb;
-    import fir_pkg::*;
 
     mailbox #(data_t) mon2scb;
 
@@ -12,7 +11,7 @@ class fir_scb;
 
     function new(mailbox #(data_t) mon2scb);
         this.mon2scb = mon2scb;
-        reference_file = "uvm/vectors/expected_q1_11.hex";
+        reference_file = "model/vectors/expected_q1_11.hex";
     endfunction
 
     task load_reference();

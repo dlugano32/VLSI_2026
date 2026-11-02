@@ -56,3 +56,7 @@
 
 docs/*
 Obsidian_Vault/*
+
+# Template de sintesis del TP3
+!TP3/syn/syn.tcl
+!TP3/syn/fir.sdc

@@ -32,9 +32,12 @@ class fir_env;
 
         wait (drv.done && scb.done);
 
-        if (scb.error_count != 0)
-            $fatal(1, "Interpolator regression failed with %0d mismatches", scb.error_count);
+        if (mon2scb.num() != 0)
+            $fatal(1, "El DUT produjo muestras adicionales despues de las %0d esperadas", N_EXPECTED);
 
-        $display("Interpolator regression PASS: %0d outputs matched", scb.checked_count);
+        if (scb.error_count != 0)
+            $fatal(1, "Resampler regression failed with %0d mismatches", scb.error_count);
+
+        $display("Resampler regression PASS: %0d outputs matched", scb.checked_count);
     endtask
 endclass

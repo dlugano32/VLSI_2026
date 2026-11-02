@@ -1,6 +1,6 @@
 package fir_pkg;
 
-    localparam int N_TAPS = 16;
+    localparam int N_TAPS = 64;
     
     localparam int NB_DATA  = 12;
     localparam int NBF_DATA = 11;

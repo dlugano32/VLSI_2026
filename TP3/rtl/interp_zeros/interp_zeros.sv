@@ -1,44 +1,67 @@
 `timescale 1ps/1ps
 
 module interp_zeros
-    import interp_zeros_pkg::*;
+    import interp_zeros_pkg ::*;
     import fir_pkg::*;
 (
-    input  logic  i_clk,
-    input  logic  i_rst,
-    input  logic  i_valid,
-    input  data_t  i_data,
+    input  logic     i_clk,
+    input  logic     i_rst,
+    input  logic     i_en,
+    input  data_t    i_fill,
+    input  par_din_t i_data,
 
-    output logic  o_valid,
-    output data_t o_data
+    output logic     o_valid,
+    output par_dout_t o_data
 );
 
-    data_t data_in;
+    mem_t mem_r;
+    interp_din_t interp_data;
+    logic input_valid_r;
+    logic valid_r;
 
-    // i_valid vale uno cada L ciclos. En los restantes ciclos se inserta
-    // explicitamente un cero, pero el FIR continua avanzando a L*f_s.
-    assign data_in = i_valid ? i_data : data_t'(0);
-
-    fir u_fir (
-        .i_clk    (i_clk),
-        .i_rst    (i_rst),
-        .i_en     (1'b1),
-        .i_data   (data_in),
-        .i_coeffs (COEFFS),
-        .o_data   (o_data)
-    );
-
-    // El FIR registra su salida un ciclo despues de aceptar el primer dato.
-    // Desde ese momento hay una salida valida en cada ciclo.
-    logic input_seen;
-
-    always_ff @(posedge i_clk or posedge i_rst) begin
-        if (i_rst) begin
-            input_seen <= 1'b0;
-            o_valid    <= 1'b0;
+    always_ff @(posedge i_clk) begin
+        if(i_rst) begin
+            mem_r         <= '0;
+            input_valid_r <= 1'b0;
+            valid_r       <= 1'b0;
+            o_valid       <= 1'b0;
         end else begin
-            input_seen <= input_seen | i_valid;
-            o_valid    <= input_seen;
+            if(i_en) begin
+                mem_r <= interp_data[PAR_IN*L-1 -: (N_TAPS-1)];
+            end
+            input_valid_r <= i_en;    // Etapa de entrada data
+            valid_r <= input_valid_r; // Etapa de producto
+            o_valid <= valid_r;       // Etapa de arbol de suma
         end
     end
+
+    generate
+        for(genvar ix=0; ix<PAR_IN*L; ix++) begin
+            if(ix % L == 0)
+                assign interp_data[ix] = i_data[ix/L];
+            else
+                assign interp_data[ix] = i_fill;
+        end
+    endgenerate
+
+    regresor_t regresor;
+
+    assign regresor = {interp_data, mem_r};
+
+    generate
+        for (genvar ix = 0; ix < PAR_OUT; ix++) begin : FILTERS
+            localparam start_idx = ix * M;
+
+            fir u_fir (
+                .i_clk(i_clk),
+                .i_rst(i_rst),
+                .i_en(i_en),
+                .i_data(regresor[start_idx +: N_TAPS]),
+                .i_coeffs(COEFFS),
+                .o_data(o_data[ix])
+            );
+        end
+    endgenerate
+
+
 endmodule

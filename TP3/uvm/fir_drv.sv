@@ -14,6 +14,7 @@ class fir_drv;
         vif.i_rst           = 1'b1;
         vif.cb_drv.i_valid <= 1'b0;
         vif.cb_drv.i_data  <= '0;
+        vif.cb_drv.i_fill  <= '0;
 
         repeat (cycles) @(vif.cb_drv);
         vif.i_rst = 1'b0;
@@ -23,14 +24,14 @@ class fir_drv;
         @(vif.cb_drv);
 
         case (txn.op)
-            fir_txn::SEND_SAMPLE: begin
+            fir_txn::SEND_BLOCK: begin
                 vif.cb_drv.i_valid <= 1'b1;
                 vif.cb_drv.i_data  <= txn.data;
             end
 
             fir_txn::IDLE: begin
                 vif.cb_drv.i_valid <= 1'b0;
-                vif.cb_drv.i_data  <= '0;
+                vif.cb_drv.i_data  <= txn.data;
             end
 
             fir_txn::STOP: begin

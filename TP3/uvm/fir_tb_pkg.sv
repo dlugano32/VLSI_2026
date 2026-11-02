@@ -1,11 +1,12 @@
 package fir_tb_pkg;
 
     import fir_pkg::*;
+    import interp_zeros_pkg::*;
 
-    localparam int INTERPOLATION      = 4;
-    localparam int N_INPUTS           = 2000;
-    localparam int N_EXPECTED         = 8015;
-    localparam int FLUSH_SAMPLES      = 5;
+    localparam int N_INPUTS      = 2070;
+    localparam int N_EXPECTED    = N_INPUTS*L/M;
+    localparam int N_BLOCKS      = N_INPUTS/PAR_IN;
+    localparam int DRAIN_CYCLES  = 4;
 
     `include "fir_txn.sv"
     `include "fir_drv.sv"

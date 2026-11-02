@@ -1,5 +1,4 @@
 class fir_mon;
-    import fir_pkg::*;
 
     virtual fir_if.MON vif;
     mailbox #(data_t) mon2scb;
@@ -16,8 +15,11 @@ class fir_mon;
             @(vif.cb_mon);
 
             if (!vif.cb_mon.i_rst && (vif.cb_mon.o_valid === 1'b1)) begin
-                sample = vif.cb_mon.o_data;
-                mon2scb.put(sample);
+                // Indice 0 es la muestra mas antigua del bloque de salida.
+                for (int ix = 0; ix < PAR_OUT; ix++) begin
+                    sample = vif.cb_mon.o_data[ix];
+                    mon2scb.put(sample);
+                end
             end
         end
     endtask
