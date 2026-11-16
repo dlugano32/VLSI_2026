@@ -18,25 +18,26 @@ module interp_poly
     logic input_valid_r;
     logic valid_r;
 
+    regresor_t regresor_r;
+
     always_ff @(posedge i_clk) begin
         if(i_rst) begin
             mem_r         <= '0;
+            regresor_r    <= '0;
+
             input_valid_r <= 1'b0;
             valid_r       <= 1'b0;
             o_valid       <= 1'b0;
         end else begin
             if(i_en) begin
                 mem_r <= i_data[PAR_IN-1 -: (N_TAPS-1)];
+                regresor_r <= {i_data, mem_r};
             end
             input_valid_r <= i_en;    // Etapa de entrada data
             valid_r <= input_valid_r; // Etapa de producto
             o_valid <= valid_r;       // Etapa de arbol de suma
         end
     end
-
-    regresor_t regresor;
-
-    assign regresor = {i_data, mem_r};
 
     generate
         for (genvar ix = 0; ix < PAR_OUT; ix++) begin : FILTERS
@@ -47,7 +48,7 @@ module interp_poly
                 .i_clk(i_clk),
                 .i_rst(i_rst),
                 .i_en(i_en),
-                .i_data(regresor[start_idx +: N_TAPS]),
+                .i_data(regresor_r[start_idx +: N_TAPS]),
                 .i_coeffs(COEFFS_PHASE[phase_idx]),
                 .o_data(o_data[ix])
             );

@@ -18,9 +18,9 @@ from utils.fixed_point import FixedPoint, FixedPointFormat
 # Equivalentes a los parameter/localparam del RTL.
 L = 4
 M = 3
-N = 64
-PIN = 90
-POUT = 120
+N = 32
+PIN = 30
+POUT = 40
 DATA_FORMAT = FixedPointFormat(12, 11)
 COEFF_FORMAT = FixedPointFormat(12, 11)
 
@@ -140,7 +140,7 @@ def interp_poly(samples, h, history=None):
 
 
 def verify_blocks(samples, h, expected):
-    """Ejercicio 1a: bloques de 90 deben dar lo mismo que la secuencia completa."""
+    """Ejercicio 1a: bloques de 30 deben dar lo mismo que la secuencia completa."""
     for resampler in (interp_zeros, interp_poly):
         history = None
         for start in range(0, len(samples), PIN):

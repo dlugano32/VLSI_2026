@@ -12,7 +12,6 @@ module fir
     output data_t      o_data
 );
 
-    data_bus_t  data_r;
     logic input_valid_r;
     logic valid_r;
 
@@ -22,21 +21,17 @@ module fir
     //! Primera etapa: registrar la ventana completa.
     always_ff @(posedge i_clk) begin
         if(i_rst) begin
-            data_r        <= '0;
             input_valid_r <= 1'b0;
         end else begin
             input_valid_r <= i_en;
-            if(i_en) begin
-                data_r <= i_data;
-            end
         end
     end
 
-    //! La ventana llega en orden temporal: data_r[0] es la mas antigua.
+    //! La ventana llega en orden temporal: i_data[0] es la mas antigua.
     //! El tap ix usa x[n-ix]: i_coeffs[0] multiplica la mas reciente.
     generate
         for(genvar ix = 0; ix < N_TAPS; ix++) begin
-            assign pp[ix] = data_r[N_TAPS-1-ix] * i_coeffs[ix];
+            assign pp[ix] = i_data[N_TAPS-1-ix] * i_coeffs[ix];
         end
     endgenerate
 

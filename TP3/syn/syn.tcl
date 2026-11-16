@@ -131,10 +131,10 @@ compile_fusion
 current_scenario func_slow
 report_units > $OUT_DIR/units.rpt
 report_scenarios > $OUT_DIR/scenarios.rpt
-report_timing -delay_type max -max_paths 20 -significant_digits 3 > $OUT_DIR/timing.rpt
+report_timing -delay_type max -max_paths 20 -significant_digits 6 > $OUT_DIR/timing.rpt
 report_area > $OUT_DIR/area.rpt
 report_power > $OUT_DIR/power.rpt
-report_qor > $OUT_DIR/qor.rpt
+report_qor -significant_digits 6 > $OUT_DIR/qor.rpt
 report_clock_gating > $OUT_DIR/cg.rpt
 report_threshold_voltage_groups > $OUT_DIR/vt_groups.rpt
 report_pvt > $OUT_DIR/pvt_slow.rpt
