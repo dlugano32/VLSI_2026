@@ -12,20 +12,10 @@ module fir
     output data_t      o_data
 );
 
-    logic input_valid_r;
     logic valid_r;
 
     prod_bus_t pp;
     prod_bus_t pp_r;
-
-    //! Primera etapa: registrar la ventana completa.
-    always_ff @(posedge i_clk) begin
-        if(i_rst) begin
-            input_valid_r <= 1'b0;
-        end else begin
-            input_valid_r <= i_en;
-        end
-    end
 
     //! La ventana llega en orden temporal: i_data[0] es la mas antigua.
     //! El tap ix usa x[n-ix]: i_coeffs[0] multiplica la mas reciente.
@@ -36,14 +26,14 @@ module fir
     endgenerate
 
 
-    //! Segunda etapa: avanzar los productos del bloque capturado el ciclo anterior.
+    //! Primera etapa: registrar los productos de la ventana valida.
     always_ff @(posedge i_clk) begin
         if(i_rst) begin
             pp_r    <= '0;
             valid_r <= 1'b0;
         end else begin
-            valid_r <= input_valid_r;
-            if(input_valid_r) begin
+            valid_r <= i_en;
+            if(i_en) begin
                 pp_r <= pp;
             end
         end
@@ -72,7 +62,7 @@ module fir
         .o_data(data_out)
     );
 
-    //! Tercera etapa: registrar la salida cuando los productos son validos.
+    //! Segunda etapa: registrar la salida cuando los productos son validos.
     always_ff @(posedge i_clk) begin
         if(i_rst) begin
             o_data <= '0;

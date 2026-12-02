@@ -1,18 +1,26 @@
 `timescale 1ps/1ps
 
 module fir_tb;
-    import fir_pkg::*;
-    import interp_zeros_pkg::*;
     import fir_tb_pkg::*;
 
-    localparam time CLK_PERIOD = 10ns;
+    localparam time CLK_PERIOD = 1.5ns;
     logic clk = 1'b0;
     always #(CLK_PERIOD/2) clk = ~clk;
 
     fir_if vif(clk);
 
+    interp_zeros_top u_interp_zeros (
+        .i_clk   (clk),
+        .i_rst   (vif.i_rst),
+        .i_en    (vif.i_valid),
+        .i_fill  (vif.i_fill),
+        .i_data  (vif.i_data),
+        .o_valid (vif.o_valid),
+        .o_data  (vif.o_data)
+    );
+    
     /*
-    interp_zeros u_interp_zeros (
+    interp_poly_top u_interp_poly (
         .i_clk   (clk),
         .i_rst   (vif.i_rst),
         .i_en    (vif.i_valid),
@@ -22,17 +30,7 @@ module fir_tb;
         .o_data  (vif.o_data)
     );
     */
-
-    interp_poly u_interp_poly (
-        .i_clk   (clk),
-        .i_rst   (vif.i_rst),
-        .i_en    (vif.i_valid),
-        .i_fill  (vif.i_fill),
-        .i_data  (vif.i_data),
-        .o_valid (vif.o_valid),
-        .o_data  (vif.o_data)
-    );
-
+    
     fir_program u_tb (.vif(vif), .clk(clk));
 
     //! El fsdb genera las waves de GLS con los SDF
@@ -43,6 +41,12 @@ module fir_tb;
 
     // Solo en el testbench de GLS: anotar los retardos del SDF
     initial $sdf_annotate("syn/outputs/interp_zeros.sdf", u_interp_zeros, , , "MAXIMUM");
+
+    //! Waveform generation
+    initial begin
+        $dumpfile("sim/waves/interp_zeros.vcd");
+        $dumpvars(0, fir_tb);
+    end
 
     // Un archivo faltante o una salida que nunca llega no debe colgar simv.
     initial begin

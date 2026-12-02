@@ -37,6 +37,7 @@
 !*.pdf
 !*.svg
 !*.txt
+!*.rpt
 !*.mem
 !*.hex
 !*.f
