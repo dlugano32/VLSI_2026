@@ -47,7 +47,7 @@ module interp_poly
             fir u_fir (
                 .i_clk(i_clk),
                 .i_rst(i_rst),
-                .i_en(input_valid_r),
+                .i_en(i_en),
                 .i_data(regresor_r[start_idx +: N_TAPS]),
                 .i_coeffs(COEFFS_PHASE[phase_idx]),
                 .o_data(o_data[ix])

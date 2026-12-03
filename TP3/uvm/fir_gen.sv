@@ -10,11 +10,11 @@ class fir_gen;
         gapped = 1'b0;
 
         if (gapped)
-            stimulus_file = "model/vectors/stimulus_gapped_q1_11.hex";
+            stimulus_file = "uvm/vectors/stimulus_gapped_q1_11.hex";
         else
-            stimulus_file = "model/vectors/stimulus_q1_11.hex";
-        
-        valid_file = "model/vectors/stimulus_gapped_valid.txt";
+            stimulus_file = "uvm/vectors/stimulus_q1_11.hex";
+            
+        valid_file = "uvm/vectors/stimulus_gapped_valid.txt";
     endfunction
 
     task run();
