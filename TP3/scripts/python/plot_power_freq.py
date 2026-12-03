@@ -3,7 +3,7 @@
 Lee los power_<T>ns.rpt de PrimeTime PX (una GLS por periodo) y grafica
 switching, internal y leakage contra f para ambas arquitecturas.
 
-Uso (desde TP3/):  python3 scripts/plot_power_freq.py
+Uso (desde TP3/):  python3 scripts/python/plot_power_freq.py
 """
 from pathlib import Path
 import sys

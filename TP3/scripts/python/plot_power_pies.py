@@ -4,14 +4,14 @@ Lee power.rpt de cada arquitectura y arma una figura 2x2:
 fila 1 = potencia por grupo, fila 2 = potencia por componente;
 columna izquierda = insercion de ceros, derecha = polifasica.
 
-Uso (desde TP3/):  python3 scripts/plot_power_pies.py
+Uso (desde TP3/):  python3 scripts/python/plot_power_pies.py
 """
 from pathlib import Path
 import re
 
 import matplotlib.pyplot as plt
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]   # TP3/
 ARCHS = {
     "Inserción de ceros": ROOT / "reports/ej1/interp_zeros/power/power_baseline.rpt",
     "Polifásica": ROOT / "reports/ej1/interp_poly/power/power_baseline.rpt",

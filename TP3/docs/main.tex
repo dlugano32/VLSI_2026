@@ -1240,4 +1240,431 @@ relevante. Esta componente se consume aunque el circuito no procese datos, por l
 que en aplicaciones con baja actividad o largos períodos en reposo puede pasar a
 dominar el consumo.
 
+\subsection{Reloj sin datos}
+\label{sec:ej2-idle}
+
+Para medir el consumo que no está asociado al procesamiento de datos, se simuló
+cada arquitectura con el reloj activo a 1.5 ns, \texttt{i\_valid} en cero y la
+entrada fija en cero. Para ello se utilizó un testbench nuevo que aplica el reset 
+y luego mantiene las entradas quietas durante 1000 ciclos. El análisis de
+potencia se realizó con el mismo netlist y en el mismo corner que el caso base.
+La Tabla~\ref{tab:idle} compara ambos casos.
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia por grupo con datos (caso base) y sin datos, a 1.5 ns en
+    \texttt{ss0p72v125c}.}
+    \label{tab:idle}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Inserción de ceros}} &
+          \multicolumn{2}{c}{\textbf{Polifásica}} \\
+        \cmidrule(lr){2-3}\cmidrule(l){4-5}
+        \textbf{Grupo} & Base [mW] & Sin datos [mW] & Base [mW] & Sin datos [mW] \\
+        \midrule
+        Red de clock    & 4.983 & 4.976  & 4.479 & 4.470  \\
+        Registros       & 18.83 & 0.011 & 18.92 & 0.006 \\
+        Combinacional   & 66.44 & 0.156 & 56.32 & 0.049 \\
+        \midrule
+        Total           & 90.25 & 5.142  & 79.72 & 4.525  \\
+        \quad Dinámica  & 90.11 & 5.000  & 79.69 & 4.491  \\
+        \quad Leakage   & 0.148 & 0.142  & 0.034 & 0.034  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Sin datos, el consumo cae a 5.14 mW en \textit{zeros} y a 4.53 mW en
+\textit{poly}, es decir, alrededor del 5.7\,\% de la potencia del caso base en
+ambas arquitecturas. Casi toda esa potencia corresponde a la red de clock, que
+consume casi lo mismo con y sin datos. Esto es esperable, ya que el reloj conmuta 
+en cada ciclo independientemente de los datos, y su consumo es la potencia interna 
+de los pines de clock de los flip-flops. Los registros, en cambio, no tienen potencia 
+dinámica propia en este caso, ya que con \texttt{i\_valid} en cero y la entrada quieta, 
+sus salidas no cambian y solo aportan leakage. La lógica combinacional tampoco 
+conmuta, y su consumo residual es casi todo leakage.
+
+Respondiendo a la pregunta de la consigna, sin procesar información útil el
+reloj y los registros consumen 5.00 mW de potencia dinámica en \textit{zeros} y
+4.49 mW en \textit{poly}. Esto equivale al 5.6\,\% de la potencia dinámica del
+caso base en ambas arquitecturas, y el 99.5\,\% de ese consumo corresponde a la
+red de clock. Con el estímulo utilizado, en el que todos los ciclos tienen un
+bloque válido, esta fracción es pequeña. Sin embargo, se trata de un consumo
+fijo que se paga en cada ciclo, haya o no datos. Si solo una fracción de los
+ciclos contiene bloques válidos, la potencia dinámica útil se reduce en esa
+proporción mientras que la del reloj se mantiene, por lo que su peso relativo
+crece. Esto motiva el uso de clock gating en el Ejercicio 5, que detiene el
+reloj de los registros cuando no hay datos para procesar.
+
+\section{Ejercicio 3: glitches}
+\label{sec:ej3}
+
+En este ejercicio se busca cuantificar la potencia asociada a los glitches en cada
+arquitectura y explicar su origen a partir de los retardos del circuito. Como se
+mencionó en el marco teórico, un glitch es una transición espuria que se produce
+cuando las señales que convergen en una compuerta llegan en instantes distintos.
+Estas transiciones no modifican el resultado final de cada ciclo, pero cargan y
+descargan capacidades y, por lo tanto, consumen potencia.
+
+\subsection{Estimación de la potencia de glitch}
+\label{sec:ej3-potencia}
+
+Para estimar la potencia de glitch de cada arquitectura se compararon dos SAIF del
+mismo netlist con el mismo estímulo. El primero es el del caso base, obtenido de
+la GLS con los retardos del SDF. El segundo proviene de una GLS funcional,
+compilada con \texttt{+define+FUNCTIONAL}. Con esta definición, los modelos de
+celda de la librería se compilan sin sus bloques \texttt{specify}, por lo que
+cada celda conserva solo su función lógica, sin retardos ni chequeos de timing, y
+no se anota el SDF. En esta simulación todas las nets pasan directamente a su
+valor final en cada flanco, de modo que el SAIF registra únicamente las
+transiciones necesarias. Ambos SAIF se analizaron en PrimeTime PX en las
+condiciones del caso base (1.5 ns, \texttt{ss0p72v125c}), con el 100\,\% de las
+nets anotadas. La diferencia de potencia dinámica entre ambos análisis es la
+estimación de la potencia de glitch. La Tabla~\ref{tab:glitch} resume los
+resultados.
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia con actividad de GLS con SDF y de GLS funcional, a 1.5 ns
+    en \texttt{ss0p72v125c}. La columna Glitch es la diferencia entre ambas.}
+    \label{tab:glitch}
+    \begin{tabular}{@{}llrrrr@{}}
+        \toprule
+        \textbf{Arquitectura} & \textbf{Magnitud} & \textbf{Con SDF} &
+        \textbf{Funcional} & \textbf{Glitch} & \textbf{Glitch [\%]} \\
+        \midrule
+        Inserción de ceros & Switching [mW]     & 71.70 & 45.60 & 26.10 & 36.4 \\
+                           & Internal [mW]      & 18.41 & 11.55 & 6.86  & 37.3 \\
+                           & Dinámica [mW]      & 90.11 & 57.15 & 32.96 & 36.6 \\
+                           & Leakage [$\mu$W]   & 147.7 & 147.9 & --    & --   \\
+        \cmidrule(l){2-6}
+                           & Red de clock [mW]  & 4.983 & 4.983 & 0     & 0    \\
+                           & Registros [mW]     & 18.83 & 17.59 & 1.24  & 6.6  \\
+                           & Combinacional [mW] & 66.44 & 34.72 & 31.72 & 47.7 \\
+        \midrule
+        Polifásica         & Switching [mW]     & 64.60 & 44.60 & 20.00 & 31.0 \\
+                           & Internal [mW]      & 15.09 & 10.25 & 4.83  & 32.0 \\
+                           & Dinámica [mW]      & 79.69 & 54.85 & 24.83 & 31.2 \\
+                           & Leakage [$\mu$W]   & 34.39 & 34.39 & --    & --   \\
+        \cmidrule(l){2-6}
+                           & Red de clock [mW]  & 4.479 & 4.479 & 0     & 0    \\
+                           & Registros [mW]     & 18.92 & 17.94 & 0.99  & 5.2  \\
+                           & Combinacional [mW] & 56.32 & 32.47 & 23.85 & 42.3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En ambas arquitecturas una fracción importante del consumo dinámico corresponde
+a glitches: 32.96 mW (36.6\,\%) en \textit{zeros} y 24.83 mW (31.2\,\%) en
+\textit{poly}. Es decir, alrededor de un tercio de la potencia dinámica se debe a
+transiciones que no aportan al resultado. En los dos casos, el switching y la
+potencia interna se reducen en proporciones similares, ya que cada transición
+espuria carga las capacidades de las nets y, a la vez, disipa energía dentro de
+las celdas que conmutan.
+
+El desglose por grupo permite ubicar dónde se producen los glitches, y el
+comportamiento es el mismo en ambas arquitecturas. La red de clock consume
+exactamente lo mismo con y sin retardos, como es de esperar, ya que el reloj
+tiene una única transición por flanco. En los registros, el switching tampoco
+cambia, porque sus salidas conmutan una sola vez por ciclo. Casi toda la potencia 
+de glitch se concentra en la lógica combinacional, donde representa el 47.7\,\% del 
+consumo en \textit{zeros} y el 42.3\,\% en \textit{poly}. Allí se encuentran los
+multiplicadores y los árboles de suma, donde convergen caminos de profundidades
+muy distintas.
+
+La arquitectura directa glitchea más, tanto en valor absoluto (un 33\,\% más de
+potencia de glitch) como en proporción. Esto es consistente con el tamaño de sus
+árboles de suma, donde cada salida de \textit{zeros} suma 32 productos, mientras que en
+\textit{poly} se suman 8. Un árbol más profundo acumula más diferencias entre los
+tiempos de llegada de sus entradas y, por lo tanto, más transiciones espurias
+antes de que la salida se estabilice.
+
+Este resultado cambia la lectura de la comparación entre arquitecturas. Sin
+glitches, la potencia dinámica de ambas difiere solo un 4.0\,\% (57.15 mW frente
+a 54.85 mW), mientras que con retardos la diferencia es del 11.6\,\% (90.11 mW
+frente a 79.69 mW). De los 10.42 mW de ahorro dinámico de la polifásica, 8.13 mW
+(78\,\%) corresponden a la menor potencia de glitch. Por lo tanto, la mayor parte
+de la ventaja de \textit{poly} no proviene de calcular menos productos, ya que los
+productos del relleno casi no conmutan, sino de que su estructura genera menos
+glitches.
+
+\subsection{Conteo de glitches por net}
+\label{sec:ej3-conteo}
+
+La consigna propone contar los glitches de cada net con el campo \texttt{IG} del
+SAIF. Sin embargo, en los SAIF generados con \texttt{fsdb2saif} este campo vale
+cero en todas las nets, porque el FSDB registra los cambios de valor pero no los
+clasifica como glitches. Por este motivo, la cantidad de glitches se estimó
+comparando el campo \texttt{TC} (cantidad de transiciones) de cada net entre el
+SAIF con SDF y el funcional. En la simulación funcional, cada net cambia como
+máximo una vez por ciclo, de modo que la diferencia
+$\Delta TC=TC_{\mathrm{SDF}}-TC_{\mathrm{func}}$ es la cantidad de transiciones
+espurias de la net. Como en cada ciclo la net comienza y termina con el mismo
+valor en ambas simulaciones, cada glitch (un pulso espurio completo) aporta dos
+transiciones. Se verificó que $\Delta TC$ es par en todas las nets de ambas
+arquitecturas, por lo que la cantidad de glitches de cada net es
+$\Delta TC/2$. Para automatizar el análisis se escribieron dos scripts:
+\texttt{saif\_glitches.py}, que calcula $\Delta TC$ para todas las nets del DUT, y \texttt{netlist\_locate.py}, que ubica
+cada net en el netlist a partir de la celda que la maneja, sus cargas y los
+primeros registros a los que llega. La Tabla~\ref{tab:glitch-conteo} resume el
+conteo total.
+
+\begin{table}[H]
+    \centering
+    \caption{Transiciones totales de las nets del DUT con SDF y funcionales, y
+    cantidad total de glitches, en toda la simulación (79 ciclos).}
+    \label{tab:glitch-conteo}
+    \begin{tabular}{@{}lrrrrr@{}}
+        \toprule
+        \textbf{Arquitectura} & $\sum TC_{\mathrm{SDF}}$ & $\sum TC_{\mathrm{func}}$ &
+        $\sum\Delta TC$ & \textbf{Espurias [\%]} & \textbf{Glitches} \\
+        \midrule
+        Inserción de ceros & 2\,836\,872 & 1\,482\,922 & 1\,353\,950 & 47.7 & 676\,975 \\
+        Polifásica         & 2\,636\,007 & 1\,448\,405 & 1\,187\,602 & 45.1 & 593\,801 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En ambas arquitecturas, casi la mitad de las transiciones de la simulación con
+retardos son espurias, en concordancia con la potencia de glitch de la
+Sección~\ref{sec:ej3-potencia}. La directa presenta un 14\,\% más de glitches
+que la polifásica. La Tabla~\ref{tab:glitch-top} muestra las diez nets con más
+glitches de cada arquitectura y su ubicación en el
+netlist.
+
+\begin{table}[H]
+    \centering
+    \caption{Las diez nets con más glitches ($\Delta TC/2$). En las nets marcadas con
+    $^{*}$, el registro indicado está una compuerta más adelante; en el resto, la
+    net es directamente su entrada D.}
+    \label{tab:glitch-top}
+    \small
+    \begin{tabular}{@{}rlrl@{}}
+        \toprule
+        & \textbf{Net} & \textbf{Glitches} & \textbf{Registro alcanzado} \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Inserción de ceros}} \\
+        1  & \texttt{SEQMAP\_NET\_153992} & 211 & \path{FILTERS[10].u_fir/o_data_reg[10]} \\
+        2  & \texttt{SEQMAP\_NET\_154032} & 208 & \path{FILTERS[10].u_fir/o_data_reg[0]} \\
+        3  & \texttt{SEQMAP\_NET\_153756} & 204 & \path{FILTERS[5].u_fir/o_data_reg[9]} \\
+        4  & \texttt{SEQMAP\_NET\_154020} & 204 & \path{FILTERS[10].u_fir/o_data_reg[3]} \\
+        5  & \texttt{SEQMAP\_NET\_154236} & 199 & \path{FILTERS[15].u_fir/o_data_reg[9]} \\
+        6  & \texttt{SEQMAP\_NET\_153760} & 197 & \path{FILTERS[5].u_fir/o_data_reg[8]} \\
+        7  & \texttt{SEQMAP\_NET\_153752} & 197 & \path{FILTERS[5].u_fir/o_data_reg[10]} \\
+        8  & \texttt{SEQMAP\_NET\_153780} & 194 & \path{FILTERS[5].u_fir/o_data_reg[3]} \\
+        9  & \texttt{SEQMAP\_NET\_154224} & 189 & \path{FILTERS[14].u_fir/o_data_reg[0]} \\
+        10 & \texttt{SEQMAP\_NET\_154184} & 189 & \path{FILTERS[14].u_fir/o_data_reg[10]} \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Polifásica}} \\
+        1  & \texttt{SEQMAP\_NET\_111626} & 98  & \path{FILTERS[26].u_fir/pp_r_reg[2][11]} \\
+        2  & \texttt{N16631}$^{*}$        & 97  & \path{FILTERS[34].u_fir/pp_r_reg[2][10]} \\
+        3  & \texttt{N17293}$^{*}$        & 97  & \path{FILTERS[38].u_fir/pp_r_reg[4][14]} \\
+        4  & \texttt{SEQMAP\_NET\_115374} & 96  & \path{FILTERS[34].u_fir/pp_r_reg[2][10]} \\
+        5  & \texttt{SEQMAP\_NET\_115666} & 95  & \path{FILTERS[35].u_fir/pp_r_reg[5][10]} \\
+        6  & \texttt{SEQMAP\_NET\_102718} & 95  & \path{FILTERS[6].u_fir/pp_r_reg[2][13]} \\
+        7  & \texttt{N15754}$^{*}$        & 95  & \path{FILTERS[30].u_fir/pp_r_reg[2][10]} \\
+        8  & \texttt{N16788}$^{*}$        & 95  & \path{FILTERS[35].u_fir/pp_r_reg[5][10]} \\
+        9  & \texttt{SEQMAP\_NET\_100774} & 94  & \path{FILTERS[2].u_fir/pp_r_reg[2][11]} \\
+        10 & \texttt{SEQMAP\_NET\_110106} & 94  & \path{FILTERS[23].u_fir/pp_r_reg[3][12]} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En \textit{zeros}, las diez nets son entradas D de los registros de salida
+\texttt{o\_data\_reg} de distintos filtros, es decir, se ubican al final del árbol de sumas de 32 productos,
+después de la lógica de saturación de \texttt{trunc\_n\_sat}. Esta ubicación es la
+esperada, los glitches se generan y se acumulan a lo largo del árbol, porque cada
+sumador recibe entradas que llegan en tiempos distintos y propaga a su salida
+cada cambio intermedio. Las nets más activas acumulan alrededor de 200 glitches
+en 79 ciclos, es decir, unos 2.5 por ciclo.
+
+En \textit{poly}, en cambio, las nets con más glitches son las entradas de los
+registros de productos \texttt{pp\_r\_reg}, o las nets inmediatamente anteriores, y
+corresponden a los bits intermedios y altos de los productos (bits 10 a 14). Es
+decir, en la polifásica la mayor actividad espuria se concentra a la salida de
+los multiplicadores por coeficiente constante, que se implementan como redes de
+sumas y desplazamientos en las que los acarreos se propagan hacia los bits más
+significativos. Como cada salida suma solo 8 productos, el árbol de sumas es
+poco profundo y deja de ser la principal fuente de glitches. Esto es consistente
+con el camino crítico observado en la Sección~\ref{sec:barrido-timing}, que en
+\textit{poly} termina en los registros de productos. Además, las nets más
+activas de \textit{poly} tienen menos de la mitad de glitches que las de
+\textit{zeros} (alrededor de 95 frente a 200).
+
+\subsection{Visualización de glitches}
+\label{sec:ej3-ondas}
+
+Para observar los glitches directamente, se abrieron en Verdi los FSDB de
+\textit{poly} y se graficó la net con más transiciones espurias,
+\texttt{SEQMAP\_NET\_111626}, que es la entrada D del registro de producto
+\path{FILTERS[26].u_fir/pp_r_reg[2][11]}. La Figura~\ref{fig:glitch-ondas}
+muestra la misma ventana de tiempo, de aproximadamente siete ciclos, en la GLS con
+SDF y en la GLS funcional.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{seqmap_net_111626_glitch_crop.png}\\[2mm]
+    \includegraphics[width=\linewidth]{seqmap_net_111626_func_crop.png}
+    \caption{Net \texttt{SEQMAP\_NET\_111626} de \textit{poly} entre 53 ns y
+    64 ns. Arriba: GLS con SDF. Abajo: GLS funcional.}
+    \label{fig:glitch-ondas}
+\end{figure}
+
+En la simulación funcional, la net cambia solo en algunos flancos de clock, y lo
+hace una única vez. En la simulación con SDF, en cambio, después de cada flanco
+aparece una ráfaga de pulsos angostos antes de que la net alcance su valor
+final. Estas ráfagas comienzan alrededor de 0.4 ns después del flanco y se
+extienden hasta unos 0.75 ns, mientras las distintas contribuciones del producto
+llegan a la compuerta con retardos diferentes. Además, aparecen incluso en
+ciclos en los que el valor final de la net no cambia, que en la simulación
+funcional no presentan ninguna transición. En todos los casos la net se
+estabiliza antes del siguiente flanco, por lo que estos glitches no afectan la
+funcionalidad, pero sí consumen potencia.
+
+
+\section{Ejercicio 4: data gating}
+\label{sec:ej4}
+
+El data gating consiste en evitar que conmute la lógica cuyo resultado no se
+utiliza. Si las entradas de un bloque combinacional permanecen quietas, ninguna
+de sus nets internas cambia y el bloque deja de consumir potencia dinámica,
+aunque sigue consumiendo leakage. En este ejercicio se analiza primero cómo
+aparece este efecto de forma implícita en la arquitectura de inserción de ceros
+y luego se evalúan técnicas para aplicarlo en los ciclos sin bloque válido.
+
+\subsection{Gating implícito de los multiplicadores por relleno}
+\label{sec:ej4-implicito}
+
+En \textit{zeros}, los multiplicadores que reciben el relleno ven siempre
+\texttt{i\_fill}=0, por lo que sus entradas no cambian y quedan aislados por
+construcción. Para verificarlo se separaron, en el netlist, los multiplicadores
+por relleno de los que reciben muestras reales. Como el netlist es plano, se
+partió de los registros de productos \path{FILTERS[ix].u_fir/pp_r_reg[k]}, cuyos
+nombres se conservan. Según la construcción del RTL, el tap $k$ del filtro $ix$
+recibe una muestra real si $(3\,ix-k) \bmod 4 = 0$, y relleno en caso
+contrario. Cada multiplicador se tomó como la lógica combinacional que alimenta
+la entrada del registro de producto correspondiente. Con el SAIF del caso base
+se obtuvo la cantidad de transiciones de sus entradas y de sus nets internas a
+lo largo de toda la simulación, de 79 ciclos. Los resultados se resumen en la 
+Tabla~\ref{tab:gating-implicito}.
+
+\begin{table}[H]
+    \centering
+    \caption{Cantidad promedio de transiciones por net de los multiplicadores de
+    \textit{zeros}, en los 79 ciclos simulados.}
+    \label{tab:gating-implicito}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & \textbf{Relleno} & \textbf{Muestras reales} \\
+        \midrule
+        Entradas      & 0    & 32 \\
+        Nets internas & 0.11 & 64 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Las entradas de los multiplicadores por relleno no cambian en ningún momento de
+la simulación, mientras que las de los multiplicadores reales cambian en
+promedio 32 veces en los 79 ciclos. En las nets internas ocurre lo mismo: cada
+net de un multiplicador por relleno cambia en promedio 0.11 veces, frente a 64
+veces en un multiplicador real. Por lo tanto, su potencia dinámica es
+despreciable frente a la de un multiplicador que recibe muestras reales.
+
+No fue posible obtener la potencia de cada grupo con \texttt{report\_power -hierarchy}, 
+porque el netlist es plano y los sop no tienen una instancia propia
+(Sección~\ref{sec:ej2-multiplicadores}). Sin embargo, se puede inferir que como su 
+actividad es muy reducida, su potencia dinámica es prácticamente nula, y es en su 
+totalidad leakage.
+
+\subsection{Referencia con huecos}
+\label{sec:ej4-huecos}
+
+Para tener una referencia de cómo se comportan las arquitecturas sin modificar
+cuando no todos los ciclos tienen datos, se simularon ambas con el estímulo con
+huecos. Este estímulo contiene los mismos 69 bloques válidos que el estándar,
+intercalados en posiciones aleatorias con 69 ciclos sin bloque válido, por lo que
+la fracción de ciclos válidos es $d=0.5$. En los ciclos sin bloque válido,
+\texttt{i\_valid} vale cero y \texttt{i\_data} toma valores aleatorios. Se
+realizó la GLS con SDF, se verificó que la salida coincide bit a bit con la del
+modelo, y el SAIF obtenido se analizó en las mismas condiciones que el caso base
+(1.5 ns, \texttt{ss0p72v125c}), con el 100\,\% de las nets anotadas.
+
+Como ambas simulaciones tienen distinta duración pero entregan las mismas 2760
+muestras, la comparación se hizo en términos de energía por muestra de salida,
+$E_{\mathrm{muestra}} = P_{\mathrm{total}}\,T_{\mathrm{sim}}/2760$. Esto es
+equivalente a $P_{\mathrm{total}}/(40\,d\,f_{\mathrm{clk}})$, tomando como $d$ la
+fracción de ciclos válidos de toda la simulación, incluidos el reset y el
+drenaje: $d=69/79$ para el estímulo estándar y $d=69/148$ para el estímulo con
+huecos. La Tabla~\ref{tab:huecos} resume los resultados.
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia y energía por muestra con el estímulo estándar y con huecos,
+    a 1.5 ns en \texttt{ss0p72v125c}.}
+    \label{tab:huecos}
+    \begin{tabular}{@{}llrrrr@{}}
+        \toprule
+        \textbf{Arquitectura} & \textbf{Estímulo} & Ciclos & $P_{\mathrm{total}}$ &
+        $E_{\mathrm{total}}$ & $E_{\mathrm{muestra}}$ \\
+        & & & [mW] & [nJ] & [pJ] \\
+        \midrule
+        Inserción de ceros & Estándar   & 79  & 90.25 & 10.70 & 3.875 \\
+                           & Con huecos & 148 & 74.08 & 16.45 & 5.959 \\
+        \midrule
+        Polifásica         & Estándar   & 79  & 79.72 & 9.45  & 3.423 \\
+                           & Con huecos & 148 & 65.85 & 14.62 & 5.297 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Con huecos, la energía por muestra aumenta un 53.8\,\% en \textit{zeros} y un
+54.7\,\% en \textit{poly}. Cada ciclo sin bloque válido consume en promedio
+83.3 pJ en \textit{zeros} y 75.0 pJ en \textit{poly}, es decir, alrededor del
+62\,\% de la energía de un ciclo con datos (135.4 pJ y 119.6 pJ). La
+Tabla~\ref{tab:huecos-grupos} muestra cómo se reparte esa energía por grupo.
+
+\begin{table}[H]
+    \centering
+    \caption{Energía total por grupo en cada simulación, en nJ.}
+    \label{tab:huecos-grupos}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Inserción de ceros}} &
+          \multicolumn{2}{c}{\textbf{Polifásica}} \\
+        \cmidrule(lr){2-3}\cmidrule(l){4-5}
+        \textbf{Grupo} & Estándar & Con huecos & Estándar & Con huecos \\
+        \midrule
+        Red de clock  & 0.590 & 1.106  & 0.531 & 0.994  \\
+        Registros     & 2.232 & 2.249  & 2.242 & 2.234  \\
+        Combinacional & 7.873 & 13.09  & 6.674 & 11.39  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La energía de los registros es la misma con y sin huecos. Esto se debe a que,
+en ambas arquitecturas, el regresor y los registros de productos y de salida
+solo se cargan cuando hay un bloque válido, de modo que la basura presente en
+\texttt{i\_data} no ingresa al datapath. La comparación de los SAIF lo confirma,
+los registros \texttt{regresor\_r}, \texttt{mem\_r}, \texttt{pp\_r} y
+\texttt{o\_data} tienen exactamente la misma cantidad de transiciones en ambas
+simulaciones. La red de clock, en cambio, consume en proporción a la cantidad
+de ciclos, por lo que su energía casi se duplica.
+
+La mayor parte del aumento corresponde a la lógica combinacional, que consume
+5.2 nJ más en \textit{zeros} y 4.7 nJ más en \textit{poly}, aunque su cantidad
+total de transiciones aumenta solo un 3.7\,\% y un 2.6\,\%, respectivamente.
+Las nets que conmutan únicamente por los huecos son, principalmente, las de la
+red que distribuye la señal de habilitación: 556 nets en \textit{zeros} y 435 en
+\textit{poly}, que alimentan unas 11\,000 y 9\,800 entradas de los
+multiplexores que retienen el valor de cada registro. Esta red conmuta cada vez
+que se entra o se sale de un hueco. Sin un reporte de potencia por net no fue
+posible atribuir con precisión todo el aumento de la lógica combinacional a esta
+red.
+
+En resumen, las arquitecturas sin modificar ya aíslan el datapath en los ciclos
+sin bloque válido, porque sus registros retienen el último bloque. Aun así, los
+huecos no son gratuitos: el clock sigue conmutando en todos los ciclos y la red
+de habilitación agrega consumo en cada transición entre ciclos válidos y no
+válidos, por lo que la energía por muestra aumenta alrededor de un 54\,\% en
+ambas arquitecturas.
+
 \end{document}

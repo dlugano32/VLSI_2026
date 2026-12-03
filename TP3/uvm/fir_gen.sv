@@ -7,13 +7,13 @@ class fir_gen;
 
     function new(mailbox #(fir_txn) gen2drv);
         this.gen2drv = gen2drv;
-        // Cambiar a 1 para usar los archivos con huecos de los ejercicios 4/5.
         gapped = 1'b0;
 
         if (gapped)
             stimulus_file = "model/vectors/stimulus_gapped_q1_11.hex";
         else
-        stimulus_file = "model/vectors/stimulus_q1_11.hex";
+            stimulus_file = "model/vectors/stimulus_q1_11.hex";
+        
         valid_file = "model/vectors/stimulus_gapped_valid.txt";
     endfunction
 
