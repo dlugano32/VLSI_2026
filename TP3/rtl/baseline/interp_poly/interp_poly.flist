@@ -1,0 +1,6 @@
+rtl/baseline/interp_poly/fir/fir_pkg.sv
+rtl/baseline/interp_poly/interp_poly_pkg.sv
+rtl/baseline/interp_poly/fir/sat_trunc.sv
+rtl/baseline/interp_poly/fir/fir.sv
+rtl/baseline/interp_poly/interp_poly.sv
+rtl/baseline/interp_poly/interp_poly_top.sv

@@ -1,0 +1,6 @@
+rtl/baseline/interp_zeros/fir/fir_pkg.sv
+rtl/baseline/interp_zeros/interp_zeros_pkg.sv
+rtl/baseline/interp_zeros/fir/sat_trunc.sv
+rtl/baseline/interp_zeros/fir/fir.sv
+rtl/baseline/interp_zeros/interp_zeros.sv
+rtl/baseline/interp_zeros/interp_zeros_top.sv
