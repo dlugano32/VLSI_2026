@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]   # TP3/
 ARCHS = {
-    "Inserción de ceros": ROOT / "reports/ej1/interp_zeros/power/power_baseline.rpt",
-    "Polifásica": ROOT / "reports/ej1/interp_poly/power/power_baseline.rpt",
+    "Inserción de ceros": ROOT / "reports/interp_zeros/power/power_baseline.rpt",
+    "Polifásica": ROOT / "reports/interp_poly/power/power_baseline.rpt",
 }
 OUT = ROOT / "docs/pics/power_pies.png"
 

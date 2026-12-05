@@ -66,4 +66,3 @@ program automatic fir_program(fir_if vif, input logic clk);
         $finish;
     end
 endprogram
-s

@@ -1,0 +1,69 @@
+****************************************
+Report : power
+        -significant_digits 2
+Design : interp_poly_top
+Version: Y-2026.03
+Date   : Fri Dec  4 16:02:35 2026
+****************************************
+Information: Activity propagation will be performed for scenario func_slow.
+Information: Doing activity propagation for mode 'functional' and corner 'slow' with effort level 'medium'. (POW-024)
+Information: Timer-derived activity data is cached on scenario func_slow (POW-052)
+Infomation: Fast mode activity propagation power.rtl_activity_annotation setup is ignored. Always use accurate mode.
+Information: Running switching activity propagation in scalar mode!
+
+ **** Information : No. of simulation cycles = 6 ****
+Mode: functional
+Corner: slow
+Scenario: func_slow
+Voltage: 0.72
+Temperature: 125.00
+
+Voltage Unit         : 1V
+Capacitance Unit     : 1pF
+Time Unit            : 1ns
+Temperature Unit     : 1C
+Dynamic Power Unit   : 1pW
+Leakage Power Unit   : 1pW
+
+Switched supply net power scaling:
+scaling for leakage power
+
+Supply nets:
+VDD (power) probability 1.00 (default)
+VSS (ground) probability 1.00 (default)
+Warning: Power table extrapolation (extrapolation mode) for port Q on cell u_core/in_r_reg[29][4] for parameter Cout. Lowest table value = 0.001000, highest table value = 0.095240, value = 0.000901 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port X on cell u_core/FILTERS[39].u_fir/mult_20/ctmi_153376 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.073450, value = 0.000643 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port QN on cell u_core/in_r_reg[23][11] for parameter Cout. Lowest table value = 0.001000, highest table value = 0.185300, value = 0.000805 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port X on cell u_core/phfnr_buf_42259 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.092880, value = 0.000761 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port S on cell u_core/FILTERS[39].u_fir/mult_20/U_20 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.186500, value = 0.000727 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port S on cell u_core/FILTERS[39].u_fir/mult_20/U_23 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.186500, value = 0.000822 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port CO on cell u_core/FILTERS[39].u_fir/mult_20/U_43 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.187200, value = 0.000739 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port X on cell u_core/ctmi_37189 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.048980, value = 0.000944 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port QN on cell u_core/FILTERS[0].u_fir/pp_r_reg[1][23] for parameter Cout. Lowest table value = 0.001000, highest table value = 0.095760, value = 0.000000 (POW-046)
+Warning: Power table extrapolation (extrapolation mode) for port X on cell u_core/ctmTdsLR_1_48657 for parameter Cout. Lowest table value = 0.001000, highest table value = 0.111100, value = 0.000759 (POW-046)
+Note - message 'POW-046' limit (10) exceeded. Remainder will be suppressed.
+
+  Cell Internal Power    = 7.87e+09 pW ( 64.8%)
+  Net Switching Power    = 4.27e+09 pW ( 35.2%)
+Total Dynamic Power      = 1.21e+10 pW (100.0%)
+
+Cell Leakage Power       = 2.64e+07 pW
+
+
+  Attributes
+  ----------
+      u  -  User defined power group
+      i  -  Includes clock pin internal power
+
+Power Group         Internal Power        Switching Power          Leakage Power            Total Power    (   %  )    Attrs
+-----------------------------------------------------------------------------------------------------------------------------
+io_pad                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+memory                    0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+black_box                 0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+clock_network             4.53e+09               0.00e+00               0.00e+00               4.53e+09    ( 37.3%)        i
+register                  7.98e+08               1.45e+09               6.63e+06               2.26e+09    ( 18.6%)         
+sequential                0.00e+00               0.00e+00               0.00e+00               0.00e+00    (  0.0%)         
+combinational             2.54e+09               2.81e+09               1.98e+07               5.37e+09    ( 44.2%)         
+-----------------------------------------------------------------------------------------------------------------------------
+Total                     7.87e+09 pW            4.27e+09 pW            2.64e+07 pW            1.22e+10 pW
+1

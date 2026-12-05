@@ -603,22 +603,30 @@ en las simulaciones RTL, GLS y en todas las estimaciones de potencia.
 
 \subsubsection*{Interfaz común}
 
-Las dos arquitecturas reciben un bloque de 30 muestras cuando \texttt{i\_en}
-está activo y entregan un bloque de 40 salidas acompañado por \texttt{o\_valid}.
-El clock trabaja a la tasa de bloques, $f_{\mathrm{clk}}=f_s/30$ para una
-entrada continua. La señal \texttt{i\_en} habilita la captura de datos e historia,
-los ciclos inactivos no agregan muestras a la secuencia filtrada. El reset es
-sincrónico y activo en alto.
+Las dos arquitecturas comparten la misma interfaz y el mismo esquema de
+temporización. En cada ciclo de clock reciben un bloque de 30 muestras en
+paralelo y entregan un bloque de 40 salidas. Por lo tanto, el clock trabaja a la
+tasa de bloques: para una entrada continua, $f_{\mathrm{clk}}=f_s/30$.
 
-La interfaz RTL común se declara de la siguiente forma. En
-\texttt{interp\_poly} solamente cambian el nombre del módulo y el paquete propio
-importado, la lista de puertos es idéntica. La entrada \texttt{i\_fill} alimenta
-las posiciones de relleno en la variante directa y no se utiliza en la
-polifásica. Durante la verificación se mantiene en cero.
+La señal \texttt{i\_en} indica si el bloque presente en \texttt{i\_data} es
+válido. Sin embargo, el registro de entrada captura el bus en todos los ciclos,
+de modo que el datapath también procesa los ciclos en los que no hay datos
+válidos. Para que esos ciclos no afecten al resultado, solo los bloques válidos
+actualizan la historia entre bloques, que se describe más adelante, y la señal
+\texttt{o\_valid} indica qué bloques de salida corresponden a la secuencia
+filtrada. El reset es sincrónico, activo en alto, y se aplica únicamente a la
+historia y a la cadena de señales de validez.
 
-\begin{lstlisting}[language=Verilog,caption={Interfaz RTL de la arquitectura directa; la polifásica conserva los mismos puertos.},label={lst:interfaz}]
-module interp_zeros
-    import interp_zeros_pkg::*;
+El Listado~\ref{lst:interfaz} muestra la declaración de la interfaz de la
+arquitectura directa. En \texttt{interp\_poly} solo cambian el nombre del módulo
+y el paquete propio importado, y la lista de puertos es idéntica. La entrada
+\texttt{i\_fill} define el valor de las posiciones de relleno en la variante
+directa y no se utiliza en la polifásica. Durante la verificación se mantiene en
+cero, que corresponde a la inserción de ceros.
+
+\begin{lstlisting}[language=Verilog,caption={Interfaz RTL de los filtros interpoladores.},label={lst:interfaz}]
+module interp_fir
+    import interp_fir_pkg::*;
     import fir_pkg::*;
 (
     input  logic      i_clk,    // Clock a f_s/30
@@ -632,21 +640,32 @@ module interp_zeros
 );
 \end{lstlisting}
 
+
 \subsubsection*{FIR compartido}
 
-Ambas implementaciones utilizan el mismo módulo \texttt{fir.sv}, con un
-paquete propio que determina la cantidad de taps, los tipos de buses internos
-y el ancho del acumulador. El FIR recibe la ventana completa en paralelo,
-la memoria entre bloques y el registro del regresor se encuentran en el módulo
-superior. El tap cero multiplica la muestra más reciente de la ventana.
+Ambas implementaciones utilizan el mismo módulo \texttt{fir.sv}, cuya
+estructura se muestra en la Figura~\ref{fig:fir-rtl}. Cada arquitectura lo
+parametriza con un paquete propio, que define la cantidad de taps, los tipos de
+los buses internos y el ancho del acumulador. El FIR no contiene una línea de
+retardo: recibe la ventana completa de muestras en paralelo, y los registros de
+entrada y de historia que la forman se encuentran en el módulo superior. Dentro
+de la ventana, el tap cero multiplica la muestra más reciente.
 
-Los productos signed de 24 bits se registran antes de la suma con precisión
-completa. La suma se convierte a Q1.11 mediante truncamiento y saturación, y
-luego se registra la salida.
+El cálculo se divide en dos etapas de pipeline. En la primera, cada muestra se
+multiplica por su coeficiente y se registra el producto signed de 24 bits. En la
+segunda, los productos se suman con precisión completa, el resultado se
+convierte a Q1.11 mediante truncamiento y saturación, y la salida se registra. El
+registro de productos se mantiene para acortar el camino crítico, que de otro
+modo incluiría el multiplicador y el árbol de suma completo en una misma etapa.
+Ninguno de los dos registros tiene enable ni reset: se cargan en todos los
+ciclos, y la validez de cada bloque la indica \texttt{o\_valid} desde el módulo
+superior.
 
-La arquitectura directa instancia 40 FIR de 32 taps, con acumuladores de 29 bits.
-La polifásica instancia 40 FIR de 8 taps, con acumuladores de 27 bits y los
-coeficientes de la fase correspondiente a cada salida.
+La arquitectura directa instancia 40 FIR de 32 taps, y la polifásica 40 FIR de
+8 taps, cada uno con los coeficientes de la fase que corresponde a su salida. En
+ambos casos, el acumulador agrega $\log_2 N$ bits de guarda a los 24 bits del
+producto para que la suma de los $N$ productos no desborde. Esto da 29 bits en
+la arquitectura directa y 27 bits en la polifásica.
 
 \begin{figure}[H]
     \centering
@@ -657,16 +676,24 @@ coeficientes de la fase correspondiente a cada salida.
 
 \subsubsection*{Interpolador mediante inserción de ceros}
 
-La arquitectura \texttt{interp\_zeros} expande cada bloque de 30 entradas a
-120 posiciones de tasa alta, intercalando tres palabras \texttt{i\_fill} entre
-muestras consecutivas. Con \texttt{i\_fill}=0 se obtiene la inserción de ceros.
-Al aceptar un bloque se registra un regresor de 151 posiciones: las 31 de
-historia y las 120 del bloque expandido. También se conservan las últimas
-31 posiciones para el bloque siguiente.
+La arquitectura \texttt{interp\_zeros} implementa de forma directa la
+interpolación por 4, el filtrado y el diezmado por 3. En cada ciclo se registran
+las 30 muestras de entrada y el valor de relleno, y a partir de ellos se arma de
+forma combinacional un bloque expandido de 120 posiciones de tasa alta, en el
+que cada muestra $x[n]$ va seguida de tres palabras \texttt{i\_fill}. Es decir,
+la posición $4n+k$ del bloque expandido contiene $x[n]$ si $k=0$ y el valor de
+relleno si $k=1,2,3$. Con \texttt{i\_fill}~$=0$ se obtiene la inserción de
+ceros.
 
-Cada una de las 40 instancias FIR recibe una ventana de 32 posiciones que
-comienza en el índice $3j$ del regresor, con $j=0,\ldots,39$. Así se calculan
-solamente las salidas que sobreviven al diezmado, sin generar las otras 80.
+Las salidas cercanas al comienzo del bloque necesitan también posiciones del
+bloque anterior. Por eso, la ventana completa del filtro tiene 151 posiciones:
+las 31 más antiguas provienen del registro de historia y las 120 restantes son
+el bloque expandido actual. Si se numera la ventana desde la posición más
+antigua (índice 0) hasta la más reciente (índice 150), la instancia FIR de la
+salida $j$, con $j=0,\ldots,39$, recibe las 32 posiciones que comienzan en el
+índice $3j$. Su muestra más reciente es, entonces, la posición $3j+31$. El paso
+de tres posiciones entre ventanas consecutivas implementa el diezmado, ya que
+solo se calculan las 40 salidas que sobreviven, sin generar las otras 80.
 
 \begin{figure}[H]
     \centering
@@ -677,15 +704,27 @@ solamente las salidas que sobreviven al diezmado, sin generar las otras 80.
 
 \subsubsection*{Interpolador polifásico}
 
-La arquitectura \texttt{interp\_poly} registra un regresor de 37 muestras:
-las siete entradas conservadas del bloque anterior y las 30 nuevas.
-Para cada salida local $j$, una instancia FIR de 8 taps toma la ventana que
-comienza en $\lfloor3j/4\rfloor$ y los coeficientes de la fase $3j\bmod4$.
-Las 40 salidas se calculan en paralelo, cada fase aparece diez veces por bloque.
+La arquitectura \texttt{interp\_poly} obtiene las mismas 40 salidas sin
+construir la secuencia expandida. Como las posiciones de relleno valen cero, la
+salida que termina en la posición $3j$ de tasa alta depende solamente de las
+muestras de entrada, y cada una queda multiplicada por los coeficientes $h[k]$
+con $k \equiv 3j \pmod 4$. Por lo tanto, cada salida se calcula con un FIR de
+8 taps que utiliza los coeficientes de una sola fase, $p = 3j \bmod 4$, y cuya
+muestra más reciente es $x[\lfloor 3j/4 \rfloor]$. Como $3j \bmod 4$ recorre
+cíclicamente los valores 0, 3, 2 y 1, cada fase aparece diez veces por bloque.
 
-La selección de ventanas y coeficientes queda fijada en los bloques
-\texttt{generate} durante la elaboración. No se requiere un selector temporal
-ni un contador que recorra las fases durante la ejecución.
+En cada ciclo se registran las 30 muestras de entrada, y el registro de historia
+conserva las últimas siete muestras del último bloque válido. La ventana del
+filtro tiene entonces 37 muestras: las siete de historia (índices 0 a 6) y las
+30 del bloque actual (índices 7 a 36). Con esta numeración, la instancia FIR de
+la salida $j$ toma las ocho muestras que comienzan en el índice
+$\lfloor 3j/4 \rfloor$, cuya muestra más reciente es $x[\lfloor 3j/4 \rfloor]$
+del bloque actual.
+
+La asignación de ventanas y coeficientes queda fijada en los bloques
+\texttt{generate} durante la elaboración. Cada instancia FIR queda conectada de
+forma permanente a su ventana y a su fase, por lo que no se requiere un selector
+temporal ni un contador que recorra las fases durante la ejecución.
 
 \begin{figure}[H]
     \centering
@@ -696,12 +735,14 @@ ni un contador que recorra las fases durante la ejecución.
 
 \subsubsection*{Latencia y alineación}
 
-Ambas arquitecturas utilizan las mismas etapas: captura del regresor,
+Ambas arquitecturas utilizan las mismas etapas: registro de entrada,
 registro de productos y registro del resultado de la suma. Si el bloque se
-acepta en el flanco $k$, sus productos se registran en $k+1$ y el bloque de
+captura en el flanco $k$, sus productos se registran en $k+1$ y el bloque de
 salida, junto con \texttt{o\_valid}, queda disponible después del flanco $k+2$.
-La señal válida avanza por el pipeline incluso cuando no se aceptan nuevos
-bloques, permitiendo drenar los resultados pendientes.
+La señal válida avanza por el pipeline incluso cuando no ingresan nuevos
+bloques, permitiendo drenar los resultados pendientes. En los ciclos sin bloque
+válido la historia no se modifica, por lo que el siguiente bloque válido se
+filtra con la cola correcta.
 
 \begin{table}[H]
     \centering
@@ -751,32 +792,39 @@ productos por salida como el número de multiplicadores descritos. En la directa
 
 \subsubsection*{Entorno de verificación común}
 
-El entorno basado en clases está compuesto por generador, driver, monitor y
-scoreboard. Los tipos de entrada y salida contienen 30 y 40 palabras Q1.11,
-respectivamente. El generador lee las 2070 entradas exportadas por Python y
-las agrupa en 69 bloques. En el modo continuo envía un bloque válido por ciclo,
-\texttt{i\_valid} en la interfaz del testbench se conecta a \texttt{i\_en} del DUT.
-El driver mantiene \texttt{i\_fill} en cero.
+Ambas arquitecturas se verificaron con el mismo testbench en SystemVerilog,
+organizado en clases: generador, driver, monitor y scoreboard. Cada transacción
+de entrada contiene un bloque de 30 palabras Q1.11, y cada salida un bloque de 40
+palabras.
 
-Al terminar el estímulo se envían cuatro ciclos inactivos para drenar el
-pipeline, sin incorporar bloques válidos adicionales ni la cola del FIR.
-El monitor publica las 40 muestras de cada bloque con \texttt{o\_valid} activo,
-en orden temporal. El scoreboard compara esas muestras con las 2760 palabras
-de la referencia y cuenta las diferencias.
+El generador lee las 2070 muestras de entrada exportadas desde Python y las
+agrupa en 69 bloques de 30. El driver aplica un bloque válido por ciclo,
+indicándolo con \texttt{i\_valid}, que en la interfaz del testbench se conecta
+al puerto \texttt{i\_en} del DUT, y mantiene \texttt{i\_fill} en cero. Al
+terminar el estímulo, el driver agrega cuatro ciclos con \texttt{i\_valid} en
+cero para vaciar el pipeline. Estos ciclos no aportan muestras nuevas, por lo
+que la salida contiene únicamente las 2760 muestras que corresponden a las 2070
+entradas, sin la cola del filtro.
+
+El monitor toma las 40 muestras de cada ciclo con \texttt{o\_valid} activo y
+las envía al scoreboard en orden temporal. Como la comparación se habilita con
+\texttt{o\_valid}, la latencia del pipeline no afecta la alineación. El
+scoreboard compara cada muestra con el archivo de referencia de 2760 palabras
+generado en Python y cuenta las diferencias.
 
 \subsubsection*{Resultados}
 
-La verificación del modelo Python para la configuración actual comprueba la
-igualdad bit a bit entre la arquitectura directa y la polifásica sobre las
-2760 salidas. También comprueba que procesar 69 bloques de 30 entradas produce
-la misma secuencia que procesar las 2070 entradas en una única llamada.
+Antes de la simulación RTL se verificó el propio modelo en Python. Las
+arquitecturas directa y polifásica producen las mismas 2760 salidas bit a bit, y
+procesar la entrada en 69 bloques de 30 muestras da la misma secuencia que
+procesar las 2070 muestras en una única llamada. Esto confirma que la
+referencia no depende de la arquitectura ni de la división en bloques.
 
-La verificación en SystemVerilog de ambas arquitecturas verifica lo simulado 
-en python. En cada DUT, el scoreboard comparó las 2760 muestras válidas 
-contra el mismo archivo de referencia y no detectó diferencias. Se confirmó así 
-la equivalencia bit a bit entre \texttt{interp\_zeros}, \texttt{interp\_poly} y 
-el modelo en Python. La comparación se habilita mediante \texttt{o\_valid}, 
-respetando la latencia del pipeline.
+En la simulación RTL, el scoreboard comparó las 2760 muestras válidas de cada
+DUT contra esa referencia y no detectó diferencias. Por lo tanto,
+\texttt{interp\_zeros} e \texttt{interp\_poly} son equivalentes bit a bit entre
+sí y con el modelo en Python. La Figura~\ref{fig:ondas-rtl} muestra el inicio de
+la simulación y la primera salida válida.
 
 \begin{figure}[H]
     \centering
@@ -790,9 +838,8 @@ respetando la latencia del pipeline.
 \label{sec:barrido-timing}
 
 Se sintetizó cada arquitectura con períodos de clock decrecientes a partir de 2.5 ns.
-En la arquitectura polifásica el barrido se extendió hasta 0.5 ns (2 GHz). En
-cambio, en la de inserción de ceros solo se obtuvieron resultados hasta 1.5 ns,
-ya que para períodos menores la síntesis no convergía. La
+En la arquitectura polifásica el barrido se extendió hasta 0.8 ns (1.25 GHz) y en
+la de inserción de ceros hasta 1.0 ns (1 GHz). La
 Tabla~\ref{tab:barrido-timing} resume los reportes del escenario \texttt{func\_slow}.
 Se presentan el WNS y el TNS del grupo de clock, junto con la cantidad de caminos
 en violación de setup y el área de celdas.
@@ -807,56 +854,49 @@ en violación de setup y el área de celdas.
         \textbf{Arquitectura} & $f$ [MHz] & $T$ [ns] &
         WNS [ns] & TNS [ns] & $n_{\mathrm{path}}$ & Área [$\mu$m$^2$] \\
         \midrule
-        Inserción de ceros & 400  & 2.5 & $0.000164$  & $0.000000$  & 0  & 25274 \\
-                           & 500  & 2.0 & $-0.000069$ & $-0.000091$ & 3  & 25303 \\
-                           & 667  & 1.5 & $-0.000338$ & $-0.000710$ & 3  & 25494 \\
+        Inserción de ceros & 400  & 2.5 & $-0.000077$ & $-0.000077$ & 1  & 22410 \\
+                           & 500  & 2.0 & $-0.000224$ & $-0.000224$ & 1  & 22438 \\
+                           & 667  & 1.5 & $0.000009$  & $0.000000$  & 0  & 22661 \\
+                           & 833  & 1.2 & $-0.000772$ & $-0.005095$ & 13 & 23266 \\
+                           & 1000 & 1.0 & $-0.001739$ & $-0.009881$ & 20 & 23773 \\
         \midrule
-        Polifásica         & 400  & 2.5 & $0.356332$  & $0.000000$  & 0  & 20749 \\
-                           & 500  & 2.0 & $0.000198$  & $0.000000$  & 0  & 20754 \\
-                           & 667  & 1.5 & $-0.000076$ & $-0.000144$ & 4  & 20820 \\
-                           & 833  & 1.2 & $-0.000107$ & $-0.000363$ & 7  & 20899 \\
-                           & 1000 & 1.0 & $-0.000102$ & $-0.000314$ & 7  & 21016 \\
-                           & 1250 & 0.8 & $-0.001823$ & $-0.012542$ & 33 & 21350 \\
-                           & 2000 & 0.5 & $-0.001551$ & $-0.019134$ & 66 & 23207 \\
+        Polifásica         & 400  & 2.5 & $0.510668$  & $0.000000$  & 0  & 17934 \\
+                           & 500  & 2.0 & $0.046229$  & $0.000000$  & 0  & 17942 \\
+                           & 667  & 1.5 & $-0.000071$ & $-0.000079$ & 2  & 17991 \\
+                           & 833  & 1.2 & $-0.000086$ & $-0.000086$ & 1  & 18044 \\
+                           & 1000 & 1.0 & $-0.000122$ & $-0.000419$ & 5  & 18110 \\
+                           & 1250 & 0.8 & $-0.001471$ & $-0.003369$ & 11 & 18364 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-En sentido estricto, la arquitectura de inserción de ceros cierra timing sin
-violaciones únicamente a 2.5 ns y la polifásica a partir de 2 ns. Sin embargo, para
-períodos menores las violaciones remanentes son del orden de las décimas de
-picosegundo hasta 1 GHz y no superan los 2 ps a 2 GHz, es decir, menos del
-0.4\,\% del período. Se trata de pocos caminos que la herramienta deja en el
-límite del slack, por lo que se consideran despreciables a los fines de la
-comparación. Con este criterio, las frecuencias máximas alcanzadas en el barrido
-para cada arquitectura son:
+A partir de estos resultados, la arquitectura directa deja de cerrar timing a
+partir de 1.2 ns, mientras que para períodos mayores sus violaciones son
+despreciables. Por otro lado, la arquitectura polifásica cierra timing hasta
+1 ns, con pocos caminos en violación y slacks por debajo del picosegundo. Para
+frecuencias mayores, en cambio, las violaciones se vuelven apreciables. Por lo
+tanto, la frecuencia máxima de funcionamiento de cada arquitectura es:
 
 \begin{equation}
-f_{\max,\mathrm{zeros}}\approx 667\,\mathrm{MHz},
+f_{\max,\mathrm{zeros}}\approx 667\,\mathrm{MHz}\;(T=1.5\,\mathrm{ns}),
 \qquad
-f_{\max,\mathrm{poly}}\approx 2\,\mathrm{GHz}.
+f_{\max,\mathrm{poly}}\approx 1\,\mathrm{GHz}\;(T=1.0\,\mathrm{ns}).
 \label{eq:fmax-aproximadas}
 \end{equation}
-
-El valor de la arquitectura directa es una cota inferior, ya que corresponde al
-menor período para el cual se completó la síntesis. Además, se observa que el
-área de la polifásica crece un 11.8\,\% entre 2.5 ns y 0.5 ns, debido al
-dimensionamiento de celdas y al uso de umbrales más bajos que requiere la
-herramienta para reducir el retardo de los caminos.
 
 \subsubsection*{Caminos críticos}
 
 En \texttt{interp\_zeros}, el recorrido crítico predominante parte de un registro
 de productos de un FIR, atraviesa el árbol de sumas de los 32 productos y termina
 en el registro de salida. En el reporte a 1.5 ns, el punto de partida es
-\path{FILTERS[1].u_fir/pp_r_reg} y el de llegada
-\path{FILTERS[8].u_fir/o_data_reg}. Que ambos extremos pertenezcan a instancias
+\path{FILTERS[8].u_fir/pp_r_reg} y el de llegada
+\path{FILTERS[9].u_fir/o_data_reg}. Que ambos extremos pertenezcan a instancias
 distintas se debe a que la herramienta comparte lógica, para optimización, entre 
 filtros que utilizan los mismos coeficientes.
 
-En \texttt{interp\_poly}, el camino crítico es el que conecta el regresor con los
-registros de productos. En el reporte, parte de \path{regresor_r_reg} y termina en
-\path{FILTERS[4].u_fir/pp_r_reg}. La división en subfiltros de ocho taps reduce la
+En \texttt{interp\_poly}, el camino crítico es el que conecta el registro de
+entrada con los registros de productos. En el reporte, parte de \path{in_r_reg} y
+termina en \path{FILTERS[13].u_fir/pp_r_reg}. La división en subfiltros de ocho taps reduce la
 profundidad del árbol de sumas respecto del FIR directo de 32 taps, por lo que la
 etapa de suma deja de ser la limitante y el camino crítico pasa a la etapa de
 multiplicación por coeficientes constantes. Esto permite alcanzar una frecuencia
@@ -867,12 +907,17 @@ máxima mayor en el barrido realizado.
 \label{sec:periodo-comun}
 
 Se fija como período de trabajo en común $T_{\mathrm{clk}}=1.5\,\mathrm{ns}$, es
-decir, $f_{\mathrm{clk}}\approx 667\,\mathrm{MHz}$. Este valor corresponde al menor
-período para el cual convergió la síntesis de la arquitectura de inserción de
-ceros. Por otro lado, para frecuencias menores ambas síntesis resultan casi
-exclusivamente HVT. A 2.5 ns, por ejemplo, las celdas HVT representan el 92.95\,\%
-en la directa y el 95.84\,\% en la polifásica, lo que deja poca variación de
-celdas de umbral para estudiar en los ejercicios posteriores.
+decir, $f_{\mathrm{clk}}\approx 667\,\mathrm{MHz}$. A este período ambas
+arquitecturas cierran timing: la de inserción de ceros sin violaciones y la
+polifásica con un WNS de $-0.07$~ps, que se considera despreciable. Este
+período es la frecuencia máxima de la arquitectura de inserción de ceros, que
+cierra a 1.5 ns con slack positivo, mientras que la polifásica conserva margen
+hasta 1 GHz (Ecuación~\eqref{eq:fmax-aproximadas}). Por otro lado, para
+frecuencias menores ambas
+síntesis resultan casi exclusivamente HVT. A 2.5 ns, por ejemplo, las celdas HVT
+representan el 98.33\,\% en la directa y el 99.91\,\% en la polifásica, lo que
+deja poca variación de celdas de umbral para estudiar en los ejercicios
+posteriores.
 
 La Tabla~\ref{tab:vt-trabajo} muestra que a 1.5 ns ambas síntesis utilizan los cuatro
 tipos de celdas.
@@ -885,8 +930,8 @@ tipos de celdas.
         \toprule
         \textbf{Arquitectura} & HVT [\%] & RVT [\%] & LVT [\%] & SLVT [\%] \\
         \midrule
-        Inserción de ceros & 58.78 & 35.25 & 4.07 & 1.90 \\
-        Polifásica        & 84.82 & 13.44 & 1.32 & 0.42 \\
+        Inserción de ceros & 59.09 & 33.60 & 5.72 & 1.58 \\
+        Polifásica        & 92.22 & 6.72  & 0.93 & 0.12 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -901,16 +946,32 @@ multi-$V_t$ en el Ejercicio 6.
 \label{sec:gls}
 
 En esta etapa se ejecutó la simulación a nivel de compuertas sobre ambas
-arquitecturas con los retardos SDF anotados. En un primer momento, al ejecutar
-\texttt{make gls}, aparecieron las violaciones de ancho de pulso \texttt{\$width}
-advertidas en la consigna, asociadas a los límites genéricos de los modelos de
-librería. En los registros se informó un límite de 1000 ps, mientras que con el
-período de trabajo de 1.5 ns el semiperíodo nominal del clock es de 750 ps, por lo
-que ese límite de 1 ns se incumple aun con el clock previsto para el diseño.
+arquitecturas con los retardos SDF anotados. Al ejecutar \texttt{make gls}, el
+simulador reporta miles de violaciones de timing. El
+Listado~\ref{lst:gls_width} muestra uno de esos mensajes.
 
-Estos mensajes se identificaron como falsas violaciones debidas al placeholder
-de ancho de pulso del modelo, por lo que no corresponden a violaciones de setup o
-hold del camino de datos.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,breaklines=true,caption={Ejemplo de violación reportada por \texttt{make gls} en \textit{poly}.},label={lst:gls_width}]
+Timing violation in fir_tb.u_interp_poly.u_core.\FILTERS[9].u_fir/pp_r_reg[3][9]
+    $width( negedge CK &&& ENABLE_NOT_D_AND_NOT_SE_AND_NOT_SI:42000,  : 42750, limit: 1000 );
+\end{lstlisting}
+
+Se trata de violaciones de ancho mínimo de pulso (\texttt{\$width}), advertidas
+en la consigna. Este chequeo no mira el camino de datos, sino el propio clock de
+cada flip-flop: verifica que cada fase del clock dure al menos un tiempo mínimo.
+El límite proviene del bloque \texttt{specify} genérico del modelo Verilog de la
+librería, no de la caracterización de la celda. El chequeo mide el
+semiciclo bajo del clock, desde el flanco negativo (42000~ps) hasta el
+siguiente flanco positivo (42750~ps): son 750~ps, porque con el período de
+trabajo de 1.5~ns el semiperíodo del clock es de 750~ps. El modelo exige
+un mínimo de 1000~ps, por lo que el chequeo falla en todos los flip-flops y en
+cada ciclo, aun con el clock previsto para el diseño.
+
+Estos mensajes son falsas violaciones. El valor de 1000~ps es un placeholder del
+modelo de simulación, que no representa una restricción real de la celda, ya que un
+límite de 1~ns de ancho de pulso impediría operar cualquier flip-flop por encima
+de 500~MHz, muy por debajo de lo que alcanza la tecnología de 14~nm. Además,
+como dependen solo de la forma del clock, aparecen en todos los flip-flops por
+igual y no dicen nada sobre setup o hold del camino de datos.
 
 Luego se ejecutó \texttt{make gls-ntc}, que deshabilita los chequeos de timing
 mediante \texttt{+notimingcheck} y conserva los retardos SDF. Ambas arquitecturas
@@ -935,11 +996,11 @@ una cobertura de anotación del 100\,\% en ambas arquitecturas.
         \textbf{Magnitud} & \textbf{Inserción de ceros} & \textbf{Polifásica} &
         \textbf{Reducción [\%]} \\
         \midrule
-        Switching [mW]          & 71.70  & 64.60  & 9.9  \\
-        Internal [mW]           & 18.41  & 15.09  & 18.0 \\
-        Leakage [$\mu$W]        & 147.7  & 34.39  & 76.7 \\
-        Potencia total [mW]     & 90.25  & 79.72  & 11.7 \\
-        Energía por salida [pJ] & 3.385  & 2.990  & 11.7 \\
+        Switching [mW]          & 56.60  & 51.00  & 9.9  \\
+        Internal [mW]           & 17.21  & 14.21  & 17.4 \\
+        Leakage [$\mu$W]        & 132.0  & 26.37  & 80.0 \\
+        Potencia total [mW]     & 73.94  & 65.24  & 11.8 \\
+        Energía por salida [pJ] & 2.773  & 2.447  & 11.8 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -947,12 +1008,12 @@ una cobertura de anotación del 100\,\% en ambas arquitecturas.
 Dado que cada ciclo de clock entrega un bloque de 40 salidas, la energía por
 muestra se calculó dividiendo la potencia total por la tasa de salida
 $40f_{\mathrm{clk}}\approx 26.67\,\mathrm{GS/s}$. La arquitectura polifásica
-reduce la potencia total un 11.7\,\%, con una relación
+reduce la potencia total un 11.8\,\%, con una relación
 
 \begin{equation}
 \frac{P_{\mathrm{zeros}}}{P_{\mathrm{poly}}}
 =
-\frac{90.25}{79.72}
+\frac{73.94}{65.24}
 \approx 1.13.
 \label{eq:relacion-potencias}
 \end{equation}
@@ -963,13 +1024,13 @@ asociados al relleno en la arquitectura directa tienen sus entradas fijas en cer
 y prácticamente no conmutan. Por lo tanto, la potencia dinámica de la inserción de
 ceros queda determinada, en su mayor parte, por los mismos 320 productos útiles que
 calcula la polifásica. Esto se refleja en que la potencia de switching solo
-disminuye un 9.9\,\% y la interna un 18.0\,\%.
+disminuye un 9.9\,\% y la interna un 17.4\,\%.
 
 En cambio, el hardware de los multiplicadores de relleno sí contribuye al leakage,
-que no depende de la actividad. El leakage se reduce un 76.7\,\%, es decir, en un
-factor de aproximadamente 4.3. A esta diferencia también contribuye la mayor
+que no depende de la actividad. El leakage se reduce un 80.0\,\%, es decir, en un
+factor de aproximadamente 5.0. A esta diferencia también contribuye la mayor
 proporción de celdas de umbral bajo de la arquitectura directa observada en la
-Tabla~\ref{tab:vt-trabajo}. Aun así, el leakage representa el 0.16\,\% de la
+Tabla~\ref{tab:vt-trabajo}. Aun así, el leakage representa el 0.18\,\% de la
 potencia total en \textit{zeros} y el 0.04\,\% en \textit{poly}, por lo tanto, en
 estas condiciones domina la potencia dinámica.
 
@@ -982,16 +1043,16 @@ estas condiciones domina la potencia dinámica.
         \textbf{Grupo} & \textbf{Zeros [mW]} & \textbf{Poly [mW]} &
         \textbf{Cambio [\%]} \\
         \midrule
-        Combinacional & 66.44  & 56.32  & $-15.2$ \\
-        Registros     & 18.83  & 18.92  & $+0.5$  \\
-        Red de clock  & 4.983  & 4.479  & $-10.1$ \\
+        Combinacional & 51.49  & 43.44  & $-15.6$ \\
+        Registros     & 17.40  & 17.26  & $-0.8$  \\
+        Red de clock  & 5.044  & 4.534  & $-10.1$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
 En base al desglose de potencia por grupos, se puede observar que la lógica
-combinacional concentra el 73.6\,\% del consumo de \textit{zeros} y el
-70.6\,\% del de \textit{poly}. Su reducción de aproximadamente 10.1 mW explica
+combinacional concentra el 69.6\,\% del consumo de \textit{zeros} y el
+66.6\,\% del de \textit{poly}. Su reducción de aproximadamente 8.1 mW explica
 la mayor parte del ahorro absoluto. Esto evidencia que la arquitectura polifásica
 genera un ahorro al calcular únicamente los productos que efectivamente
 contribuyen a cada muestra de salida, aunque acotado por la baja actividad de los
@@ -1001,7 +1062,7 @@ La potencia de los registros es prácticamente la misma en ambas arquitecturas,
 ya que los registros de productos asociados al relleno almacenan siempre cero y
 no conmutan. La red de clock disminuye un 10.1\,\% en potencia absoluta, en
 concordancia con la menor cantidad de elementos secuenciales de la polifásica, y
-representa alrededor del 5.5\,\% del total en ambas variantes.
+representa alrededor del 7\,\% del total en ambas variantes.
 
 \section{Ejercicio 2: anatomía del consumo}
 \label{sec:ej2}
@@ -1037,9 +1098,9 @@ ese consumo.
 \end{figure}
 
 Si se observa primero la separación por componente, el consumo de ambas
-arquitecturas es esencialmente dinámico. El switching representa el 79.4\,\% del
-total en \textit{zeros} y el 81.0\,\% en \textit{poly}, la potencia interna el
-20.4\,\% y el 18.9\,\%, y el leakage apenas el 0.16\,\% y el 0.04\,\%. Que el
+arquitecturas es esencialmente dinámico. El switching representa el 76.6\,\% del
+total en \textit{zeros} y el 78.2\,\% en \textit{poly}, la potencia interna el
+23.3\,\% y el 21.8\,\%, y el leakage apenas el 0.18\,\% y el 0.04\,\%. Que el
 switching supere ampliamente a la potencia interna indica que el consumo está
 dominado por la carga y descarga de las capacidades de las nets, más que por la
 energía disipada dentro de las propias celdas. Esto es consistente con la
@@ -1048,14 +1109,14 @@ en paralelo y los productos se combinan en árboles de suma anchos, de modo que
 muchas nets tienen fanout y capacidad elevados.
 
 La separación por grupo permite ubicar dónde se encuentran esas nets. En ambos
-casos domina la lógica combinacional, con el 73.6\,\% en \textit{zeros} y el
-70.6\,\% en \textit{poly}. Esto es esperable, ya que allí está toda la aritmética
+casos domina la lógica combinacional, con el 69.6\,\% en \textit{zeros} y el
+66.6\,\% en \textit{poly}. Esto es esperable, ya que allí está toda la aritmética
 de los filtros: multiplicaciones por coeficientes constantes, árboles de suma y
 saturación. Los registros, en cambio, consumen prácticamente lo mismo en las dos
-arquitecturas (18.83 mW y 18.92 mW) porque sus regresores tienen un tamaño similar.
-Su participación relativa es mayor en \textit{poly} (23.7\,\% frente a 20.9\,\%)
+arquitecturas (17.40 mW y 17.26 mW) porque sus registros tienen un tamaño similar.
+Su participación relativa es mayor en \textit{poly} (26.5\,\% frente a 23.5\,\%)
 solo porque el total es menor. Algo parecido ocurre con la red de clock, que
-representa alrededor del 5.5\,\% en ambas. Toda su potencia es interna, ya que en
+representa alrededor del 7\,\% en ambas. Toda su potencia es interna, ya que en
 síntesis la red de clock es ideal y solo se contabiliza el consumo de los pines
 de clock de los flip-flops.
 
@@ -1070,17 +1131,15 @@ intentó usar \texttt{report\_power -hierarchy} para identificar la instancia qu
 más consume, pero el reporte no muestra niveles por debajo del top. Por defecto,
 \texttt{compile\_fusion} disuelve las jerarquías (\textit{auto-ungroup}) para
 optimizar a través de sus bordes, por lo que en el netlist no quedan instancias
-de los filtros. Para evaluar el efecto de conservarlas, se sintetizaron ambas
-arquitecturas con el \textit{auto-ungroup} desactivado. El área de
-\textit{zeros} pasó de 25\,494\,$\mu$m$^2$ a 76\,407\,$\mu$m$^2$ ($\times 3.0$) y
-la de \textit{poly} de 20\,820\,$\mu$m$^2$ a 29\,243\,$\mu$m$^2$ ($\times 1.4$).
-Además, el orden de consumo se invirtió y la arquitectura polifásica pasó a
-consumir un 19\,\% más que la directa. Al mantener los bordes entre filtros, la herramienta
-ya no puede compartir la lógica que se repite entre ellos (por ejemplo, los
-productos del relleno en \textit{zeros} o los productos de una misma muestra por
-un mismo coeficiente de fase en \textit{poly}). Por lo tanto, ese netlist
-corresponde a un circuito distinto y no representa al diseño analizado. Por este
-motivo, todo el análisis se realizó sobre el netlist plano.
+de los filtros. Forzar a la herramienta a conservar esas instancias no resuelve
+el problema, porque cambia el circuito que se quiere caracterizar. Con los
+bordes entre filtros preservados, la síntesis ya no puede compartir la lógica
+que se repite entre ellos, por ejemplo, los productos del relleno en
+\textit{zeros}, que son iguales en todos los filtros, o los productos de una
+misma muestra por un mismo coeficiente de fase en \textit{poly}. El resultado
+sería un netlist con más área y una distribución de potencia distinta, que no
+representa al diseño analizado. Por este motivo, todo el análisis se realizó
+sobre el netlist plano.
 
 \subsection{Potencia de los multiplicadores}
 \label{sec:ej2-multiplicadores}
@@ -1096,11 +1155,11 @@ de celdas identificable como ``multiplicador'', y mantener la jerarquía para
 forzarlo modifica el circuito que se quiere caracterizar.
 
 Lo que sí puede acotarse es que la potencia de los multiplicadores está incluida
-en el grupo combinacional, que es una cota superior: 66.44 mW (73.6\,\%) en
-\textit{zeros} y 56.32 mW (70.6\,\%) en \textit{poly}. Además, la comparación entre
+en el grupo combinacional, que es una cota superior: 51.49 mW (69.6\,\%) en
+\textit{zeros} y 43.44 mW (66.6\,\%) en \textit{poly}. Además, la comparación entre
 ambas arquitecturas muestra indirectamente el efecto de multiplicar por cero.
 La arquitectura directa calcula cuatro veces más productos por bloque (1280
-frente a 320), pero su potencia combinacional es solo un 18\,\% mayor. Esto es
+frente a 320), pero su potencia combinacional es solo un 18.5\,\% mayor. Esto es
 consistente con que los 960 productos asociados al relleno tienen sus entradas
 fijas en cero y prácticamente no conmutan, por lo que aportan área y leakage,
 pero muy poca potencia dinámica.
