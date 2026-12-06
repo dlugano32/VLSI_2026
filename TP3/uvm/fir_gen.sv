@@ -7,7 +7,7 @@ class fir_gen;
 
     function new(mailbox #(fir_txn) gen2drv);
         this.gen2drv = gen2drv;
-        gapped = 1'b0;
+        gapped = 1'b1;
 
         if (gapped)
             stimulus_file = "uvm/vectors/stimulus_gapped_q1_11.hex";

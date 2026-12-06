@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : interp_poly_top
+Version: Y-2026.03-SP1
+Date   : Sat Dec  5 16:20:22 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           5.770e-03    0.0000    0.0000 5.770e-03 ( 6.89%)  i
+register                3.481e-03    0.0185 1.327e-06    0.0220 (26.29%)  
+combinational              0.0108    0.0451 3.351e-06    0.0560 (66.82%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  =    0.0637   (76.00%)
+  Cell Internal Power  =    0.0201   (23.99%)
+  Cell Leakage Power   = 4.678e-06   ( 0.01%)
+                         ---------
+Total Power            =    0.0838  (100.00%)
+
+1

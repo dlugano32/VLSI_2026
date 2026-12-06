@@ -1,7 +1,7 @@
 package fir_tb_pkg;
 
     import fir_pkg::*;
-    import interp_zeros_pkg::*;
+    import interp_poly_pkg::*;
 
     localparam int N_INPUTS      = 2070;
     localparam int N_EXPECTED    = N_INPUTS*L/M;

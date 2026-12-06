@@ -9,6 +9,7 @@ module fir_tb;
 
     fir_if vif(clk);
     
+    /*
     interp_zeros_top u_interp_zeros (
         .i_clk   (clk),
         .i_rst   (vif.i_rst),
@@ -18,8 +19,8 @@ module fir_tb;
         .o_valid (vif.o_valid),
         .o_data  (vif.o_data)
     );
+    */
 
-    /*
     interp_poly_top u_interp_poly (
         .i_clk   (clk),
         .i_rst   (vif.i_rst),
@@ -29,21 +30,20 @@ module fir_tb;
         .o_valid (vif.o_valid),
         .o_data  (vif.o_data)
     );
-    */
     
     fir_program u_tb (.vif(vif), .clk(clk));
 
     //! El fsdb genera las waves de GLS con los SDF
     initial begin
-       $fsdbDumpfile("gls/waves/interp_zeros_gls_gapped.fsdb");
+       $fsdbDumpfile("gls/waves/interp_poly_gls_dg_zero.fsdb");
        $fsdbDumpvars(0, fir_tb);
     end
 
-    initial $sdf_annotate("syn/outputs/interp_zeros.sdf", u_interp_zeros, , , "MAXIMUM");
+    initial $sdf_annotate("syn/outputs/dg_zero/interp_poly.sdf", u_interp_poly, , , "MAXIMUM");
 
     //! Waveform generation
     initial begin
-        $dumpfile("sim/waves/interp_zeros.vcd");
+        $dumpfile("sim/waves/interp_poly.vcd");
         $dumpvars(0, fir_tb);
     end
 

@@ -6,7 +6,7 @@
 
 # Configuracion de la corrida. Mantener iguales al comparar arquitecturas.
 set EXERCISE ej1
-set VARIANT baseline
+set VARIANT $::env(VARIANT)
 set ENABLE_CLOCK_GATING false
 set TOP $::env(TOP)
 set LIB_BASE $::env(LIB_BASE)
@@ -15,7 +15,7 @@ set PROJ_ROOT [file normalize [file dirname [info script]]/../..]
 ###############################################################################
 # Directorio de salida
 ###############################################################################
-set OUT_DIR $PROJ_ROOT/syn/outputs
+set OUT_DIR $PROJ_ROOT/syn/outputs/$VARIANT
 file mkdir $OUT_DIR
 cd $OUT_DIR
 
@@ -70,12 +70,12 @@ create_lib ${TOP}.nlib \
 # Leer RTL
 ###############################################################################
 set RTL_FILES [list \
-    ${PROJ_ROOT}/rtl/${TOP}/fir/fir_pkg.sv \
-    ${PROJ_ROOT}/rtl/${TOP}/${TOP}_pkg.sv \
-    ${PROJ_ROOT}/rtl/${TOP}/fir/sat_trunc.sv \
-    ${PROJ_ROOT}/rtl/${TOP}/fir/fir.sv \
-    ${PROJ_ROOT}/rtl/${TOP}/${TOP}.sv \
-    ${PROJ_ROOT}/rtl/${TOP}/${TOP}_top.sv
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/fir/fir_pkg.sv \
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/${TOP}_pkg.sv \
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/fir/sat_trunc.sv \
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/fir/fir.sv \
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/${TOP}.sv \
+    ${PROJ_ROOT}/rtl/${VARIANT}/${TOP}/${TOP}_top.sv
 ]
 
 analyze -format sverilog $RTL_FILES

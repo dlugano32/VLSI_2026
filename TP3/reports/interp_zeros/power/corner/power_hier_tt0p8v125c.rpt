@@ -1,0 +1,15 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+Design : interp_zeros_top
+Version: Y-2026.03-SP1
+Date   : Sat Dec  5 16:15:06 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+interp_zeros_top                      2.69e-02 7.09e-02 5.73e-04 9.83e-02 100.0
+1

@@ -14,7 +14,9 @@ from matplotlib.ticker import FuncFormatter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot_power_pies import ROOT, COMP_COLORS, parse  # noqa: E402
 
-PERIODS = {1.5: "1-5", 3.0: "3", 4.5: "4-5"}          # ns -> sufijo del reporte
+PERIODS = {1.5: "power_baseline.rpt",                  # ns -> reporte
+           2.0: "freq/power_2ns.rpt",
+           2.5: "freq/power_2n5s.rpt"}
 ARCHS = {"Inserción de ceros": "interp_zeros", "Polifásica": "interp_poly"}
 OUT = ROOT / "docs/pics/power_vs_freq.png"
 
@@ -22,7 +24,7 @@ OUT = ROOT / "docs/pics/power_vs_freq.png"
 def load(arch):
     freqs, comps = [], {"Switching": [], "Internal": [], "Leakage": []}
     for t, tag in sorted(PERIODS.items(), reverse=True):    # f creciente
-        _, c = parse(ROOT / f"reports/ej1/{arch}/power/freq/power_{tag}ns.rpt")
+        _, c = parse(ROOT / f"reports/{arch}/power/{tag}")
         freqs.append(1e3 / t)                               # MHz
         for k in comps:
             comps[k].append(c[k])

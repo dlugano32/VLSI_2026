@@ -1,0 +1,5 @@
+TOP=interp_zeros
+VARIANT=dg_zero
+PERIOD=1.5 (ver unidades en units.rpt)
+ENABLE_CLOCK_GATING=false
+Setup y hold: ss0p72v125c + Cmax (func_slow).

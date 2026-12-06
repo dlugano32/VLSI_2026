@@ -18,12 +18,13 @@ from collections import defaultdict, deque
 # Pines de salida de las celdas SAED14 (heuristica por nombre)
 OUT_PINS = {"X", "Y", "Z", "Q", "QN", "S", "CO", "GCLK", "ENCLK"}
 RE_INST = re.compile(r"^\s*(\w+)\s+(\\\S+|\w+)\s*\((.*)\)\s*$", re.S)
-RE_PIN = re.compile(r"\.(\w+)\s*\(\s*(\\\S+\s|[^()\s]+)?\s*\)")
+# Nombre escapado (con indice de bus opcional: "\a/b [3]") o identificador simple
+RE_PIN = re.compile(r"\.(\w+)\s*\(\s*(\\\S+\s(?:\s*\[\d+\])?|[^()\s]+)?\s*\)")
 SKIP = {"module", "input", "output", "inout", "wire", "assign", "endmodule"}
 
 
 def clean(name):
-    return name.strip().lstrip("\\").strip()
+    return re.sub(r"\s+", "", name.strip().lstrip("\\"))
 
 
 CLK_PINS = {"CK", "CLK"}
@@ -49,7 +50,8 @@ def parse_netlist(path):
             ref = (cell, inst, pin)
             if pin in CLK_PINS:
                 SEQ_INSTS.add(inst)
-            if pin in OUT_PINS:
+            # "S" es la suma en ADDF/ADDH, pero el select en los MUX
+            if pin in OUT_PINS and not (pin == "S" and "_ADD" not in cell):
                 driver[net] = ref
             else:
                 loads[net].append(ref)
@@ -92,14 +94,25 @@ def main():
 
     nets = list(args.nets)
     if args.from_glitch:
-        from TP3.scripts.python.saif_glitches import parse
+        from saif_glitches import parse
         sdf, func = parse(args.from_glitch), parse(args.func)
         extra = {n: sdf[n][0] - func[n][0] for n in sdf.keys() & func.keys()}
-        nets += [n.split("/")[-1] for n, _ in
+        nets += [n for n, _ in
                  sorted(extra.items(), key=lambda kv: -kv[1])[:args.top]]
 
     driver, loads = parse_netlist(args.netlist)
-    for net in nets:
+
+    def resolve(name):
+        """El SAIF da la jerarquia completa; el netlist puede tenerla con o sin
+        el prefijo de la instancia del core, o solo el nombre local."""
+        parts = name.split("/")
+        for k in range(len(parts)):
+            cand = "/".join(parts[k:])
+            if cand in driver or cand in loads:
+                return cand
+        return name
+
+    for net in map(resolve, nets):
         print(f"\n=== {net}")
         d = driver.get(net)
         print(f"  driver: {d[0]} {d[1]} .{d[2]}" if d else "  driver: (puerto o no encontrado)")

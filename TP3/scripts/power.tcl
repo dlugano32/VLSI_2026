@@ -1,4 +1,5 @@
 set TOP $::env(TOP)
+set VARIANT $::env(VARIANT)
 set LIB_BASE $::env(LIB_BASE)
 set PROJ_ROOT [file normalize [file dirname [info script]]/../..]
 set DB ${LIB_BASE}/db
@@ -12,14 +13,15 @@ set link_path [list * \
 set power_enable_analysis true
 set power_analysis_mode averaged
 
-read_verilog ${PROJ_ROOT}/syn/outputs/${TOP}_netlist.v
+read_verilog ${PROJ_ROOT}/syn/outputs/${VARIANT}/${TOP}_netlist.v
 current_design ${TOP}_top
 link_design
-read_sdc ${PROJ_ROOT}/syn/outputs/${TOP}.sdc
+read_sdc ${PROJ_ROOT}/syn/outputs/${VARIANT}/${TOP}.sdc
 
-read_saif ${PROJ_ROOT}/gls/waves/${TOP}_gls.saif -strip_path fir_tb/u_${TOP}
+read_saif ${PROJ_ROOT}/gls/waves/${TOP}_gls_${VARIANT}.saif -strip_path fir_tb/u_${TOP}
     
 update_power
-report_power > ${PROJ_ROOT}/power/outputs/${TOP}/power.rpt
-report_power -hierarchy > ${PROJ_ROOT}/power/outputs/${TOP}/power_hier.rpt
-report_switching_activity -list_not_annotated > ${PROJ_ROOT}/power/outputs/${TOP}/activity.rpt
+
+report_power > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/power.rpt
+report_power -hierarchy > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/power_hier.rpt
+report_switching_activity -list_not_annotated > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/activity.rpt
