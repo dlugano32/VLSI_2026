@@ -1878,4 +1878,96 @@ decir, con el aislamiento ubicado antes del registro de entrada, el data
 gating no tiene impacto en la frecuencia máxima de ninguna de las dos
 arquitecturas.
 
+\subsection{Relleno fijado en cero}
+\label{sec:ej4-fill}
+
+Como se vio en la Sección~\ref{sec:ej4-implicito}, los multiplicadores por
+relleno no conmutan, pero su hardware sigue presente porque \texttt{i\_fill} es
+una entrada del diseño y la síntesis no puede asumir su valor. Para cerrar el
+análisis se sintetizó la variante \texttt{fill\_zero}, en la que el wrapper ata
+a cero el relleno del núcleo (Listado~\ref{lst:fill-zero}). El resto del RTL es
+idéntico al caso base. El puerto \texttt{i\_fill} del wrapper se conserva para
+mantener la interfaz del testbench, pero queda sin carga.
+
+\begin{lstlisting}[language=Verilog,caption={Wrapper de \textit{zeros} con el relleno fijado en cero (\texttt{fill\_zero}).},label={lst:fill-zero}]
+interp_zeros u_core (
+    .i_clk   (i_clk),
+    .i_rst   (i_rst),
+    .i_en    (i_en),
+    .i_fill  ('0),      // relleno constante
+    .i_data  (i_data),
+    .o_valid (o_valid),
+    .o_data  (o_data)
+);
+\end{lstlisting}
+
+Con el relleno constante, la síntesis propaga el cero a través de
+\texttt{fill\_r}, de los multiplicadores por relleno y de sus registros de
+productos, y elimina toda esa lógica. La variante se sintetizó con la misma
+configuración que el caso base y su potencia se estimó con la actividad de GLS
+con SDF y el estímulo estándar ($d=1$). La Tabla~\ref{tab:ej4-fill} la compara
+con el caso base de \textit{zeros} y con \textit{poly}.
+
+\begin{table}[H]
+    \centering
+    \caption{Inserción de ceros con el relleno fijado en cero, frente al caso base
+    y a la polifásica, con el estímulo estándar a 1.5 ns en \texttt{ss0p72v125c}.}
+    \label{tab:ej4-fill}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lrrrrrrrr@{}}
+        \toprule
+        \textbf{Diseño} & Área & Registros & WNS & Switching & Internal &
+        Leakage & Total & $E_{\mathrm{muestra}}$ \\
+        & [$\mu$m$^2$] & & [ps] & [mW] & [mW] & [$\mu$W] & [mW] & [pJ] \\
+        \midrule
+        Inserción de ceros (caso base) & 22\,661 & 5634 & $+0.009$ & 56.60 & 17.21 & 132.0 & 73.94 & 2.773 \\
+        Inserción de ceros, relleno en 0 & 17\,967 & 5146 & $+0.004$ & 50.10 & 13.94 & 26.32 & 64.07 & 2.403 \\
+        Polifásica                     & 17\,991 & 5146 & $-0.071$ & 51.00 & 14.21 & 26.36 & 65.24 & 2.447 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+Al fijar el relleno, \textit{zeros} pierde 488 registros y 4687 celdas
+combinacionales, y su área baja un 20.7\,\%. El resultado tiene exactamente la
+misma cantidad de registros que \textit{poly} y un área un 0.1\,\% menor. El
+leakage baja un 80.1\,\%, de 132.0 a 26.32~$\mu$W, y queda igual al de
+\textit{poly}. Además de la menor cantidad de celdas, esto se debe a que, con
+menos lógica, la herramienta cierra el timing usando casi solo celdas HVT: pasan
+del 59.1\,\% al 93.4\,\% de las celdas, frente al 92.2\,\% de \textit{poly}. Es
+decir, la diferencia de área y de leakage de la Tabla~\ref{tab:potencia-inicial}
+desaparece por completo.
+
+La potencia total baja de 73.94 a 64.07~mW, un 13.3\,\%. Los 8.70~mW que
+separaban a las dos arquitecturas en la Tabla~\ref{tab:potencia-inicial} no solo
+desaparecen, sino que la diferencia se invierte: con el relleno fijado,
+\textit{zeros} consume 1.17~mW menos que \textit{poly}, un 1.8\,\% menos. La
+Tabla~\ref{tab:ej4-fill-grupos} desglosa esta diferencia por grupo.
+
+\begin{table}[H]
+    \centering
+    \caption{Desglose de potencia por grupo con el relleno fijado en cero, a 1.5 ns.}
+    \label{tab:ej4-fill-grupos}
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Grupo} & \textbf{Zeros [mW]} & \textbf{Relleno en 0 [mW]} &
+        \textbf{Poly [mW]} \\
+        \midrule
+        Combinacional & 51.49 & 40.02 & 43.44 \\
+        Registros     & 17.40 & 19.51 & 17.26 \\
+        Red de clock  & 5.044 & 4.538 & 4.534 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En síntesis, una vez que la herramienta sabe que el relleno es cero, la
+inserción de ceros se reduce por sí sola a una estructura equivalente a la
+polifásica: los mismos registros, la misma potencia de reloj, prácticamente la
+misma área y el mismo leakage. La ventaja que mostraba \textit{poly} en el
+Ejercicio~1 no proviene de la aritmética, que en ambos casos se reduce a los
+mismos 320 productos útiles por bloque, sino del hardware que \textit{zeros}
+mantenía para un relleno que la síntesis no podía suponer constante. Después de
+fijarlo, \textit{poly} deja de ser mejor: \textit{zeros} queda un 1.8\,\% por
+debajo en potencia total, una diferencia que se explica por la estructura del
+netlist que obtuvo la síntesis en cada caso y no por la arquitectura.
+
 \end{document}

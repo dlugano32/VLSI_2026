@@ -1,0 +1,6 @@
+rtl/fill_zero/interp_zeros/fir/fir_pkg.sv
+rtl/fill_zero/interp_zeros/interp_zeros_pkg.sv
+rtl/fill_zero/interp_zeros/fir/sat_trunc.sv
+rtl/fill_zero/interp_zeros/fir/fir.sv
+rtl/fill_zero/interp_zeros/interp_zeros.sv
+rtl/fill_zero/interp_zeros/interp_zeros_top.sv

@@ -1,0 +1,1729 @@
+Warning: Invalid user port delay or slew threshold setting, use default setting. (TIM-205)
+Information: The stitching and editing of coupling caps is turned OFF for design 'interp_zeros.nlib:interp_zeros_top.design'. (TIM-125)
+Information: The RC mode used is RDE for design 'interp_zeros_top'. (NEX-022)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 36574, routed nets = 0, across physical hierarchy nets = 0, parasitics cached nets = 36571, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 20
+        -report_by design
+Design : interp_zeros_top
+Version: Y-2026.03
+Date   : Mon Dec  7 22:39:23 2026
+****************************************
+
+  Startpoint: u_core/FILTERS[28].u_fir/pp_r_reg[4][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[28].u_fir/o_data_reg[8] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[28].u_fir/pp_r_reg[4][3]/CK (SAEDHVT14_FSDPQ_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[28].u_fir/pp_r_reg[4][3]/Q (SAEDHVT14_FSDPQ_V2LP_1)
+                                                   0.116787      0.116787 r
+  DP_OP_3454_2383_62204_J1/U_19/CO (SAEDRVT14_ADDH_0P5)
+                                                   0.062256      0.179043 r
+  DP_OP_3454_2383_62204_J1/U_27/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.089073      0.268116 f
+  DP_OP_3454_2383_62204_J1/U_29/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.077724      0.345840 r
+  DP_OP_3454_2383_62204_J1/U_30/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.087452      0.433292 f
+  ctmTdsLR_1_39953/X (SAEDRVT14_OA221_U_0P5)       0.043373      0.476665 f
+  ctmi_18653/X (SAEDRVT14_AOI21_0P75)              0.020638      0.497303 r
+  ctmi_18652/X (SAEDHVT14_OA21B_1)                 0.018787      0.516090 f
+  ctmi_18651/X (SAEDRVT14_AOI21_0P75)              0.019836      0.535927 r
+  ctmi_18650/X (SAEDHVT14_OA21B_1)                 0.018311      0.554237 f
+  ctmi_18649/X (SAEDLVT14_AOI21_0P75)              0.018291      0.572529 r
+  ctmi_18648/X (SAEDHVT14_OA21B_1)                 0.019913      0.592442 f
+  ctmi_18647/X (SAEDLVT14_AOI21_0P75)              0.018749      0.611191 r
+  ctmi_18646/X (SAEDHVT14_OA21B_1)                 0.019321      0.630512 f
+  ctmi_18645/X (SAEDHVT14_AOI21_0P75)              0.024662      0.655174 r
+  ctmi_18644/X (SAEDHVT14_OA21B_1)                 0.020828      0.676003 f
+  ctmi_18643/X (SAEDRVT14_AOI21_0P75)              0.019169      0.695171 r
+  A35007/X (SAEDHVT14_OA21B_1)                     0.018539      0.713711 f
+  A34984/X (SAEDRVT14_AO21_1)                      0.040569      0.754280 f
+  DP_OP_3454_2383_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046844      0.801125 f
+  DP_OP_3454_2383_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041027      0.842152 f
+  DP_OP_3454_2383_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040588      0.882740 f
+  DP_OP_3454_2383_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041752      0.924492 f
+  DP_OP_3454_2383_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040932      0.965424 f
+  DP_OP_3454_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039768      1.005192 f
+  DP_OP_3454_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040951      1.046143 f
+  DP_OP_3454_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040894      1.087036 f
+  DP_OP_3454_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040131      1.127167 f
+  DP_OP_3454_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039654      1.166821 f
+  DP_OP_3454_2383_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039806      1.206627 f
+  DP_OP_3454_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.041428      1.248055 f
+  ctmi_34907/X (SAEDRVT14_OAI21_0P5)               0.013981      1.262035 r
+  ctmi_34906/X (SAEDRVT14_AO21B_0P5)               0.023556      1.285591 f
+  ctmi_24123/X (SAEDHVT14_OR2_MM_0P75)             0.064659      1.350250 f
+  ctmi_147417/X (SAEDHVT14_AO21_1)                 0.048466      1.398716 f
+  u_core/FILTERS[28].u_fir/o_data_reg[8]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398735 f
+  data arrival time                                              1.398735
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[28].u_fir/o_data_reg[8]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026260      1.398740
+  data required time                                             1.398739
+  --------------------------------------------------------------------------------
+  data required time                                             1.398739
+  data arrival time                                             -1.398735
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000004
+
+
+
+  Startpoint: u_core/FILTERS[33].u_fir/pp_r_reg[7][2] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[37].u_fir/o_data_reg[10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[33].u_fir/pp_r_reg[7][2]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[33].u_fir/pp_r_reg[7][2]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.145321      0.145321 r
+  DP_OP_3461_47224_62204_J1/U_20/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.123386      0.268707 f
+  DP_OP_3461_47224_62204_J1/U_23/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.072060      0.340767 r
+  DP_OP_3461_47224_62204_J1/U_24/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.076332      0.417099 f
+  ctmTdsLR_1_39883/X (SAEDRVT14_OA221_U_0P5)       0.043049      0.460148 f
+  ctmi_18810/X (SAEDRVT14_AOI21_0P75)              0.019169      0.479317 r
+  ctmi_18809/X (SAEDRVT14_OA21B_1)                 0.016403      0.495720 f
+  ctmi_18808/X (SAEDRVT14_AOI21_0P75)              0.022984      0.518703 r
+  ctmi_18807/X (SAEDRVT14_OA21B_1)                 0.020466      0.539169 f
+  ctmi_18806/X (SAEDLVT14_AOI21_0P75)              0.014324      0.553493 r
+  ctmi_18805/X (SAEDRVT14_OA21B_1)                 0.015812      0.569305 f
+  ctmi_18804/X (SAEDLVT14_AOI21_0P75)              0.016155      0.585461 r
+  ctmi_18803/X (SAEDRVT14_OA21B_1)                 0.017128      0.602589 f
+  ctmi_18802/X (SAEDLVT14_AOI21_0P75)              0.013447      0.616035 r
+  ctmi_18801/X (SAEDRVT14_OA21B_1)                 0.015907      0.631943 f
+  ctmi_18800/X (SAEDLVT14_AOI21_0P75)              0.013332      0.645275 r
+  A35005/X (SAEDHVT14_OA21B_1)                     0.018139      0.663414 f
+  A34982/X (SAEDRVT14_AO21_1)                      0.030651      0.694065 f
+  ctmi_18798/X (SAEDRVT14_OAI21_0P5)               0.016518      0.710583 r
+  ctmi_18797/X (SAEDLVT14_AO21B_0P5)               0.019112      0.729694 f
+  DP_OP_3461_47224_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.053329      0.783024 f
+  DP_OP_3461_47224_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051193      0.834217 f
+  DP_OP_3461_47224_62204_J1/U_168/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047054      0.881271 f
+  DP_OP_3461_47224_62204_J1/U_170/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.048771      0.930042 f
+  DP_OP_3461_47224_62204_J1/U_173/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.048771      0.978813 f
+  DP_OP_3461_47224_62204_J1/U_175/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046272      1.025085 f
+  DP_OP_3461_47224_62204_J1/U_178/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.048370      1.073456 f
+  DP_OP_3461_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044441      1.117897 f
+  DP_OP_3461_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042057      1.159954 f
+  DP_OP_3461_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041161      1.201115 f
+  DP_OP_3461_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039806      1.240921 f
+  DP_OP_3461_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.041504      1.282425 f
+  ctmi_34913/X (SAEDRVT14_OAI21_0P5)               0.014496      1.296921 r
+  ctmi_34912/X (SAEDLVT14_AO21B_0P5)               0.017147      1.314068 f
+  ctmi_24107/X (SAEDHVT14_OR2_MM_2)                0.044117      1.358185 f
+  ctmi_147562/X (SAEDHVT14_AO21_1)                 0.038395      1.396580 f
+  u_core/FILTERS[37].u_fir/o_data_reg[10]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000038      1.396618 f
+  data arrival time                                              1.396618
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[37].u_fir/o_data_reg[10]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.028348      1.396652
+  data required time                                             1.396651
+  --------------------------------------------------------------------------------
+  data required time                                             1.396651
+  data arrival time                                             -1.396618
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000033
+
+
+
+  Startpoint: u_core/FILTERS[26].u_fir/pp_r_reg[6][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[31].u_fir/o_data_reg[0] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[26].u_fir/pp_r_reg[6][1]/CK (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[26].u_fir/pp_r_reg[6][1]/QN (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.151863      0.151863 r
+  DP_OP_3451_3121_62204_J1/U_14/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.080967      0.232830 r
+  DP_OP_3451_3121_62204_J1/U_20/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.080261      0.313091 f
+  DP_OP_3451_3121_62204_J1/U_22/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.053272      0.366364 f
+  DP_OP_3451_3121_62204_J1/U_28/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.076847      0.443211 r
+  ctmTdsLR_1_39938/X (SAEDRVT14_OA221_U_0P5)       0.040131      0.483341 r
+  ctmi_18495/X (SAEDRVT14_AOI21_0P75)              0.017948      0.501289 f
+  ctmi_18494/X (SAEDHVT14_OA21B_1)                 0.017452      0.518742 r
+  ctmi_18493/X (SAEDLVT14_AOI21_0P75)              0.011864      0.530605 f
+  ctmi_18492/X (SAEDHVT14_OA21B_1)                 0.017033      0.547638 r
+  ctmi_18491/X (SAEDLVT14_AOI21_0P75)              0.014648      0.562286 f
+  ctmi_18490/X (SAEDHVT14_OA21B_1)                 0.017319      0.579605 r
+  ctmi_18489/X (SAEDLVT14_AOI21_0P75)              0.011616      0.591221 f
+  ctmi_18488/X (SAEDHVT14_OA21B_1)                 0.015926      0.607147 r
+  ctmi_18487/X (SAEDLVT14_AOI21_0P75)              0.014420      0.621567 f
+  ctmi_18486/X (SAEDHVT14_OA21B_1)                 0.017242      0.638809 r
+  ctmi_18485/X (SAEDRVT14_AOI21_0P75)              0.018272      0.657082 f
+  A34999/X (SAEDHVT14_OA21B_1)                     0.019169      0.676250 r
+  A34976/X (SAEDRVT14_AO21_1)                      0.035992      0.712242 r
+  DP_OP_3451_3121_62204_J1/U_161/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.047131      0.759373 r
+  DP_OP_3451_3121_62204_J1/U_164/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042419      0.801792 r
+  DP_OP_3451_3121_62204_J1/U_166/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042362      0.844154 r
+  DP_OP_3451_3121_62204_J1/U_169/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039444      0.883598 r
+  DP_OP_3451_3121_62204_J1/U_171/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041599      0.925198 r
+  DP_OP_3451_3121_62204_J1/U_174/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041924      0.967121 r
+  DP_OP_3451_3121_62204_J1/U_176/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039120      1.006241 r
+  DP_OP_3451_3121_62204_J1/U_179/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039253      1.045494 r
+  DP_OP_3451_3121_62204_J1/U_181/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039577      1.085072 r
+  DP_OP_3451_3121_62204_J1/U_184/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039787      1.124859 r
+  DP_OP_3451_3121_62204_J1/U_186/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.044270      1.169128 r
+  DP_OP_3451_3121_62204_J1/U_189/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040550      1.209679 r
+  DP_OP_3451_3121_62204_J1/U_191/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086021      1.295700 f
+  A13146/X (SAEDHVT14_OA21_1)                      0.058823      1.354523 f
+  ctmi_147476/X (SAEDHVT14_AO21_1)                 0.043888      1.398411 f
+  u_core/FILTERS[31].u_fir/o_data_reg[0]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398430 f
+  data arrival time                                              1.398430
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[31].u_fir/o_data_reg[0]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026504      1.398496
+  data required time                                             1.398495
+  --------------------------------------------------------------------------------
+  data required time                                             1.398495
+  data arrival time                                             -1.398430
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000065
+
+
+
+  Startpoint: u_core/FILTERS[30].u_fir/pp_r_reg[2][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[30].u_fir/o_data_reg[2] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[30].u_fir/pp_r_reg[2][0]/CK (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[30].u_fir/pp_r_reg[2][0]/QN (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.153427      0.153427 r
+  DP_OP_3452_36912_62204_J1/U_8/S (SAEDRVT14_ADDH_0P5)
+                                                   0.066242      0.219669 r
+  ctmi_24078/X (SAEDRVT14_AOI21_0P75)              0.020771      0.240440 f
+  ctmi_24077/X (SAEDHVT14_OA21B_1)                 0.031796      0.272236 r
+  ctmi_24079/X (SAEDHVT14_AO21_1)                  0.033779      0.306015 r
+  ctmi_24076/X (SAEDRVT14_OAI21_0P5)               0.027618      0.333633 f
+  phfnr_buf_34403/X (SAEDHVT14_INV_1)              0.019779      0.353413 r
+  ctmi_25760/X (SAEDRVT14_AOI21_0P75)              0.015621      0.369034 f
+  ctmi_24074/X (SAEDHVT14_AOI21_0P75)              0.031567      0.400600 r
+  ctmi_24081/X (SAEDHVT14_AO21_1)                  0.035477      0.436077 r
+  ctmTdsLR_1_39916/X (SAEDRVT14_OA221_U_0P5)       0.034294      0.470371 r
+  ctmi_18606/X (SAEDRVT14_AOI21_0P75)              0.017815      0.488186 f
+  ctmi_18605/X (SAEDRVT14_OA21B_1)                 0.014992      0.503178 r
+  ctmi_18604/X (SAEDLVT14_AOI21_0P75)              0.014286      0.517464 f
+  ctmi_18603/X (SAEDRVT14_OA21B_1)                 0.015221      0.532684 r
+  ctmi_18602/X (SAEDLVT14_AOI21_0P75)              0.013466      0.546150 f
+  ctmi_18601/X (SAEDRVT14_OA21B_1)                 0.015335      0.561485 r
+  ctmi_18600/X (SAEDLVT14_AOI21_0P75)              0.013866      0.575352 f
+  ctmi_18599/X (SAEDRVT14_OA21B_1)                 0.015068      0.590420 r
+  ctmi_18598/X (SAEDLVT14_AOI21_0P75)              0.014610      0.605030 f
+  ctmi_18597/X (SAEDRVT14_OA21B_1)                 0.016384      0.621414 r
+  ctmi_18596/X (SAEDLVT14_AOI21_0P75)              0.012798      0.634212 f
+  A35001/X (SAEDHVT14_OA21B_1)                     0.017815      0.652027 r
+  A34978/X (SAEDRVT14_AO21_1)                      0.037670      0.689697 r
+  DP_OP_3452_36912_62204_J1/U_161/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.049744      0.739441 r
+  DP_OP_3452_36912_62204_J1/U_164/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041275      0.780716 r
+  DP_OP_3452_36912_62204_J1/U_166/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.048885      0.829601 r
+  DP_OP_3452_36912_62204_J1/U_169/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044250      0.873852 r
+  DP_OP_3452_36912_62204_J1/U_171/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039768      0.913620 r
+  DP_OP_3452_36912_62204_J1/U_174/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039349      0.952969 r
+  DP_OP_3452_36912_62204_J1/U_176/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.038433      0.991402 r
+  DP_OP_3452_36912_62204_J1/U_179/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.038490      1.029892 r
+  DP_OP_3452_36912_62204_J1/U_181/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.044804      1.074696 r
+  DP_OP_3452_36912_62204_J1/U_184/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046024      1.120720 r
+  DP_OP_3452_36912_62204_J1/U_186/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045338      1.166058 r
+  DP_OP_3452_36912_62204_J1/U_189/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045261      1.211319 r
+  DP_OP_3452_36912_62204_J1/U_191/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.085659      1.296978 f
+  A13144/X (SAEDHVT14_OA21_1)                      0.057449      1.354427 f
+  ctmi_147457/X (SAEDHVT14_AO21_1)                 0.043678      1.398106 f
+  u_core/FILTERS[30].u_fir/o_data_reg[2]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398125 f
+  data arrival time                                              1.398125
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[30].u_fir/o_data_reg[2]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026785      1.398215
+  data required time                                             1.398214
+  --------------------------------------------------------------------------------
+  data required time                                             1.398214
+  data arrival time                                             -1.398125
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000089
+
+
+
+  Startpoint: u_core/FILTERS[2].u_fir/pp_r_reg[2][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[2].u_fir/o_data_reg[10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[2].u_fir/pp_r_reg[2][0]/CK (SAEDHVT14_FDPQB_V2LP_2)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[2].u_fir/pp_r_reg[2][0]/QN (SAEDHVT14_FDPQB_V2LP_2)
+                                                   0.126057      0.126057 r
+  DP_OP_3427_36912_62204_J1/U_8/CO (SAEDRVT14_ADDH_0P5)
+                                                   0.051689      0.177746 r
+  DP_OP_3427_36912_62204_J1/U_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.048065      0.225811 r
+  DP_OP_3427_36912_62204_J1/U_16/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041275      0.267086 r
+  DP_OP_3427_36912_62204_J1/U_22/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.075817      0.342903 f
+  ctmTdsLR_1_39900/X (SAEDLVT14_OA221_U_0P5)       0.026188      0.369091 f
+  ctmi_18049/X (SAEDRVT14_AOI21_0P75)              0.026169      0.395260 r
+  ctmi_18048/X (SAEDHVT14_OA21B_1)                 0.022945      0.418205 f
+  ctmi_18047/X (SAEDRVT14_AOI21_0P75)              0.021553      0.439758 r
+  ctmi_18046/X (SAEDRVT14_OA21B_1)                 0.017910      0.457668 f
+  ctmi_18045/X (SAEDRVT14_AOI21_0P75)              0.026474      0.484142 r
+  ctmi_18044/X (SAEDRVT14_OA21B_1)                 0.020962      0.505104 f
+  ctmi_18043/X (SAEDRVT14_AOI21_0P75)              0.017433      0.522537 r
+  ctmi_18042/X (SAEDHVT14_OA21B_1)                 0.016651      0.539188 f
+  ctmi_18041/X (SAEDLVT14_AOI21_0P75)              0.014286      0.553474 r
+  ctmi_18040/X (SAEDRVT14_OA21B_1)                 0.015717      0.569191 f
+  ctmi_18039/X (SAEDRVT14_AOI21_0P75)              0.018997      0.588188 r
+  A34944/X (SAEDRVT14_OA21B_1)                     0.017262      0.605450 f
+  A34918/X (SAEDRVT14_AO21_1)                      0.032558      0.638008 f
+  ctmi_18037/X (SAEDRVT14_OAI21_0P5)               0.019798      0.657806 r
+  ctmi_18036/X (SAEDLVT14_AO21B_0P5)               0.020008      0.677814 f
+  DP_OP_3427_36912_62204_J1/U_161/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.050488      0.728302 f
+  DP_OP_3427_36912_62204_J1/U_164/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.052013      0.780315 f
+  DP_OP_3427_36912_62204_J1/U_166/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051289      0.831604 f
+  DP_OP_3427_36912_62204_J1/U_169/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.050850      0.882454 f
+  DP_OP_3427_36912_62204_J1/U_171/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051327      0.933781 f
+  DP_OP_3427_36912_62204_J1/U_174/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051689      0.985470 f
+  DP_OP_3427_36912_62204_J1/U_176/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.049801      1.035271 f
+  DP_OP_3427_36912_62204_J1/U_179/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047913      1.083183 f
+  DP_OP_3427_36912_62204_J1/U_181/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046520      1.129704 f
+  DP_OP_3427_36912_62204_J1/U_184/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046616      1.176319 f
+  DP_OP_3427_36912_62204_J1/U_186/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043659      1.219978 f
+  DP_OP_3427_36912_62204_J1/U_189/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040340      1.260319 f
+  DP_OP_3427_36912_62204_J1/U_191/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.073299      1.333618 r
+  A13087/X (SAEDRVT14_AO21_2)                      0.041065      1.374683 r
+  ctmi_146967/X (SAEDHVT14_AO21_1)                 0.038776      1.413460 r
+  u_core/FILTERS[2].u_fir/o_data_reg[10]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000057      1.413517 r
+  data arrival time                                              1.413517
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[2].u_fir/o_data_reg[10]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.011285      1.413715
+  data required time                                             1.413715
+  --------------------------------------------------------------------------------
+  data required time                                             1.413715
+  data arrival time                                             -1.413517
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000198
+
+
+
+  Startpoint: u_core/FILTERS[35].u_fir/pp_r_reg[1][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[36].u_fir/o_data_reg[1] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[35].u_fir/pp_r_reg[1][0]/CK (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[35].u_fir/pp_r_reg[1][0]/QN (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.150375      0.150375 r
+  DP_OP_3461_47224_62204_J1/U_8/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.102425      0.252800 f
+  ctmi_25798/X (SAEDHVT14_OR2_MM_0P5)              0.037842      0.290642 f
+  ctmi_23796/X (SAEDRVT14_OAI21_0P5)               0.029507      0.320148 r
+  phfnr_buf_34132/X (SAEDHVT14_INV_1)              0.016441      0.336590 f
+  ctmi_25801/X (SAEDRVT14_AOI21_0P75)              0.016232      0.352821 r
+  ctmi_23795/X (SAEDHVT14_AOI21_0P75)              0.026016      0.378838 f
+  ctmi_23799/X (SAEDHVT14_AO21_1)                  0.036278      0.415115 f
+  ctmTdsLR_1_39884/X (SAEDLVT14_OA221_U_0P5)       0.015411      0.430527 f
+  ctmi_18835/X (SAEDRVT14_AOI21_0P75)              0.015850      0.446377 r
+  ctmi_18834/X (SAEDRVT14_OA21B_1)                 0.016060      0.462437 f
+  ctmi_18833/X (SAEDRVT14_AOI21_0P75)              0.019779      0.482216 r
+  ctmi_18832/X (SAEDRVT14_OA21B_1)                 0.018311      0.500526 f
+  ctmi_18831/X (SAEDRVT14_AOI21_0P75)              0.021820      0.522346 r
+  ctmi_18830/X (SAEDRVT14_OA21B_1)                 0.018215      0.540562 f
+  ctmi_18829/X (SAEDRVT14_AOI21_0P75)              0.024624      0.565186 r
+  ctmi_18828/X (SAEDRVT14_OA21B_1)                 0.019703      0.584888 f
+  ctmi_18827/X (SAEDRVT14_AOI21_0P75)              0.020962      0.605850 r
+  ctmi_18826/X (SAEDRVT14_OA21B_1)                 0.019150      0.625000 f
+  ctmi_18825/X (SAEDLVT14_AOI21_0P75)              0.014744      0.639744 r
+  A35003/X (SAEDHVT14_OA21B_1)                     0.017719      0.657463 f
+  A34980/X (SAEDRVT14_AO21_1)                      0.032730      0.690193 f
+  ctmi_18823/X (SAEDRVT14_OAI21_0P5)               0.019436      0.709629 r
+  ctmi_18822/X (SAEDLVT14_AO21B_0P5)               0.021057      0.730686 f
+  DP_OP_3462_2383_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.054245      0.784931 f
+  DP_OP_3462_2383_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.049572      0.834503 f
+  DP_OP_3462_2383_62204_J1/U_168/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047092      0.881596 f
+  DP_OP_3462_2383_62204_J1/U_170/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046215      0.927811 f
+  DP_OP_3462_2383_62204_J1/U_173/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047264      0.975075 f
+  DP_OP_3462_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044003      1.019077 f
+  DP_OP_3462_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044289      1.063366 f
+  DP_OP_3462_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044098      1.107464 f
+  DP_OP_3462_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043392      1.150856 f
+  DP_OP_3462_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041580      1.192436 f
+  DP_OP_3462_2383_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042095      1.234531 f
+  DP_OP_3462_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042629      1.277161 f
+  ctmi_34915/X (SAEDHVT14_OAI21_0P5)               0.015526      1.292686 r
+  ctmi_34914/X (SAEDLVT14_AO21B_0P5)               0.017948      1.310635 f
+  ctmi_24106/X (SAEDHVT14_OR2_MM_2)                0.044155      1.354790 f
+  ctmi_147560/X (SAEDHVT14_AO21_1)                 0.040073      1.394863 f
+  u_core/FILTERS[36].u_fir/o_data_reg[1]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000038      1.394901 f
+  data arrival time                                              1.394901
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[36].u_fir/o_data_reg[1]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.029887      1.395113
+  data required time                                             1.395112
+  --------------------------------------------------------------------------------
+  data required time                                             1.395112
+  data arrival time                                             -1.394901
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000211
+
+
+
+  Startpoint: u_core/in_r_reg[9][2] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[17].u_fir/pp_r_reg[15][21] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/in_r_reg[9][2]/CK (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/in_r_reg[9][2]/Q (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.145721      0.145721 f
+  ctmi_144951/X (SAEDRVT14_ND2_CDC_1)              0.047150      0.192871 r
+  ctmi_144950/X (SAEDHVT14_OAI21_0P5)              0.045605      0.238476 f
+  phfnr_buf_33853/X (SAEDRVT14_INV_S_1)            0.026550      0.265026 r
+  A28947/X (SAEDRVT14_AN3_0P75)                    0.032959      0.297985 r
+  A16206/X (SAEDHVT14_AN2B_MM_1)                   0.033283      0.331268 f
+  A16207/X (SAEDHVT14_AN2B_MM_1)                   0.044155      0.375423 r
+  A28986/X (SAEDLVT14_AOI21_0P75)                  0.037117      0.412540 f
+  ctmi_144965/X (SAEDHVT14_NR2_1)                  0.052032      0.464573 r
+  ctmi_24308/X (SAEDHVT14_OR2_MM_1)                0.040302      0.504875 r
+  A29001/X (SAEDRVT14_AO32_1)                      0.035686      0.540562 r
+  A29002/X (SAEDHVT14_ND2B_U_0P5)                  0.035076      0.575638 f
+  ctmi_145085/X (SAEDRVT14_OAI21_0P5)              0.030670      0.606308 r
+  ctmi_145098/X (SAEDRVT14_NR2_MM_1)               0.020828      0.627136 f
+  A16229/X (SAEDRVT14_AN2B_MM_1)                   0.032673      0.659809 r
+  A29120/CO (SAEDRVT14_ADDF_V1_1)                  0.041370      0.701180 r
+  U137561/A135105137563/CO (SAEDRVT14_ADDF_V1_1)   0.048027      0.749207 r
+  U137561/A135106137564/CO (SAEDRVT14_ADDF_V1_1)   0.048294      0.797501 r
+  A29118/CO (SAEDRVT14_ADDF_V1_1)                  0.045834      0.843334 r
+  A29119/CO (SAEDRVT14_ADDF_V1_1)                  0.045071      0.888405 r
+  A29114/CO (SAEDHVT14_ADDF_V1_1)                  0.048695      0.937099 r
+  A29111/CO (SAEDHVT14_ADDF_V1_1)                  0.048656      0.985756 r
+  A29110/CO (SAEDHVT14_ADDF_V1_1)                  0.049877      1.035633 r
+  A29107/CO (SAEDHVT14_ADDF_V1_1)                  0.052052      1.087685 r
+  A29104/CO (SAEDHVT14_ADDF_V1_1)                  0.051022      1.138706 r
+  A29103/CO (SAEDHVT14_ADDF_V1_1)                  0.050163      1.188869 r
+  A29102/CO (SAEDHVT14_ADDF_V1_1)                  0.048676      1.237545 r
+  A29101/CO (SAEDHVT14_ADDF_V1_1)                  0.047970      1.285515 r
+  A29034/X (SAEDRVT14_NR2_MM_1)                    0.018063      1.303577 f
+  ctmi_145066/X (SAEDHVT14_AOI21_0P75)             0.037212      1.340790 r
+  A29051/X (SAEDHVT14_OAI22_0P5)                   0.043354      1.384144 f
+  u_core/FILTERS[17].u_fir/pp_r_reg[15][21]/D (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000019      1.384163 f
+  data arrival time                                              1.384163
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[17].u_fir/pp_r_reg[15][21]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.040616      1.384384
+  data required time                                             1.384383
+  --------------------------------------------------------------------------------
+  data required time                                             1.384383
+  data arrival time                                             -1.384163
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000220
+
+
+
+  Startpoint: u_core/FILTERS[35].u_fir/pp_r_reg[1][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[36].u_fir/o_data_reg[0] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[35].u_fir/pp_r_reg[1][0]/CK (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[35].u_fir/pp_r_reg[1][0]/QN (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.150375      0.150375 r
+  DP_OP_3461_47224_62204_J1/U_8/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.102425      0.252800 f
+  ctmi_25798/X (SAEDHVT14_OR2_MM_0P5)              0.037842      0.290642 f
+  ctmi_23796/X (SAEDRVT14_OAI21_0P5)               0.029507      0.320148 r
+  phfnr_buf_34132/X (SAEDHVT14_INV_1)              0.016441      0.336590 f
+  ctmi_25801/X (SAEDRVT14_AOI21_0P75)              0.016232      0.352821 r
+  ctmi_23795/X (SAEDHVT14_AOI21_0P75)              0.026016      0.378838 f
+  ctmi_23799/X (SAEDHVT14_AO21_1)                  0.036278      0.415115 f
+  ctmTdsLR_1_39884/X (SAEDLVT14_OA221_U_0P5)       0.015411      0.430527 f
+  ctmi_18835/X (SAEDRVT14_AOI21_0P75)              0.015850      0.446377 r
+  ctmi_18834/X (SAEDRVT14_OA21B_1)                 0.016060      0.462437 f
+  ctmi_18833/X (SAEDRVT14_AOI21_0P75)              0.019779      0.482216 r
+  ctmi_18832/X (SAEDRVT14_OA21B_1)                 0.018311      0.500526 f
+  ctmi_18831/X (SAEDRVT14_AOI21_0P75)              0.021820      0.522346 r
+  ctmi_18830/X (SAEDRVT14_OA21B_1)                 0.018215      0.540562 f
+  ctmi_18829/X (SAEDRVT14_AOI21_0P75)              0.024624      0.565186 r
+  ctmi_18828/X (SAEDRVT14_OA21B_1)                 0.019703      0.584888 f
+  ctmi_18827/X (SAEDRVT14_AOI21_0P75)              0.020962      0.605850 r
+  ctmi_18826/X (SAEDRVT14_OA21B_1)                 0.019150      0.625000 f
+  ctmi_18825/X (SAEDLVT14_AOI21_0P75)              0.014744      0.639744 r
+  A35003/X (SAEDHVT14_OA21B_1)                     0.017719      0.657463 f
+  A34980/X (SAEDRVT14_AO21_1)                      0.032730      0.690193 f
+  ctmi_18823/X (SAEDRVT14_OAI21_0P5)               0.019436      0.709629 r
+  ctmi_18822/X (SAEDLVT14_AO21B_0P5)               0.021057      0.730686 f
+  DP_OP_3462_2383_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.054245      0.784931 f
+  DP_OP_3462_2383_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.049572      0.834503 f
+  DP_OP_3462_2383_62204_J1/U_168/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047092      0.881596 f
+  DP_OP_3462_2383_62204_J1/U_170/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046215      0.927811 f
+  DP_OP_3462_2383_62204_J1/U_173/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047264      0.975075 f
+  DP_OP_3462_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044003      1.019077 f
+  DP_OP_3462_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044289      1.063366 f
+  DP_OP_3462_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044098      1.107464 f
+  DP_OP_3462_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043392      1.150856 f
+  DP_OP_3462_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041580      1.192436 f
+  DP_OP_3462_2383_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042095      1.234531 f
+  DP_OP_3462_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042629      1.277161 f
+  ctmi_34915/X (SAEDHVT14_OAI21_0P5)               0.015526      1.292686 r
+  ctmi_34914/X (SAEDLVT14_AO21B_0P5)               0.017948      1.310635 f
+  ctmi_24106/X (SAEDHVT14_OR2_MM_2)                0.044155      1.354790 f
+  ctmi_147561/X (SAEDHVT14_AO21_1)                 0.040073      1.394863 f
+  u_core/FILTERS[36].u_fir/o_data_reg[0]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000038      1.394901 f
+  data arrival time                                              1.394901
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[36].u_fir/o_data_reg[0]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.029875      1.395125
+  data required time                                             1.395125
+  --------------------------------------------------------------------------------
+  data required time                                             1.395125
+  data arrival time                                             -1.394901
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000223
+
+
+
+  Startpoint: u_core/FILTERS[28].u_fir/pp_r_reg[4][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[28].u_fir/o_data_reg[9] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[28].u_fir/pp_r_reg[4][3]/CK (SAEDHVT14_FSDPQ_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[28].u_fir/pp_r_reg[4][3]/Q (SAEDHVT14_FSDPQ_V2LP_1)
+                                                   0.116787      0.116787 r
+  DP_OP_3454_2383_62204_J1/U_19/CO (SAEDRVT14_ADDH_0P5)
+                                                   0.062256      0.179043 r
+  DP_OP_3454_2383_62204_J1/U_27/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.089073      0.268116 f
+  DP_OP_3454_2383_62204_J1/U_29/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.077724      0.345840 r
+  DP_OP_3454_2383_62204_J1/U_30/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.087452      0.433292 f
+  ctmTdsLR_1_39953/X (SAEDRVT14_OA221_U_0P5)       0.043373      0.476665 f
+  ctmi_18653/X (SAEDRVT14_AOI21_0P75)              0.020638      0.497303 r
+  ctmi_18652/X (SAEDHVT14_OA21B_1)                 0.018787      0.516090 f
+  ctmi_18651/X (SAEDRVT14_AOI21_0P75)              0.019836      0.535927 r
+  ctmi_18650/X (SAEDHVT14_OA21B_1)                 0.018311      0.554237 f
+  ctmi_18649/X (SAEDLVT14_AOI21_0P75)              0.018291      0.572529 r
+  ctmi_18648/X (SAEDHVT14_OA21B_1)                 0.019913      0.592442 f
+  ctmi_18647/X (SAEDLVT14_AOI21_0P75)              0.018749      0.611191 r
+  ctmi_18646/X (SAEDHVT14_OA21B_1)                 0.019321      0.630512 f
+  ctmi_18645/X (SAEDHVT14_AOI21_0P75)              0.024662      0.655174 r
+  ctmi_18644/X (SAEDHVT14_OA21B_1)                 0.020828      0.676003 f
+  ctmi_18643/X (SAEDRVT14_AOI21_0P75)              0.019169      0.695171 r
+  A35007/X (SAEDHVT14_OA21B_1)                     0.018539      0.713711 f
+  A34984/X (SAEDRVT14_AO21_1)                      0.040569      0.754280 f
+  DP_OP_3454_2383_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046844      0.801125 f
+  DP_OP_3454_2383_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041027      0.842152 f
+  DP_OP_3454_2383_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040588      0.882740 f
+  DP_OP_3454_2383_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041752      0.924492 f
+  DP_OP_3454_2383_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040932      0.965424 f
+  DP_OP_3454_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039768      1.005192 f
+  DP_OP_3454_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040951      1.046143 f
+  DP_OP_3454_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040894      1.087036 f
+  DP_OP_3454_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040131      1.127167 f
+  DP_OP_3454_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039654      1.166821 f
+  DP_OP_3454_2383_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039806      1.206627 f
+  DP_OP_3454_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.041428      1.248055 f
+  ctmi_34907/X (SAEDRVT14_OAI21_0P5)               0.013981      1.262035 r
+  ctmi_34906/X (SAEDRVT14_AO21B_0P5)               0.023556      1.285591 f
+  ctmi_24123/X (SAEDHVT14_OR2_MM_0P75)             0.064659      1.350250 f
+  ctmi_147416/X (SAEDHVT14_AO21_1)                 0.048351      1.398602 f
+  u_core/FILTERS[28].u_fir/o_data_reg[9]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398621 f
+  data arrival time                                              1.398621
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[28].u_fir/o_data_reg[9]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026114      1.398886
+  data required time                                             1.398885
+  --------------------------------------------------------------------------------
+  data required time                                             1.398885
+  data arrival time                                             -1.398621
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000265
+
+
+
+  Startpoint: u_core/FILTERS[27].u_fir/pp_r_reg[1][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[27].u_fir/o_data_reg[3] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[27].u_fir/pp_r_reg[1][1]/CK (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[27].u_fir/pp_r_reg[1][1]/QN (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.151539      0.151539 r
+  DP_OP_3447_3121_62204_J1/U_9/S (SAEDRVT14_ADDH_0P5)
+                                                   0.062637      0.214176 r
+  DP_OP_3447_3121_62204_J1/U_11/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044136      0.258312 r
+  DP_OP_3447_3121_62204_J1/U_16/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047226      0.305538 r
+  DP_OP_3447_3121_62204_J1/U_22/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044231      0.349770 r
+  DP_OP_3447_3121_62204_J1/U_28/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.077477      0.427246 f
+  ctmTdsLR_1_39903/X (SAEDRVT14_OA221_U_0P5)       0.043926      0.471172 f
+  ctmi_18538/X (SAEDRVT14_AOI21_0P75)              0.021362      0.492535 r
+  ctmi_18537/X (SAEDRVT14_OA21B_1)                 0.017796      0.510330 f
+  ctmi_18536/X (SAEDRVT14_AOI21_0P75)              0.021496      0.531826 r
+  ctmi_18535/X (SAEDRVT14_OA21B_1)                 0.019073      0.550900 f
+  ctmi_18534/X (SAEDRVT14_AOI21_0P75)              0.018749      0.569649 r
+  ctmi_18533/X (SAEDRVT14_OA21B_1)                 0.016174      0.585823 f
+  ctmi_18532/X (SAEDRVT14_AOI21_0P75)              0.022755      0.608578 r
+  ctmi_18531/X (SAEDHVT14_OA21B_1)                 0.020466      0.629044 f
+  ctmi_18530/X (SAEDRVT14_AOI21_0P75)              0.020142      0.649185 r
+  ctmi_18529/X (SAEDRVT14_OA21B_1)                 0.017910      0.667095 f
+  ctmi_18528/X (SAEDLVT14_AOI21_0P75)              0.013103      0.680199 r
+  A35000/X (SAEDRVT14_OA21B_1)                     0.014954      0.695152 f
+  A34977/X (SAEDRVT14_AO21_1)                      0.038128      0.733280 f
+  DP_OP_3447_3121_62204_J1/U_161/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046749      0.780029 f
+  DP_OP_3447_3121_62204_J1/U_164/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041733      0.821762 f
+  DP_OP_3447_3121_62204_J1/U_166/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042877      0.864639 f
+  DP_OP_3447_3121_62204_J1/U_169/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043621      0.908260 f
+  DP_OP_3447_3121_62204_J1/U_171/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043373      0.951633 f
+  DP_OP_3447_3121_62204_J1/U_174/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044842      0.996475 f
+  DP_OP_3447_3121_62204_J1/U_176/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042477      1.038952 f
+  DP_OP_3447_3121_62204_J1/U_179/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046577      1.085529 f
+  DP_OP_3447_3121_62204_J1/U_181/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040989      1.126518 f
+  DP_OP_3447_3121_62204_J1/U_184/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040283      1.166801 f
+  DP_OP_3447_3121_62204_J1/U_186/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040741      1.207542 f
+  DP_OP_3447_3121_62204_J1/U_189/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040092      1.247635 f
+  DP_OP_3447_3121_62204_J1/U_191/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.073147      1.320782 r
+  A13137/X (SAEDHVT14_AO21_1)                      0.053635      1.374416 r
+  ctmi_147405/X (SAEDHVT14_AO21_1)                 0.041389      1.415806 r
+  u_core/FILTERS[27].u_fir/o_data_reg[3]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.415825 r
+  data arrival time                                              1.415825
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[27].u_fir/o_data_reg[3]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.008877      1.416123
+  data required time                                             1.416123
+  --------------------------------------------------------------------------------
+  data required time                                             1.416123
+  data arrival time                                             -1.415825
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000298
+
+
+
+  Startpoint: u_core/FILTERS[25].u_fir/pp_r_reg[3][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[25].u_fir/o_data_reg[8] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[25].u_fir/pp_r_reg[3][3]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[25].u_fir/pp_r_reg[3][3]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.138168      0.138168 r
+  DP_OP_3449_47224_62204_J1/U_19/CO (SAEDHVT14_ADDH_0P5)
+                                                   0.064259      0.202427 r
+  DP_OP_3449_47224_62204_J1/U_27/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.094013      0.296440 f
+  DP_OP_3449_47224_62204_J1/U_29/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.074329      0.370770 r
+  DP_OP_3449_47224_62204_J1/U_30/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.076370      0.447140 f
+  ctmTdsLR_1_39978/X (SAEDRVT14_OA221_U_0P5)       0.043983      0.491123 f
+  ctmi_18560/X (SAEDRVT14_AOI21_0P75)              0.019855      0.510979 r
+  ctmi_18559/X (SAEDRVT14_OA21B_1)                 0.017033      0.528011 f
+  ctmi_18558/X (SAEDLVT14_AOI21_0P75)              0.017891      0.545902 r
+  ctmi_18557/X (SAEDRVT14_OA21B_1)                 0.019455      0.565357 f
+  ctmi_18556/X (SAEDRVT14_AOI21_0P75)              0.018120      0.583477 r
+  ctmi_18555/X (SAEDRVT14_OA21B_1)                 0.015774      0.599251 f
+  ctmi_18554/X (SAEDRVT14_AOI21_0P75)              0.019455      0.618706 r
+  ctmi_18553/X (SAEDRVT14_OA21B_1)                 0.017281      0.635986 f
+  ctmi_18552/X (SAEDLVT14_AOI21_0P75)              0.018597      0.654583 r
+  ctmi_18551/X (SAEDRVT14_OA21B_1)                 0.019035      0.673618 f
+  ctmi_18550/X (SAEDRVT14_AOI21_0P75)              0.022182      0.695801 r
+  A34992/X (SAEDRVT14_OA21B_1)                     0.019703      0.715504 f
+  A34969/X (SAEDRVT14_AO21_1)                      0.035381      0.750885 f
+  DP_OP_3449_47224_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.052681      0.803566 f
+  DP_OP_3449_47224_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.050220      0.853786 f
+  DP_OP_3449_47224_62204_J1/U_168/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.049534      0.903320 f
+  DP_OP_3449_47224_62204_J1/U_170/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.048103      0.951424 f
+  DP_OP_3449_47224_62204_J1/U_173/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046253      0.997677 f
+  DP_OP_3449_47224_62204_J1/U_175/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045567      1.043243 f
+  DP_OP_3449_47224_62204_J1/U_178/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045795      1.089039 f
+  DP_OP_3449_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041313      1.130352 f
+  DP_OP_3449_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040531      1.170883 f
+  DP_OP_3449_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040722      1.211605 f
+  DP_OP_3449_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041084      1.252689 f
+  DP_OP_3449_47224_62204_J1/U_190/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.037270      1.289959 f
+  ctmi_34901/X (SAEDRVT14_OAI21_0P5)               0.013599      1.303558 r
+  ctmi_34900/X (SAEDLVT14_AO21B_0P5)               0.017052      1.320610 f
+  ctmi_24122/X (SAEDRVT14_OR2_MM_2)                0.040016      1.360626 f
+  ctmi_147366/X (SAEDHVT14_AO21_1)                 0.036602      1.397228 f
+  u_core/FILTERS[25].u_fir/o_data_reg[8]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000038      1.397266 f
+  data arrival time                                              1.397266
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[25].u_fir/o_data_reg[8]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.027420      1.397580
+  data required time                                             1.397579
+  --------------------------------------------------------------------------------
+  data required time                                             1.397579
+  data arrival time                                             -1.397266
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000313
+
+
+
+  Startpoint: u_core/FILTERS[32].u_fir/pp_r_reg[4][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[32].u_fir/o_data_reg[5] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[32].u_fir/pp_r_reg[4][3]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[32].u_fir/pp_r_reg[4][3]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.134811      0.134811 r
+  DP_OP_3458_2383_62204_J1/U_19/CO (SAEDRVT14_ADDH_0P5)
+                                                   0.071392      0.206203 r
+  DP_OP_3458_2383_62204_J1/U_27/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.091400      0.297604 f
+  DP_OP_3458_2383_62204_J1/U_29/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.074348      0.371952 r
+  DP_OP_3458_2383_62204_J1/U_30/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.087318      0.459270 f
+  ctmTdsLR_1_39954/X (SAEDRVT14_OA221_U_0P5)       0.044079      0.503349 f
+  ctmi_18743/X (SAEDRVT14_AOI21_0P75)              0.021782      0.525131 r
+  ctmi_18742/X (SAEDRVT14_OA21B_1)                 0.018520      0.543652 f
+  ctmi_18741/X (SAEDLVT14_AOI21_0P75)              0.014629      0.558281 r
+  ctmi_18740/X (SAEDHVT14_OA21B_1)                 0.016556      0.574837 f
+  ctmi_18739/X (SAEDLVT14_AOI21_0P75)              0.014877      0.589714 r
+  ctmi_18738/X (SAEDHVT14_OA21B_1)                 0.019455      0.609169 f
+  ctmi_18737/X (SAEDLVT14_AOI21_0P75)              0.015125      0.624294 r
+  ctmi_18736/X (SAEDHVT14_OA21B_1)                 0.016613      0.640907 f
+  ctmi_18735/X (SAEDLVT14_AOI21_0P75)              0.013103      0.654011 r
+  A35010/X (SAEDHVT14_OA21B_1)                     0.016174      0.670185 f
+  A34987/X (SAEDRVT14_AO21_1)                      0.030556      0.700741 f
+  ctmi_18733/X (SAEDRVT14_OAI21_0P5)               0.017052      0.717793 r
+  ctmi_18732/X (SAEDLVT14_AO21B_0P5)               0.018921      0.736713 f
+  DP_OP_3458_2383_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.050812      0.787525 f
+  DP_OP_3458_2383_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043259      0.830784 f
+  DP_OP_3458_2383_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041447      0.872231 f
+  DP_OP_3458_2383_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041656      0.913887 f
+  DP_OP_3458_2383_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040131      0.954018 f
+  DP_OP_3458_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039825      0.993843 f
+  DP_OP_3458_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041180      1.035023 f
+  DP_OP_3458_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041332      1.076355 f
+  DP_OP_3458_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039940      1.116295 f
+  DP_OP_3458_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040321      1.156616 f
+  DP_OP_3458_2383_62204_J1/U_188/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045242      1.201859 f
+  DP_OP_3458_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042534      1.244392 f
+  ctmi_34911/X (SAEDRVT14_OAI21_0P5)               0.014992      1.259384 r
+  ctmi_34910/X (SAEDRVT14_AO21B_0P5)               0.022545      1.281929 f
+  ctmi_24125/X (SAEDHVT14_OR2_MM_0P75)             0.064106      1.346035 f
+  ctmi_147488/X (SAEDHVT14_AO21_1)                 0.050735      1.396770 f
+  u_core/FILTERS[32].u_fir/o_data_reg[5]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.396790 f
+  data arrival time                                              1.396790
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[32].u_fir/o_data_reg[5]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.027884      1.397116
+  data required time                                             1.397115
+  --------------------------------------------------------------------------------
+  data required time                                             1.397115
+  data arrival time                                             -1.396790
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000325
+
+
+
+  Startpoint: u_core/FILTERS[3].u_fir/pp_r_reg[5][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[5].u_fir/o_data_reg[10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[3].u_fir/pp_r_reg[5][3]/CK (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[3].u_fir/pp_r_reg[5][3]/QN (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.120544      0.120544 f
+  DP_OP_3425_2383_62204_J1/U_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.075397      0.195942 f
+  DP_OP_3431_47224_62204_J1/U_16/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.078831      0.274773 r
+  DP_OP_3431_47224_62204_J1/U_18/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086422      0.361195 f
+  ctmi_23851/X (SAEDRVT14_AOI21_0P75)              0.019302      0.380497 r
+  ctmi_23846/X (SAEDHVT14_OA21B_1)                 0.023880      0.404377 f
+  ctmi_23852/X (SAEDHVT14_AO21_1)                  0.033016      0.437393 f
+  ctmTdsLR_1_40004/X (SAEDRVT14_OA221_U_0P5)       0.024357      0.461750 f
+  ctmi_18138/X (SAEDRVT14_AOI21_0P75)              0.024452      0.486202 r
+  ctmi_18137/X (SAEDRVT14_OA21B_1)                 0.021095      0.507298 f
+  ctmi_18136/X (SAEDRVT14_AOI21_0P75)              0.021229      0.528526 r
+  ctmi_18135/X (SAEDRVT14_OA21B_1)                 0.017872      0.546398 f
+  ctmi_18134/X (SAEDRVT14_AOI21_0P75)              0.021019      0.567417 r
+  ctmi_18133/X (SAEDRVT14_OA21B_1)                 0.019073      0.586491 f
+  ctmi_18132/X (SAEDLVT14_AOI21_0P75)              0.018082      0.604572 r
+  ctmi_18131/X (SAEDHVT14_OA21B_1)                 0.019112      0.623684 f
+  ctmi_18130/X (SAEDLVT14_AOI21_0P75)              0.017567      0.641251 r
+  A34956/X (SAEDHVT14_OA21B_1)                     0.019188      0.660439 f
+  A34931/X (SAEDRVT14_AO21_1)                      0.036316      0.696754 f
+  ctmi_18128/X (SAEDRVT14_OAI21_0P5)               0.020351      0.717106 r
+  ctmi_18127/X (SAEDLVT14_AO21B_0P5)               0.019531      0.736637 f
+  DP_OP_3431_47224_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051041      0.787678 f
+  DP_OP_3431_47224_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.059643      0.847321 f
+  DP_OP_3431_47224_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.052986      0.900307 f
+  DP_OP_3431_47224_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044003      0.944309 f
+  DP_OP_3431_47224_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046520      0.990829 f
+  DP_OP_3431_47224_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044212      1.035042 f
+  DP_OP_3431_47224_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041637      1.076679 f
+  DP_OP_3431_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040302      1.116982 f
+  DP_OP_3431_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039825      1.156807 f
+  DP_OP_3431_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039349      1.196156 f
+  DP_OP_3431_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039501      1.235657 f
+  DP_OP_3431_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.041809      1.277466 f
+  ctmi_34885/X (SAEDRVT14_OAI21_0P5)               0.013714      1.291180 r
+  ctmi_34884/X (SAEDRVT14_AO21B_0P5)               0.024509      1.315689 f
+  ctmi_24112/X (SAEDHVT14_OR2_MM_2)                0.048141      1.363831 f
+  ctmi_147018/X (SAEDHVT14_AO21_1)                 0.035362      1.399193 f
+  u_core/FILTERS[5].u_fir/o_data_reg[10]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.399212 f
+  data arrival time                                              1.399212
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[5].u_fir/o_data_reg[10]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.025454      1.399546
+  data required time                                             1.399545
+  --------------------------------------------------------------------------------
+  data required time                                             1.399545
+  data arrival time                                             -1.399212
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000333
+
+
+
+  Startpoint: u_core/FILTERS[35].u_fir/pp_r_reg[5][4] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[35].u_fir/o_data_reg[4] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[35].u_fir/pp_r_reg[5][4]/CK (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[35].u_fir/pp_r_reg[5][4]/QN (SAEDHVT14_FDPQB_V2LP_0P5)
+                                                   0.151005      0.151005 r
+  DP_OP_3455_3121_62204_J1/U_23/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.081654      0.232658 r
+  DP_OP_3455_3121_62204_J1/U_31/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.089893      0.322552 f
+  DP_OP_3455_3121_62204_J1/U_33/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.078831      0.401382 r
+  DP_OP_3455_3121_62204_J1/U_34/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086403      0.487785 f
+  ctmi_18673/X (SAEDRVT14_OA21B_1)                 0.025539      0.513325 f
+  ctmi_18672/X (SAEDHVT14_AOI21_0P75)              0.021725      0.535049 r
+  ctmi_18671/X (SAEDRVT14_OA21B_1)                 0.018101      0.553150 f
+  ctmi_18670/X (SAEDRVT14_AOI21_0P75)              0.018654      0.571804 r
+  ctmi_18669/X (SAEDHVT14_OA21B_1)                 0.018234      0.590038 f
+  ctmi_18668/X (SAEDRVT14_AOI21_0P75)              0.021839      0.611877 r
+  ctmi_18667/X (SAEDHVT14_OA21B_1)                 0.018864      0.630741 f
+  ctmi_18666/X (SAEDRVT14_AOI21_0P75)              0.017910      0.648651 r
+  ctmi_18665/X (SAEDHVT14_OA21B_1)                 0.016727      0.665379 f
+  ctmi_18664/X (SAEDRVT14_AOI21_0P75)              0.018196      0.683575 r
+  A34995/X (SAEDHVT14_OA21B_1)                     0.017319      0.700893 f
+  A34972/X (SAEDRVT14_AO21_1)                      0.031796      0.732689 f
+  DP_OP_3455_3121_62204_J1/U_161/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047932      0.780621 f
+  DP_OP_3455_3121_62204_J1/U_164/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047073      0.827694 f
+  DP_OP_3455_3121_62204_J1/U_166/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047073      0.874767 f
+  DP_OP_3455_3121_62204_J1/U_169/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.046635      0.921402 f
+  DP_OP_3455_3121_62204_J1/U_171/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045853      0.967255 f
+  DP_OP_3455_3121_62204_J1/U_174/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.047760      1.015015 f
+  DP_OP_3455_3121_62204_J1/U_176/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042362      1.057377 f
+  DP_OP_3455_3121_62204_J1/U_179/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041275      1.098652 f
+  DP_OP_3455_3121_62204_J1/U_181/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041237      1.139889 f
+  DP_OP_3455_3121_62204_J1/U_184/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040913      1.180801 f
+  DP_OP_3455_3121_62204_J1/U_186/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040417      1.221218 f
+  DP_OP_3455_3121_62204_J1/U_189/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040245      1.261463 f
+  DP_OP_3455_3121_62204_J1/U_191/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.077572      1.339035 r
+  A13153/X (SAEDRVT14_AO21_2)                      0.042000      1.381035 r
+  ctmi_147540/X (SAEDHVT14_AO21_1)                 0.034924      1.415958 r
+  u_core/FILTERS[35].u_fir/o_data_reg[4]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.415977 r
+  data arrival time                                              1.415977
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[35].u_fir/o_data_reg[4]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.008643      1.416357
+  data required time                                             1.416356
+  --------------------------------------------------------------------------------
+  data required time                                             1.416356
+  data arrival time                                             -1.415977
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000379
+
+
+
+  Startpoint: u_core/FILTERS[8].u_fir/pp_r_reg[4][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[9].u_fir/o_data_reg[4] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[8].u_fir/pp_r_reg[4][1]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[8].u_fir/pp_r_reg[4][1]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.144615      0.144615 f
+  DP_OP_3430_47224_62204_J1/U_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.084686      0.229301 f
+  DP_OP_3430_47224_62204_J1/U_16/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.083561      0.312862 r
+  DP_OP_3430_47224_62204_J1/U_18/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086632      0.399494 f
+  ctmi_23867/X (SAEDRVT14_AOI21_0P75)              0.017872      0.417366 r
+  ctmi_23862/X (SAEDHVT14_OA21B_1)                 0.029106      0.446472 f
+  ctmi_23868/X (SAEDHVT14_AO21_1)                  0.036831      0.483303 f
+  ctmTdsLR_1_39976/X (SAEDRVT14_OA221_U_0P5)       0.024891      0.508194 f
+  ctmi_18113/X (SAEDRVT14_AOI21_0P75)              0.023136      0.531330 r
+  ctmi_18112/X (SAEDRVT14_OA21B_1)                 0.019073      0.550404 f
+  ctmi_18111/X (SAEDRVT14_AOI21_0P75)              0.019131      0.569534 r
+  ctmi_18110/X (SAEDRVT14_OA21B_1)                 0.017376      0.586910 f
+  ctmi_18109/X (SAEDLVT14_AOI21_0P75)              0.018349      0.605259 r
+  ctmi_18108/X (SAEDRVT14_OA21B_1)                 0.019817      0.625076 f
+  ctmi_18107/X (SAEDLVT14_AOI21_0P75)              0.014763      0.639839 r
+  ctmi_18106/X (SAEDRVT14_OA21B_1)                 0.016193      0.656033 f
+  ctmi_18105/X (SAEDLVT14_AOI21_0P75)              0.015488      0.671520 r
+  A34959/X (SAEDRVT14_OA21B_1)                     0.018024      0.689545 f
+  A34934/X (SAEDHVT14_AO21_1)                      0.036163      0.725708 f
+  ctmi_18103/X (SAEDRVT14_OAI21_0P5)               0.019493      0.745201 r
+  ctmi_18102/X (SAEDLVT14_AO21B_0P5)               0.020084      0.765285 f
+  DP_OP_3430_47224_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.050621      0.815907 f
+  DP_OP_3430_47224_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.047779      0.863686 f
+  DP_OP_3430_47224_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044231      0.907917 f
+  DP_OP_3430_47224_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042725      0.950642 f
+  DP_OP_3430_47224_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040245      0.990887 f
+  DP_OP_3430_47224_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039082      1.029968 f
+  DP_OP_3430_47224_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039597      1.069565 f
+  DP_OP_3430_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039272      1.108837 f
+  DP_OP_3430_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039406      1.148243 f
+  DP_OP_3430_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040035      1.188278 f
+  DP_OP_3430_47224_62204_J1/U_188/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045280      1.233559 f
+  DP_OP_3430_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042820      1.276379 f
+  ctmi_34883/X (SAEDRVT14_OAI21_0P5)               0.013847      1.290226 r
+  ctmi_34882/X (SAEDRVT14_AO21B_0P5)               0.023594      1.313820 f
+  ctmi_23151/X (SAEDHVT14_AN2_MM_2)                0.048904      1.362724 f
+  ctmi_147098/X (SAEDHVT14_AO21_1)                 0.035553      1.398277 f
+  u_core/FILTERS[9].u_fir/o_data_reg[4]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398296 f
+  data arrival time                                              1.398296
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[9].u_fir/o_data_reg[4]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026297      1.398703
+  data required time                                             1.398702
+  --------------------------------------------------------------------------------
+  data required time                                             1.398702
+  data arrival time                                             -1.398296
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000406
+
+
+
+  Startpoint: u_core/FILTERS[3].u_fir/pp_r_reg[5][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[5].u_fir/o_data_reg[4] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[3].u_fir/pp_r_reg[5][3]/CK (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[3].u_fir/pp_r_reg[5][3]/QN (SAEDHVT14_FDPQB_V2LP_1)
+                                                   0.120544      0.120544 f
+  DP_OP_3425_2383_62204_J1/U_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.075397      0.195942 f
+  DP_OP_3431_47224_62204_J1/U_16/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.078831      0.274773 r
+  DP_OP_3431_47224_62204_J1/U_18/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086422      0.361195 f
+  ctmi_23851/X (SAEDRVT14_AOI21_0P75)              0.019302      0.380497 r
+  ctmi_23846/X (SAEDHVT14_OA21B_1)                 0.023880      0.404377 f
+  ctmi_23852/X (SAEDHVT14_AO21_1)                  0.033016      0.437393 f
+  ctmTdsLR_1_40004/X (SAEDRVT14_OA221_U_0P5)       0.024357      0.461750 f
+  ctmi_18138/X (SAEDRVT14_AOI21_0P75)              0.024452      0.486202 r
+  ctmi_18137/X (SAEDRVT14_OA21B_1)                 0.021095      0.507298 f
+  ctmi_18136/X (SAEDRVT14_AOI21_0P75)              0.021229      0.528526 r
+  ctmi_18135/X (SAEDRVT14_OA21B_1)                 0.017872      0.546398 f
+  ctmi_18134/X (SAEDRVT14_AOI21_0P75)              0.021019      0.567417 r
+  ctmi_18133/X (SAEDRVT14_OA21B_1)                 0.019073      0.586491 f
+  ctmi_18132/X (SAEDLVT14_AOI21_0P75)              0.018082      0.604572 r
+  ctmi_18131/X (SAEDHVT14_OA21B_1)                 0.019112      0.623684 f
+  ctmi_18130/X (SAEDLVT14_AOI21_0P75)              0.017567      0.641251 r
+  A34956/X (SAEDHVT14_OA21B_1)                     0.019188      0.660439 f
+  A34931/X (SAEDRVT14_AO21_1)                      0.036316      0.696754 f
+  ctmi_18128/X (SAEDRVT14_OAI21_0P5)               0.020351      0.717106 r
+  ctmi_18127/X (SAEDLVT14_AO21B_0P5)               0.019531      0.736637 f
+  DP_OP_3431_47224_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051041      0.787678 f
+  DP_OP_3431_47224_62204_J1/U_165/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.059643      0.847321 f
+  DP_OP_3431_47224_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.052986      0.900307 f
+  DP_OP_3431_47224_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044003      0.944309 f
+  DP_OP_3431_47224_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046520      0.990829 f
+  DP_OP_3431_47224_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.044212      1.035042 f
+  DP_OP_3431_47224_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041637      1.076679 f
+  DP_OP_3431_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040302      1.116982 f
+  DP_OP_3431_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039825      1.156807 f
+  DP_OP_3431_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039349      1.196156 f
+  DP_OP_3431_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039501      1.235657 f
+  DP_OP_3431_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.041809      1.277466 f
+  ctmi_34885/X (SAEDRVT14_OAI21_0P5)               0.013714      1.291180 r
+  ctmi_34884/X (SAEDRVT14_AO21B_0P5)               0.024509      1.315689 f
+  ctmi_24112/X (SAEDHVT14_OR2_MM_2)                0.048141      1.363831 f
+  ctmi_147030/X (SAEDHVT14_AO21_1)                 0.035286      1.399117 f
+  u_core/FILTERS[5].u_fir/o_data_reg[4]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.399136 f
+  data arrival time                                              1.399136
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[5].u_fir/o_data_reg[4]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.025369      1.399631
+  data required time                                             1.399630
+  --------------------------------------------------------------------------------
+  data required time                                             1.399630
+  data arrival time                                             -1.399136
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000495
+
+
+
+  Startpoint: u_core/FILTERS[17].u_fir/pp_r_reg[3][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[17].u_fir/o_data_reg[9] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[17].u_fir/pp_r_reg[3][3]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[17].u_fir/pp_r_reg[3][3]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.128860      0.128860 r
+  DP_OP_3441_47224_62204_J1/U_19/CO (SAEDRVT14_ADDH_0P5)
+                                                   0.055885      0.184746 r
+  DP_OP_3441_47224_62204_J1/U_27/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.093918      0.278664 f
+  DP_OP_3441_47224_62204_J1/U_29/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.079403      0.358067 r
+  DP_OP_3441_47224_62204_J1/U_30/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.087376      0.445442 f
+  ctmTdsLR_1_39948/X (SAEDRVT14_OA221_U_0P5)       0.043297      0.488739 f
+  ctmi_18380/X (SAEDRVT14_AOI21_0P75)              0.023651      0.512390 r
+  ctmi_18379/X (SAEDRVT14_OA21B_1)                 0.020027      0.532417 f
+  ctmi_18378/X (SAEDRVT14_AOI21_0P75)              0.022717      0.555134 r
+  ctmi_18377/X (SAEDRVT14_OA21B_1)                 0.020180      0.575314 f
+  ctmi_18376/X (SAEDRVT14_AOI21_0P75)              0.020256      0.595570 r
+  ctmi_18375/X (SAEDHVT14_OA21B_1)                 0.018444      0.614014 f
+  ctmi_18374/X (SAEDLVT14_AOI21_0P75)              0.018749      0.632763 r
+  ctmi_18373/X (SAEDHVT14_OA21B_1)                 0.020447      0.653210 f
+  ctmi_18372/X (SAEDLVT14_AOI21_0P75)              0.016823      0.670033 r
+  ctmi_18371/X (SAEDHVT14_OA21B_1)                 0.018291      0.688324 f
+  ctmi_18370/X (SAEDRVT14_AOI21_0P75)              0.017567      0.705891 r
+  A34965/X (SAEDHVT14_OA21B_1)                     0.017281      0.723171 f
+  A34940/X (SAEDRVT14_AO21_1)                      0.041122      0.764294 f
+  DP_OP_3441_47224_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.049534      0.813828 f
+  DP_OP_3441_47224_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043240      0.857067 f
+  DP_OP_3441_47224_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042782      0.899849 f
+  DP_OP_3441_47224_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041714      0.941563 f
+  DP_OP_3441_47224_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039825      0.981388 f
+  DP_OP_3441_47224_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040817      1.022205 f
+  DP_OP_3441_47224_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040722      1.062927 f
+  DP_OP_3441_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039845      1.102772 f
+  DP_OP_3441_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041027      1.143799 f
+  DP_OP_3441_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040188      1.183987 f
+  DP_OP_3441_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040245      1.224232 f
+  DP_OP_3441_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.043182      1.267414 f
+  ctmi_34893/X (SAEDRVT14_OAI21_0P5)               0.014229      1.281643 r
+  ctmi_34892/X (SAEDRVT14_AO21B_0P5)               0.021973      1.303616 f
+  ctmi_24118/X (SAEDHVT14_OR2_MM_1P5)              0.054340      1.357956 f
+  ctmi_147229/X (SAEDHVT14_AO21_1)                 0.039921      1.397877 f
+  u_core/FILTERS[17].u_fir/o_data_reg[9]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.397896 f
+  data arrival time                                              1.397896
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[17].u_fir/o_data_reg[9]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026590      1.398410
+  data required time                                             1.398409
+  --------------------------------------------------------------------------------
+  data required time                                             1.398409
+  data arrival time                                             -1.397896
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000514
+
+
+
+  Startpoint: u_core/FILTERS[8].u_fir/pp_r_reg[4][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[8].u_fir/o_data_reg[4] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[8].u_fir/pp_r_reg[4][1]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[8].u_fir/pp_r_reg[4][1]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.144615      0.144615 f
+  DP_OP_3430_47224_62204_J1/U_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.084686      0.229301 f
+  DP_OP_3432_2383_62204_J1/U_16/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.079365      0.308666 r
+  DP_OP_3432_2383_62204_J1/U_18/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.086708      0.395374 f
+  ctmi_23859/X (SAEDRVT14_AOI21_0P75)              0.018272      0.413647 r
+  ctmi_23854/X (SAEDHVT14_OA21B_1)                 0.024891      0.438538 f
+  ctmi_23860/X (SAEDHVT14_AO21_1)                  0.033836      0.472374 f
+  ctmTdsLR_1_39977/X (SAEDRVT14_OA221_U_0P5)       0.024815      0.497189 f
+  ctmi_18159/X (SAEDRVT14_AOI21_0P75)              0.024319      0.521507 r
+  ctmi_18158/X (SAEDRVT14_OA21B_1)                 0.020695      0.542202 f
+  ctmi_18157/X (SAEDRVT14_AOI21_0P75)              0.020676      0.562878 r
+  ctmi_18156/X (SAEDRVT14_OA21B_1)                 0.018082      0.580959 f
+  ctmi_18155/X (SAEDLVT14_AOI21_0P75)              0.019016      0.599976 r
+  ctmi_18154/X (SAEDHVT14_OA21B_1)                 0.020676      0.620651 f
+  ctmi_18153/X (SAEDRVT14_AOI21_0P75)              0.020046      0.640697 r
+  ctmi_18152/X (SAEDHVT14_OA21B_1)                 0.018005      0.658703 f
+  ctmi_18151/X (SAEDLVT14_AOI21_0P75)              0.013962      0.672665 r
+  A34957/X (SAEDHVT14_OA21B_1)                     0.017815      0.690479 f
+  A34932/X (SAEDRVT14_AO21_1)                      0.040283      0.730762 f
+  ctmi_18149/X (SAEDRVT14_OAI21_0P5)               0.022488      0.753250 r
+  ctmi_18148/X (SAEDLVT14_AO21B_0P5)               0.020809      0.774059 f
+  DP_OP_3432_2383_62204_J1/U_163/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.047035      0.821095 f
+  DP_OP_3432_2383_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.047798      0.868893 f
+  DP_OP_3432_2383_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046730      0.915623 f
+  DP_OP_3432_2383_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042229      0.957851 f
+  DP_OP_3432_2383_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040150      0.998001 f
+  DP_OP_3432_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040417      1.038418 f
+  DP_OP_3432_2383_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039921      1.078339 f
+  DP_OP_3432_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039234      1.117573 f
+  DP_OP_3432_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040150      1.157722 f
+  DP_OP_3432_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040970      1.198692 f
+  DP_OP_3432_2383_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041008      1.239700 f
+  DP_OP_3432_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042725      1.282425 f
+  ctmi_34887/X (SAEDRVT14_OAI21_0P5)               0.014858      1.297283 r
+  ctmi_34886/X (SAEDRVT14_AO21B_0P5)               0.025387      1.322670 f
+  ctmi_23149/X (SAEDRVT14_AN2_MM_2)                0.043850      1.366520 f
+  ctmi_147081/X (SAEDHVT14_AO21_1)                 0.032578      1.399097 f
+  u_core/FILTERS[8].u_fir/o_data_reg[4]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.399117 f
+  data arrival time                                              1.399117
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[8].u_fir/o_data_reg[4]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.025357      1.399643
+  data required time                                             1.399643
+  --------------------------------------------------------------------------------
+  data required time                                             1.399643
+  data arrival time                                             -1.399117
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000526
+
+
+
+  Startpoint: u_core/FILTERS[20].u_fir/pp_r_reg[4][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[21].u_fir/o_data_reg[1] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[20].u_fir/pp_r_reg[4][1]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[20].u_fir/pp_r_reg[4][1]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.144157      0.144157 f
+  DP_OP_3445_47224_62204_J1/U_10/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.087090      0.231247 f
+  DP_OP_3445_47224_62204_J1/U_16/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.084629      0.315876 r
+  DP_OP_3445_47224_62204_J1/U_18/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.087414      0.403290 f
+  ctmi_23915/X (SAEDRVT14_AOI21_0P75)              0.018520      0.421810 r
+  ctmi_23910/X (SAEDRVT14_OA21B_1)                 0.026054      0.447865 f
+  ctmi_23916/X (SAEDRVT14_AO21_1)                  0.031719      0.479584 f
+  ctmTdsLR_1_39915/X (SAEDRVT14_OA221_U_0P5)       0.024319      0.503902 f
+  ctmi_18470/X (SAEDRVT14_AOI21_0P75)              0.024433      0.528336 r
+  ctmi_18469/X (SAEDRVT14_OA21B_1)                 0.020561      0.548897 f
+  ctmi_18468/X (SAEDLVT14_AOI21_0P75)              0.016346      0.565243 r
+  ctmi_18467/X (SAEDRVT14_OA21B_1)                 0.017548      0.582790 f
+  ctmi_18466/X (SAEDLVT14_AOI21_0P75)              0.014038      0.596828 r
+  ctmi_18465/X (SAEDHVT14_OA21B_1)                 0.016193      0.613022 f
+  ctmi_18464/X (SAEDLVT14_AOI21_0P75)              0.020504      0.633526 r
+  ctmi_18463/X (SAEDHVT14_OA21B_1)                 0.021210      0.654736 f
+  ctmi_18462/X (SAEDLVT14_AOI21_0P75)              0.014935      0.669670 r
+  A35013/X (SAEDHVT14_OA21B_1)                     0.017567      0.687237 f
+  A34990/X (SAEDRVT14_AO21_1)                      0.038166      0.725403 f
+  ctmi_18460/X (SAEDRVT14_OAI21_0P5)               0.021381      0.746784 r
+  ctmi_18459/X (SAEDLVT14_AO21B_0P5)               0.021324      0.768108 f
+  DP_OP_3445_47224_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.054512      0.822620 f
+  DP_OP_3445_47224_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.046577      0.869198 f
+  DP_OP_3445_47224_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.045147      0.914345 f
+  DP_OP_3445_47224_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043354      0.957699 f
+  DP_OP_3445_47224_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041256      0.998955 f
+  DP_OP_3445_47224_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040913      1.039867 f
+  DP_OP_3445_47224_62204_J1/U_178/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040970      1.080837 f
+  DP_OP_3445_47224_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040379      1.121216 f
+  DP_OP_3445_47224_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039425      1.160641 f
+  DP_OP_3445_47224_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039062      1.199703 f
+  DP_OP_3445_47224_62204_J1/U_188/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039959      1.239662 f
+  DP_OP_3445_47224_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042858      1.282520 f
+  ctmi_34897/X (SAEDRVT14_OAI21_0P5)               0.014858      1.297379 r
+  ctmi_34896/X (SAEDRVT14_AO21B_0P5)               0.023403      1.320782 f
+  ctmi_23163/X (SAEDRVT14_AN2_MM_2)                0.042877      1.363659 f
+  ctmi_147305/X (SAEDHVT14_AO21_1)                 0.034142      1.397800 f
+  u_core/FILTERS[21].u_fir/o_data_reg[1]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.397820 f
+  data arrival time                                              1.397820
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[21].u_fir/o_data_reg[1]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.026639      1.398361
+  data required time                                             1.398360
+  --------------------------------------------------------------------------------
+  data required time                                             1.398360
+  data arrival time                                             -1.397820
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000541
+
+
+
+  Startpoint: u_core/FILTERS[12].u_fir/pp_r_reg[4][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Endpoint: u_core/FILTERS[12].u_fir/o_data_reg[3] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: i_clk
+  Path Type: max
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (ideal)                      0.000000      0.000000
+
+  u_core/FILTERS[12].u_fir/pp_r_reg[4][3]/CK (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.000000      0.000000 r
+  u_core/FILTERS[12].u_fir/pp_r_reg[4][3]/Q (SAEDHVT14_FSDPQ_V2LP_0P5)
+                                                   0.122852      0.122852 r
+  DP_OP_3438_2383_62204_J1/U_19/CO (SAEDHVT14_ADDH_0P5)
+                                                   0.073700      0.196552 r
+  DP_OP_3438_2383_62204_J1/U_27/S (SAEDHVT14_ADDF_V1_1)
+                                                   0.103321      0.299873 f
+  DP_OP_3438_2383_62204_J1/U_29/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.073509      0.373383 r
+  DP_OP_3438_2383_62204_J1/U_30/S (SAEDRVT14_ADDF_V1_1)
+                                                   0.075417      0.448799 f
+  ctmTdsLR_1_39947/X (SAEDRVT14_OA221_U_0P5)       0.042038      0.490837 f
+  ctmi_18315/X (SAEDRVT14_AOI21_0P75)              0.019073      0.509911 r
+  ctmi_18314/X (SAEDRVT14_OA21B_1)                 0.017281      0.527191 f
+  ctmi_18313/X (SAEDRVT14_AOI21_0P75)              0.017357      0.544548 r
+  ctmi_18312/X (SAEDRVT14_OA21B_1)                 0.015774      0.560322 f
+  ctmi_18311/X (SAEDRVT14_AOI21_0P75)              0.021267      0.581589 r
+  ctmi_18310/X (SAEDRVT14_OA21B_1)                 0.018749      0.600338 f
+  ctmi_18309/X (SAEDLVT14_AOI21_0P75)              0.016346      0.616684 r
+  ctmi_18308/X (SAEDRVT14_OA21B_1)                 0.017738      0.634422 f
+  ctmi_18307/X (SAEDLVT14_AOI21_0P75)              0.014210      0.648632 r
+  ctmi_18306/X (SAEDHVT14_OA21B_1)                 0.016499      0.665131 f
+  ctmi_18305/X (SAEDLVT14_AOI21_0P75)              0.014153      0.679283 r
+  A34960/X (SAEDHVT14_OA21B_1)                     0.017128      0.696411 f
+  A34935/X (SAEDRVT14_AO21_1)                      0.036449      0.732861 f
+  DP_OP_3438_2383_62204_J1/U_163/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.051918      0.784779 f
+  DP_OP_3438_2383_62204_J1/U_165/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.043812      0.828590 f
+  DP_OP_3438_2383_62204_J1/U_168/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.042076      0.870667 f
+  DP_OP_3438_2383_62204_J1/U_170/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041256      0.911922 f
+  DP_OP_3438_2383_62204_J1/U_173/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040302      0.952225 f
+  DP_OP_3438_2383_62204_J1/U_175/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.039940      0.992165 f
+  DP_OP_3438_2383_62204_J1/U_178/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045586      1.037750 f
+  DP_OP_3438_2383_62204_J1/U_180/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041656      1.079407 f
+  DP_OP_3438_2383_62204_J1/U_183/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.041237      1.120644 f
+  DP_OP_3438_2383_62204_J1/U_185/CO (SAEDRVT14_ADDF_V1_1)
+                                                   0.040703      1.161346 f
+  DP_OP_3438_2383_62204_J1/U_188/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.045853      1.207199 f
+  DP_OP_3438_2383_62204_J1/U_190/CO (SAEDHVT14_ADDF_V1_1)
+                                                   0.042381      1.249580 f
+  ctmi_34891/X (SAEDRVT14_OAI21_0P5)               0.013504      1.263084 r
+  ctmi_34890/X (SAEDRVT14_AO21B_0P5)               0.022221      1.285305 f
+  ctmi_24115/X (SAEDHVT14_OR2_MM_0P75)             0.064926      1.350231 f
+  ctmi_147150/X (SAEDHVT14_AO21_1)                 0.048523      1.398754 f
+  u_core/FILTERS[12].u_fir/o_data_reg[3]/D (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000019      1.398773 f
+  data arrival time                                              1.398773
+
+  clock i_clk (rise edge)                          1.500000      1.500000
+  clock network delay (ideal)                      0.000000      1.500000
+  u_core/FILTERS[12].u_fir/o_data_reg[3]/CK (SAEDHVT14_FSDPQ_V2LP_2)
+                                                   0.000000      1.500000 r
+  clock uncertainty                               -0.075000      1.425000
+  library setup time                              -0.025662      1.399338
+  data required time                                             1.399337
+  --------------------------------------------------------------------------------
+  data required time                                             1.399337
+  data arrival time                                             -1.398773
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.000564
+
+
+1

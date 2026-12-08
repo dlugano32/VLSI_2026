@@ -1,0 +1,23 @@
+****************************************
+Report : area
+Design : interp_zeros_top
+Version: Y-2026.03
+Date   : Mon Dec  7 22:39:23 2026
+****************************************
+
+Number of ports:                          858
+Number of nets:                         36576
+Number of cells:                        28050
+Number of combinational cells:          22904
+Number of sequential cells:              5146
+Number of macros/black boxes:               0
+Number of buf/inv:                       1787
+Number of references:                     186
+
+Combinational area:                  12205.96
+Buf/Inv area:                          321.23
+Noncombinational area:                5760.63
+Macro/Black Box area:                    0.00
+
+Total cell area:                     17966.59
+1
