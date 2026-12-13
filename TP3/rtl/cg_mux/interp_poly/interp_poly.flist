@@ -1,0 +1,6 @@
+rtl/cg_mux/interp_poly/fir/fir_pkg.sv
+rtl/cg_mux/interp_poly/interp_poly_pkg.sv
+rtl/cg_mux/interp_poly/fir/sat_trunc.sv
+rtl/cg_mux/interp_poly/fir/fir.sv
+rtl/cg_mux/interp_poly/interp_poly.sv
+rtl/cg_mux/interp_poly/interp_poly_top.sv

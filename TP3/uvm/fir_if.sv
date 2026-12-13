@@ -1,6 +1,6 @@
 interface fir_if
     import fir_pkg::*;
-    import interp_poly_pkg::*;
+    import interp_zeros_pkg::*;
 (
     input logic clk
 );

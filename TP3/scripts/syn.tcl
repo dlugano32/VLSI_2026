@@ -5,9 +5,9 @@
 ###############################################################################
 
 # Configuracion de la corrida. Mantener iguales al comparar arquitecturas.
-set EXERCISE ej1
+set EXERCISE ej5
 set VARIANT $::env(VARIANT)
-set ENABLE_CLOCK_GATING false
+set ENABLE_CLOCK_GATING true
 set TOP $::env(TOP)
 set LIB_BASE $::env(LIB_BASE)
 set PROJ_ROOT [file normalize [file dirname [info script]]/../..]
@@ -111,6 +111,7 @@ set_scenario_status func_slow -active true -setup true -hold true -leakage_power
 # Para el Ejercicio 5 cambiar ENABLE_CLOCK_GATING a true; no hay -gate_clock.
 if {$ENABLE_CLOCK_GATING} {
     set_clock_gating_objects -include [get_modules ${TOP}_top]
+    #set_propagated_clock [all_clocks]
 } else {
     set_clock_gating_objects -exclude [get_modules ${TOP}_top]
 }
@@ -133,6 +134,7 @@ current_scenario func_slow
 report_units > $OUT_DIR/units.rpt
 report_scenarios > $OUT_DIR/scenarios.rpt
 report_timing -delay_type max -max_paths 20 -significant_digits 6 > $OUT_DIR/timing.rpt
+report_timing -delay_type min -max_paths 20 -significant_digits 6 > $OUT_DIR/timing_hold.rpt
 report_area > $OUT_DIR/area.rpt
 report_power > $OUT_DIR/power.rpt
 report_qor -significant_digits 6 > $OUT_DIR/qor.rpt
@@ -156,7 +158,7 @@ puts $run_file "Setup y hold: ss0p72v125c + Cmax (func_slow)."
 close $run_file
 
 foreach report_name {
-    units scenarios timing area power qor cg vt_groups 
+    units scenarios timing timing_hold area power qor cg vt_groups
     pvt_slow run_conditions
 } {
     file copy -force $OUT_DIR/${report_name}.rpt $REPORT_DIR
