@@ -4,10 +4,12 @@
 #   - unico corner celda+parasitic: slow(ss+Cmax) para setup y hold
 ###############################################################################
 
-# Configuracion de la corrida. Mantener iguales al comparar arquitecturas.
 set EXERCISE ej5
 set VARIANT $::env(VARIANT)
-set ENABLE_CLOCK_GATING true
+set ENABLE_CLOCK_GATING [expr {[info exists ::env(CG)]  ? $::env(CG)  : false}]
+set CG_MINBW           [expr {[info exists ::env(CG_MINBW)] ? $::env(CG_MINBW) : ""}]
+set ENABLE_CTS          [expr {[info exists ::env(CTS)] ? $::env(CTS) : false}]
+set CTS_TO build_clock
 set TOP $::env(TOP)
 set LIB_BASE $::env(LIB_BASE)
 set PROJ_ROOT [file normalize [file dirname [info script]]/../..]
@@ -111,20 +113,36 @@ set_scenario_status func_slow -active true -setup true -hold true -leakage_power
 # Para el Ejercicio 5 cambiar ENABLE_CLOCK_GATING a true; no hay -gate_clock.
 if {$ENABLE_CLOCK_GATING} {
     set_clock_gating_objects -include [get_modules ${TOP}_top]
-    #set_propagated_clock [all_clocks]
+    # Ejercicio 5c: ancho minimo de banco al que se le inserta ICG (make syn CG_MINBW=4).
+    if {$CG_MINBW ne ""} {
+        set_clock_gating_options -minimum_bitwidth $CG_MINBW
+    }
 } else {
     set_clock_gating_objects -exclude [get_modules ${TOP}_top]
 }
 
-
 # Reportes separados por ejercicio, arquitectura, periodo y variante.
-set REPORT_DIR $PROJ_ROOT/reports/$EXERCISE/$TOP/${VARIANT}_T${PERIOD}_cg${ENABLE_CLOCK_GATING}
+set CTS_TAG [expr {$ENABLE_CTS ? "_cts" : ""}]
+set BW_TAG  [expr {$ENABLE_CLOCK_GATING && $CG_MINBW ne "" ? "_bw$CG_MINBW" : ""}]
+set REPORT_DIR $PROJ_ROOT/reports/$EXERCISE/$TOP/${VARIANT}_T${PERIOD}_cg${ENABLE_CLOCK_GATING}${BW_TAG}${CTS_TAG}
 file mkdir $REPORT_DIR
 
 ###############################################################################
 # Sintesis
 ###############################################################################
 compile_fusion
+
+###############################################################################
+# Arbol de reloj (opcional)
+###############################################################################
+# El SDC declara el reloj como red ideal, lo que impide que CTS inserte buffers.
+# Se la quita y, despues de CTS, el reloj pasa a propagado: la STA, el SDF y el
+# SDC exportado (que usa PrimeTime) incluyen el retardo real del arbol.
+if {$ENABLE_CTS} {
+    remove_ideal_network [get_ports $CLK_PORT]
+    clock_opt -from build_clock -to $CTS_TO
+    set_propagated_clock [all_clocks]
+}
 
 ###############################################################################
 # Reportes y salidas
@@ -139,8 +157,14 @@ report_area > $OUT_DIR/area.rpt
 report_power > $OUT_DIR/power.rpt
 report_qor -significant_digits 6 > $OUT_DIR/qor.rpt
 report_clock_gating > $OUT_DIR/cg.rpt
+if {[catch {report_clock_gating_options > $OUT_DIR/cg_options.rpt}]} { set f [open $OUT_DIR/cg_options.rpt w]; puts $f "report_clock_gating_options no disponible"; close $f }
 report_threshold_voltage_groups > $OUT_DIR/vt_groups.rpt
 report_pvt > $OUT_DIR/pvt_slow.rpt
+if {$ENABLE_CTS} {
+    report_clock_qor > $OUT_DIR/clock_qor.rpt
+} else {
+    set f [open $OUT_DIR/clock_qor.rpt w]; puts $f "Sin CTS (reloj ideal)"; close $f
+}
 
 # El SDF y el SDC exportados corresponden al unico escenario slow usado para GLS.
 write_sdf $OUT_DIR/${TOP}.sdf
@@ -154,12 +178,14 @@ puts $run_file "TOP=$TOP"
 puts $run_file "VARIANT=$VARIANT"
 puts $run_file "PERIOD=$PERIOD (ver unidades en units.rpt)"
 puts $run_file "ENABLE_CLOCK_GATING=$ENABLE_CLOCK_GATING"
+puts $run_file "CG_MINBW=[expr {$CG_MINBW eq "" ? "default" : $CG_MINBW}]"
+puts $run_file "ENABLE_CTS=$ENABLE_CTS (clock_opt hasta $CTS_TO)"
 puts $run_file "Setup y hold: ss0p72v125c + Cmax (func_slow)."
 close $run_file
 
 foreach report_name {
-    units scenarios timing timing_hold area power qor cg vt_groups
-    pvt_slow run_conditions
+    units scenarios timing timing_hold area power qor cg cg_options vt_groups
+    pvt_slow run_conditions clock_qor
 } {
     file copy -force $OUT_DIR/${report_name}.rpt $REPORT_DIR
 }

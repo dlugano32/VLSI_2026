@@ -1,5 +1,0 @@
-TOP=interp_poly
-VARIANT=cg_en
-PERIOD=1.5 (ver unidades en units.rpt)
-ENABLE_CLOCK_GATING=true
-Setup y hold: ss0p72v125c + Cmax (func_slow).

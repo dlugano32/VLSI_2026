@@ -1,6 +1,12 @@
+//! Paquete de la arquitectura bajo prueba. El Makefile lo define con
+//! +define+TOP_PKG=<top>_pkg; por defecto, interp_zeros.
+`ifndef TOP_PKG
+`define TOP_PKG interp_zeros_pkg
+`endif
+
 interface fir_if
     import fir_pkg::*;
-    import interp_zeros_pkg::*;
+    import `TOP_PKG::*;
 (
     input logic clk
 );

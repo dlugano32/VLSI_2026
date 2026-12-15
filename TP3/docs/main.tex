@@ -1970,4 +1970,419 @@ fijarlo, \textit{poly} deja de ser mejor: \textit{zeros} queda un 1.8\,\% por
 debajo en potencia total, una diferencia que se explica por la estructura del
 netlist que obtuvo la síntesis en cada caso y no por la arquitectura.
 
+\section{Ejercicio 5: clock gating}
+\label{sec:ej5}
+
+El clock gating apaga el reloj de los registros que no necesitan actualizarse.
+En los ciclos sin bloque válido, los registros de entrada, de historia y de
+salida conservan su valor, pero en el caso base el reloj sigue llegando a todos
+ellos en cada ciclo. Todas las mediciones de este ejercicio se hicieron con el
+estímulo con huecos ($d=0.5$) de la Sección~\ref{sec:ej4-huecos}.
+
+\subsection{Referencia con multiplexor de realimentación}
+\label{sec:ej5-mux}
+
+Como referencia se escribió la variante \texttt{cg\_mux}, en la que los tres
+grupos de registros se habilitan con un multiplexor de realimentación explícito
+(Listado~\ref{lst:cg-mux}). El registro de entrada \texttt{in\_r} se habilita con
+\texttt{i\_en}, la historia \texttt{hist\_r} con \texttt{valid\_r} y la salida
+\texttt{o\_data} de cada filtro con \texttt{valid\_rr}, que se agregó como
+entrada \texttt{i\_en} del módulo \texttt{fir}. Sin el enable, cada registro
+recarga su propio valor. El resto del RTL es idéntico al caso base, en las dos
+arquitecturas.
+
+\begin{lstlisting}[language=Verilog,caption={Enable como multiplexor de realimentación explícito (\texttt{cg\_mux}), en el registro de entrada.},label={lst:cg-mux}]
+par_din_t in_d;
+assign in_d = i_en ? i_data : in_r;
+
+always_ff @(posedge i_clk) begin
+    in_r <= in_d;
+end
+\end{lstlisting}
+
+La variante se sintetizó con el clock gating deshabilitado. El reporte de clock
+gating confirma que no tiene ninguna celda ICG, por lo que todos los bits
+habilitados quedan implementados como un multiplexor más un flip-flop.
+
+\subsection{Clock gating inferido}
+\label{sec:ej5-icg}
+
+En la variante \texttt{cg\_en} los mismos registros se reescribieron con el
+patrón de enable del Listado~\ref{lst:cg-en}, que la herramienta reconoce como
+candidato a clock gating, y se sintetizaron con el clock gating habilitado.
+
+\begin{lstlisting}[language=Verilog,caption={Enable apto para la inferencia de clock gating (\texttt{cg\_en}), en el registro de entrada.},label={lst:cg-en}]
+always_ff @(posedge i_clk) begin
+    if(i_en) begin
+        in_r <= i_data;
+    end
+end
+\end{lstlisting}
+
+La herramienta insertó tres celdas ICG, una por cada señal de enable. La
+Tabla~\ref{tab:ej5-icg} muestra los registros gateados por cada una.
+
+\begin{table}[H]
+    \centering
+    \caption{Registros gateados por las celdas ICG en \texttt{cg\_en}.}
+    \label{tab:ej5-icg}
+    \begin{tabular}{@{}llrr@{}}
+        \toprule
+        \textbf{Registro} & \textbf{Enable} & \textbf{Zeros} & \textbf{Poly} \\
+        \midrule
+        \texttt{in\_r}   & \texttt{i\_en}     & 360 & 360 \\
+        \texttt{hist\_r} & \texttt{valid\_r}  &  96 &  84 \\
+        \texttt{o\_data} & \texttt{valid\_rr} & 480 & 480 \\
+        \midrule
+        Total gateados   &                    & 936 (16.6\,\%) & 924 (18.0\,\%) \\
+        Sin gatear       &                    & 4\,698 & 4\,219 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+En \texttt{in\_r} y \texttt{o\_data} quedaron gateados todos los bits: 30 y 40
+muestras de 12 bits. En la historia de \textit{poly} quedan gateadas las 7
+muestras que guarda cada fase. En la de \textit{zeros}, de las 31 posiciones solo
+quedan gateadas las 8 que corresponden a muestras reales. Las demás posiciones
+contienen el relleno y cargan todas el mismo valor de \texttt{fill\_r}, por lo
+que la síntesis no las mantiene como registros de historia independientes. El
+resto de los registros no tiene enable y por eso no se gatean.
+
+\subsection{Retardo de inserción de la ICG en la GLS}
+\label{sec:ej5-insercion}
+
+Con el flujo de síntesis utilizado hasta este ejercicio, \texttt{cg\_en} pasa 
+la GLS sin retardos (\texttt{make gls-func}), pero falla la GLS con SDF a 1.5~ns.
+
+Las celdas ICG agregan un retardo en el camino del reloj de los registros que
+gatean. Como la síntesis se hizo suponiendo un reloj ideal, que llega a la vez a
+todos los flip-flops, ese retardo no se compensa: la STA no lo ve, pero sí
+aparece en el SDF. En la GLS el flanco llega a los registros gateados más tarde
+que al resto, y los caminos entre ambos grupos dejan de cumplir el timing.
+
+Para resolverlo se agregó al flujo la síntesis del árbol de reloj después de
+\texttt{compile\_fusion}. Se elimina la red ideal del reloj
+(\texttt{remove\_ideal\_network}), se ejecuta \texttt{clock\_opt} hasta la etapa
+\texttt{build\_clock} y se propaga el reloj (\texttt{set\_propagated\_clock}).
+Para que la comparación sea justa, \texttt{cg\_mux} y \texttt{cg\_en} se
+sintetizaron con este mismo flujo, en ambas arquitecturas. Con el árbol de reloj
+balanceado, las dos variantes pasan la GLS con SDF a 1.5~ns sin diferencias con
+el modelo de referencia.
+
+\subsection{Resultados con árbol de reloj}
+\label{sec:ej5-resultados}
+
+La Tabla~\ref{tab:ej5-sintesis} resume el área y el timing de las cuatro
+síntesis.
+
+\begin{table}[H]
+    \centering
+    \caption{Área y slack de síntesis de \texttt{cg\_mux} y \texttt{cg\_en} con
+    CTS, a 1.5~ns en \texttt{ss0p72v125c}.}
+    \label{tab:ej5-sintesis}
+    \begin{tabular}{@{}llrrrr@{}}
+        \toprule
+        \textbf{Arquitectura} & \textbf{Variante} & Área & Slack \texttt{in2reg} & WNS & WHS \\
+        & & [$\mu$m$^2$] & [ps] & [ps] & [ps] \\
+        \midrule
+        Inserción de ceros & \texttt{cg\_mux} & 23\,042 &  744.8 & $-1.42$ & $0$ \\
+                           & \texttt{cg\_en}  & 22\,695 & 1079.0 & $-0.06$ & $-13.1$ \\
+        \midrule
+        Polifásica         & \texttt{cg\_mux} & 18\,346 &  755.1 & $-0.61$ & $0$ \\
+                           & \texttt{cg\_en}  & 18\,180 & 1112.4 & $+1.32$ & $-10.3$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Con el clock gating el área baja un 1.5\,\% en \textit{zeros} y un 0.9\,\% en
+\textit{poly}, ya que tres celdas ICG reemplazan a los multiplexores de
+realimentación. En los caminos desde las entradas, el
+multiplexor de \texttt{cg\_mux} queda en serie con el dato y el camino tiene 4 o
+5 niveles de lógica, mientras que en \texttt{cg\_en} el dato va directo al
+flip-flop y el enable va a la ICG. Por eso el slack de \texttt{in2reg} sube de
+unos 750 a más de 1\,000~ps.
+
+En setup, los caminos internos cierran en todos los casos, con violaciones de
+a lo sumo 1.4~ps. En hold, \texttt{cg\_mux} no tiene violaciones, mientras que
+\texttt{cg\_en} tiene una violación de 13.1~ps en \textit{zeros} y seis en
+\textit{poly}, con un total de 24.8~ps. Todas están en caminos entre registros
+gateados y no gateados, como \texttt{in\_r}~$\rightarrow$~\texttt{pp\_r} y
+\texttt{pp\_r}~$\rightarrow$~\texttt{o\_data}. Corresponden al skew que queda
+entre los sub-árboles de las ICG y el resto, que no se corrige porque la etapa
+\texttt{build\_clock} no realiza optimización de hold. Aun así, la GLS con SDF
+pasa en las dos arquitecturas.
+
+La potencia se estimó con la actividad de la GLS con SDF, con el 100\,\% de las
+nets anotadas. La Tabla~\ref{tab:ej5-potencia} muestra los resultados por
+componente y la Tabla~\ref{tab:ej5-grupos}, por grupo.
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia de \texttt{cg\_mux} y \texttt{cg\_en} con CTS y el estímulo
+    con huecos ($d=0.5$), a 1.5~ns en \texttt{ss0p72v125c}.}
+    \label{tab:ej5-potencia}
+    \begin{tabular}{@{}llrrrrr@{}}
+        \toprule
+        \textbf{Arquitectura} & \textbf{Variante} & Switching & Internal &
+        Leakage & Total & $E_{\mathrm{muestra}}$ \\
+        & & [mW] & [mW] & [$\mu$W] & [mW] & [pJ] \\
+        \midrule
+        Inserción de ceros & \texttt{cg\_mux} & 89.1 & 13.5 & 158.3 & 102.8 & 7.710 \\
+                           & \texttt{cg\_en}  & 79.0 & 13.2 & 135.5 &  92.4 & 6.930 \\
+        \midrule
+        Polifásica         & \texttt{cg\_mux} & 80.7 & 11.2 &  44.1 &  92.0 & 6.900 \\
+                           & \texttt{cg\_en}  & 73.2 & 10.7 &  49.2 &  83.9 & 6.293 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia por grupo de \texttt{cg\_mux} y \texttt{cg\_en} con CTS, a 1.5~ns.}
+    \label{tab:ej5-grupos}
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{\textbf{Inserción de ceros}} & \multicolumn{3}{c}{\textbf{Polifásica}} \\
+        \cmidrule(lr){2-4}\cmidrule(l){5-7}
+        \textbf{Grupo} & \texttt{cg\_mux} & \texttt{cg\_en} & $\Delta$ &
+        \texttt{cg\_mux} & \texttt{cg\_en} & $\Delta$ \\
+        & [mW] & [mW] & [\%] & [mW] & [mW] & [\%] \\
+        \midrule
+        Red de reloj  & 61.4 & 54.5 & $-11.2$ & 55.6 & 49.6 & $-10.8$ \\
+        Registros     & 9.49 & 9.15 & $-3.6$  & 9.63 & 9.15 & $-5.0$ \\
+        Combinacional & 31.9 & 28.7 & $-10.0$ & 26.8 & 25.2 & $-6.0$ \\
+        \midrule
+        Total         & 102.8 & 92.4 & $-10.1$ & 92.0 & 83.9 & $-8.8$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Con el árbol de reloj sintetizado, la red de reloj pasa a ser más de la mitad de
+la potencia total, porque ahora sus nets tienen switching y antes eran ideales.
+Por eso estos resultados no se comparan con los de las variantes del
+Ejercicio~4, que se sintetizaron sin CTS. Además, el valor absoluto de la red de
+reloj debe tomarse con cuidado. La potencia se estimó sin parásitos extraídos,
+y PrimeTime le asigna a la red de reloj unos 48 a 55~mW de switching, mientras
+que la estimación de la propia síntesis para \textit{zeros} es de solo 1.8 a
+1.9~mW. Como las dos variantes se analizaron con el mismo flujo, la comparación
+entre ellas sí es válida.
+
+El ahorro del clock gating es parecido en las dos arquitecturas, alrededor de un
+10\,\% de la potencia total, y viene de dos fuentes distintas. La principal es la
+red de reloj, que baja cerca de un 11\,\%. Es un valor coherente con lo que se
+gatea: un 17 a 18\,\% de los registros, que con $d=0.5$ dejan de recibir el
+reloj en la mitad de los ciclos. La segunda fuente no es el gating en sí, sino
+que la ICG reemplaza a los multiplexores de realimentación, y esa lógica deja de
+estar en el diseño. Los registros, en cambio, casi no cambian: en las dos
+variantes los registros habilitados retienen su valor en los huecos, por lo que
+sus salidas no conmutan en ninguna, y lo único que cambia es el reloj, que se
+contabiliza en la red de reloj.
+
+Por componente, casi todo el ahorro es de switching y la internal apenas cambia.
+Esto se debe a que el ahorro está concentrado en la red de reloj, donde la
+potencia de switching es el término dominante: en los ciclos sin bloque válido,
+la ICG deja quietas las nets de reloj gateado, que tienen la mayor carga del
+diseño. El clock gating tampoco tiene un costo en área ni en leakage. El área
+baja alrededor de un 1\,\%, porque tres ICG ocupan menos que los multiplexores
+que reemplazan, y el leakage cambia en unas decenas de $\mu$W, en un sentido
+distinto en cada arquitectura, lo que es despreciable frente al total.
+
+\subsection{Ancho mínimo de banco}
+\label{sec:ej5-bitwidth}
+
+La consigna propone configurar el estilo de ICG con
+\texttt{set\_clock\_gating\_style}, que es un comando de Design Compiler. En
+Fusion Compiler el ancho mínimo de banco se fija con
+\texttt{set\_clock\_gating\_options -minimum\_bitwidth}. Se sintetizó
+\texttt{cg\_en} de \textit{zeros} con anchos mínimos de 2, 4 y 8 bits, y en los
+tres casos el resultado es idéntico al de la Tabla~\ref{tab:ej5-icg}: las mismas
+tres celdas ICG y los mismos 936 registros gateados.
+
+Esto se debe a que el ancho mínimo no define el tamaño de los bancos, sino un
+umbral. La herramienta agrupa bajo una misma ICG a todos los registros que
+comparten la misma señal de enable, y el ancho mínimo solo indica a partir de
+cuántos bits ese banco se gatea. Los bancos más chicos que el umbral se dejan con
+el multiplexor de realimentación, porque la ICG costaría más de lo que ahorra.
+Cambiar el umbral tampoco agrega registros sin enable, como \texttt{pp\_r}, que
+no son candidatos en ningún caso. En este diseño hay solo tres enables, y cada
+uno controla un banco de cientos de bits (360, 96 y 480 en \textit{zeros}, y 360,
+84 y 480 en \textit{poly}), muy por encima de 8 bits. Por lo tanto, en este rango
+el ancho mínimo no cambia la cantidad de celdas ICG ni el ahorro, y por el mismo
+motivo no se repitió el barrido en \textit{poly}. Para que el compromiso entre
+cantidad de ICG y ahorro apareciera, el RTL tendría que tener enables que
+controlen pocos bits cada uno.
+
+\subsection{Comparación entre arquitecturas}
+\label{sec:ej5-arquitecturas}
+
+La Tabla~\ref{tab:ej5-arq} compara la ganancia del clock gating en las dos
+arquitecturas con la cantidad de registros de cada una y con la fracción de su
+potencia que corresponde a reloj y registros.
+
+\begin{table}[H]
+    \centering
+    \caption{Ganancia del clock gating en cada arquitectura, con CTS y el estímulo
+    con huecos.}
+    \label{tab:ej5-arq}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & \textbf{Zeros} & \textbf{Poly} \\
+        \midrule
+        Registros totales                        & 5\,634 & 5\,143 \\
+        Registros gateados                       & 936 (16.6\,\%) & 924 (18.0\,\%) \\
+        Reloj + registros en \texttt{cg\_mux}    & 69.0\,\% & 70.9\,\% \\
+        Ahorro total [mW]                        & 10.4 & 8.1 \\
+        Ahorro total [\%]                        & 10.1 & 8.8 \\
+        Ahorro en reloj + registros [mW]         & 7.2 & 6.5 \\
+        Ahorro en combinacional [mW]             & 3.2 & 1.6 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Las dos arquitecturas gatean prácticamente los mismos registros, ya que
+\texttt{in\_r} y \texttt{o\_data} son iguales en ambas y solo cambia la historia.
+Como \textit{poly} tiene 491 registros menos, la fracción gateada es mayor, y la
+parte de su potencia que corresponde a reloj y registros también es algo mayor.
+El ahorro en reloj y registros es similar en las dos, 7.2~mW en \textit{zeros} y
+6.5~mW en \textit{poly}. La diferencia en la ganancia total proviene
+principalmente de la lógica combinacional: al quitar los multiplexores,
+\textit{zeros} ahorra 3.2~mW y \textit{poly} 1.6~mW. En términos absolutos y
+relativos, el clock gating gana más en \textit{zeros}, aunque \textit{poly}
+sigue consumiendo menos en las dos variantes.
+
+\subsection{Barrido de ocupación}
+\label{sec:ej5-ocupacion}
+
+Para el barrido se generaron patrones de \texttt{i\_valid} con ocupaciones de
+100, 75, 50 y 25\,\%, con la misma semilla pseudoaleatoria y distinta densidad.
+En todos los casos se envían los mismos 69 bloques válidos del estímulo
+estándar, por lo que solo cambia la cantidad de huecos entre ellos: la
+simulación dura 69, 92, 138 y 276 ciclos, respectivamente. En los huecos, el bus
+de entrada recibe datos pseudoaleatorios con una semilla fija. Para cada
+ocupación se corrió la GLS con SDF y se estimó la potencia de \texttt{cg\_mux} y
+de \texttt{cg\_en}, con CTS, en las dos arquitecturas. La
+Tabla~\ref{tab:ej5-ocupacion} resume la potencia total y la
+Figura~\ref{fig:ej5-ocupacion} muestra la potencia y la energía por muestra en
+función de la ocupación.
+
+\begin{table}[H]
+    \centering
+    \caption{Potencia total sin clock gating (\texttt{cg\_mux}) y con clock gating
+    (\texttt{cg\_en}) en función de la ocupación, a 1.5~ns en
+    \texttt{ss0p72v125c}.}
+    \label{tab:ej5-ocupacion}
+    \begin{tabular}{@{}rrrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{\textbf{Inserción de ceros}} & \multicolumn{3}{c}{\textbf{Polifásica}} \\
+        \cmidrule(lr){2-4}\cmidrule(l){5-7}
+        \textbf{Ocupación} & Sin CG & Con CG & Ahorro & Sin CG & Con CG & Ahorro \\
+        {[\%]} & [mW] & [mW] & [\%] & [mW] & [mW] & [\%] \\
+        \midrule
+        100 & 131.2 & 127.7 &  2.7 & 116.2 & 114.1 &  1.8 \\
+         75 & 118.0 & 110.7 &  6.2 & 105.1 &  99.8 &  5.0 \\
+         50 & 102.8 &  92.4 & 10.1 &  92.0 &  83.9 &  8.8 \\
+         25 &  83.8 &  72.2 & 13.8 &  75.4 &  65.7 & 12.9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{power_vs_occupancy.png}
+    \caption{Potencia total y energía por muestra en función de la ocupación,
+    con y sin clock gating.}
+    \label{fig:ej5-ocupacion}
+\end{figure}
+
+Sin clock gating, la potencia de la red de reloj no depende de la ocupación:
+se mantiene en 61.2 a 61.5~mW en \textit{zeros} y en 55.4 a 55.7~mW en
+\textit{poly}, porque todos los registros reciben el reloj en todos los ciclos.
+Lo único que baja con la ocupación es la potencia de los registros y de la
+lógica combinacional, que es proporcional a la cantidad de bloques procesados
+por ciclo. Con clock gating, la red de reloj sí acompaña a la ocupación, aunque
+poco: baja de 58.3 a 52.4~mW en \textit{zeros} y de 53.2 a 47.5~mW en
+\textit{poly} entre 100 y 25\,\%, porque solo el 17 a 18\,\% de los registros
+está gateado.
+
+En este diseño el clock gating no tiene costo en ninguna ocupación, ni siquiera
+con 100\,\%, donde ahorra un 2.7 y un 1.8\,\%. Las ICG ocupan menos área que los
+multiplexores que reemplazan, y la red de reloj es 2.9 y 2.2~mW menor, en parte
+porque la simulación incluye los ciclos de reset y de vaciado del pipeline, en
+los que las ICG están apagadas. Por lo tanto, conviene desde cualquier
+ocupación, y el ahorro crece a medida que la ocupación baja, hasta un 13.8 y un
+12.9\,\% con 25\,\%. Además del reloj, en los huecos crece el ahorro en la
+lógica combinacional. En \texttt{cg\_mux} los datos basura del bus de entrada
+llegan a las entradas de los multiplexores de realimentación y los hacen
+conmutar aunque el registro retenga su valor, mientras que en \texttt{cg\_en}
+solo llegan a los flip-flops gateados. Con 100\,\% la potencia combinacional es
+la misma en las dos variantes, y con 25\,\% es un 14\,\% menor con clock gating
+en \textit{zeros} (15.0 frente a 17.4~mW).
+
+La energía por muestra crece al bajar la ocupación, porque la potencia de reloj
+se paga en todos los ciclos y se reparte entre menos muestras. El clock gating
+atenúa este efecto pero no lo elimina, ya que la mayor parte del reloj sigue
+llegando a los registros no gateados. En \textit{zeros}, entre 100 y 25\,\% la
+energía por muestra aumenta 2.55 veces sin clock gating (de 4.92 a 12.57~pJ) y
+2.26 veces con clock gating (de 4.79 a 10.83~pJ).
+
+\subsection{Gating del reloj con una compuerta AND}
+\label{sec:ej5-and}
+
+Como variante incorrecta se escribió \texttt{cg\_and}, en la que el enable de
+cada grupo de registros se aplica directamente sobre el reloj con una compuerta
+AND, sin latch (Listado~\ref{lst:cg-and}). Cada registro recibe su propio reloj
+gateado: \texttt{clk\_in} con \texttt{i\_en}, \texttt{clk\_hist} con
+\texttt{valid\_r} y \texttt{clk\_out} con \texttt{valid\_rr}. La variante se
+sintetizó con el clock gating automático deshabilitado y con CTS, y se simuló a
+nivel de compuertas con SDF. La Figura~\ref{fig:ej5-and} muestra las ondas.
+
+\begin{lstlisting}[language=Verilog,caption={Enable aplicado con una AND sobre el reloj (\texttt{cg\_and}), en la historia.},label={lst:cg-and}]
+assign clk_hist = i_clk & (valid_r | i_rst);
+
+always_ff @(posedge clk_hist) begin
+    if(i_rst) hist_r <= '0;
+    else      hist_r <= interp_data[PAR_IN*L-1 -: (N_TAPS-1)];
+end
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{cg_and_waves.png}
+    \caption{GLS con SDF de \texttt{cg\_and} en \textit{zeros}: reloj, enables y
+    relojes gateados con AND.}
+    \label{fig:ej5-and}
+\end{figure}
+
+Una AND solo genera un reloj gateado correcto si el enable cambia mientras el
+reloj está en bajo, porque en ese semiciclo la salida es cero sin importar el
+enable. Es lo que ocurre con \texttt{i\_en}, que el testbench maneja en el flanco
+de bajada. En cambio, \texttt{valid\_r} y \texttt{valid\_rr} salen de
+flip-flops del propio diseño y cambian un $t_{cq}$ después del flanco de subida,
+con el reloj todavía en alto. En la Figura~\ref{fig:ej5-and} se ven las dos
+consecuencias sobre \texttt{clk\_hist}:
+
+\begin{itemize}
+    \item Cuando \texttt{valid\_r} sube, la AND ve el reloj en alto y genera un
+    flanco de subida extra, retrasado respecto de \texttt{i\_clk} por el
+    $t_{cq}$ de \texttt{valid\_r} y el retardo de la AND. En ese flanco,
+    \texttt{in\_r} ya cargó el bloque nuevo, por lo que la historia guarda la
+    cola del bloque actual en lugar de la del anterior, y el primer bloque
+    después de cada hueco se calcula mal.
+    \item Cuando \texttt{valid\_r} baja, el pulso de reloj queda recortado, osea sube
+    con \texttt{i\_clk} y baja antes de tiempo. Estos pulsos angostos pueden no
+    cumplir el ancho mínimo de pulso de los flip-flops.
+\end{itemize}
+
+Lo mismo ocurre con \texttt{clk\_out} y \texttt{valid\_rr}, y por eso la salida
+del diseño es incorrecta.
+
+La celda ICG evita este problema con un latch transparente en bajo delante de la
+AND. Mientras el reloj está en bajo, el latch deja pasar el enable, y como la
+salida de la AND es cero, sus cambios no tienen efecto. Mientras el reloj está
+en alto, el latch retiene el valor que tenía el enable en el flanco de subida,
+por lo que un cambio de \texttt{valid\_r} recién llega a la AND en el semiciclo
+siguiente. Así, el reloj gateado solo tiene pulsos completos o ningún pulso, y
+el enable se toma con el mismo criterio que un flip-flop con enable: el valor
+que tiene en el flanco de subida.
+
 \end{document}

@@ -177,6 +177,25 @@ def export_vectors(samples, h, expected):
     export_hex(directory / "stimulus_gapped_q1_11.hex", data.flatten(), DATA_FORMAT)
     np.savetxt(directory / "stimulus_gapped_valid.txt", valid.astype(int), fmt="%d")
 
+    export_occupancy_vectors(blocks, directory)
+
+
+# Ejercicio 5e: solo cambia el patron de valid (misma semilla, distinta densidad).
+# Los datos son siempre los de stimulus_q1_11.hex; el testbench rellena los huecos.
+# Con 50 % el patron es identico a stimulus_gapped_valid.txt.
+OCCUPANCY_PATTERNS = {
+    100: [True],
+    75: [True, True, True, False],
+    50: [True, False],
+    25: [True, False, False, False],
+}
+
+
+def export_occupancy_vectors(blocks, directory):
+    for occ, pattern in OCCUPANCY_PATTERNS.items():
+        rng = np.random.default_rng(43)
+        valid = rng.permutation(np.tile(pattern, len(blocks) // sum(pattern)))
+        np.savetxt(directory / f"stimulus_occ{occ}_valid.txt", valid.astype(int), fmt="%d")
 
 def main():
     _, _, h = design_coefficients()

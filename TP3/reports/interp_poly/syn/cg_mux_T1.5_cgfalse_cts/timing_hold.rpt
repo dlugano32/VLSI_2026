@@ -1,0 +1,682 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -max_paths 20
+        -report_by design
+Design : interp_poly_top
+Version: Y-2026.03
+Date   : Sun Dec 13 20:56:16 2026
+****************************************
+
+  Startpoint: i_data[128] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][8] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[128] (in)                                 0.000000      0.067873 f
+  u_core/A6280/X (SAEDHVT14_OA22_U_0P5)            0.050812      0.118685 f
+  u_core/in_r_reg[10][8]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.118685 f
+  data arrival time                                              0.118685
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.086555      0.086555
+  u_core/in_r_reg[10][8]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.086555 r
+  clock uncertainty                                0.020000      0.106555
+  library hold time                                0.008405      0.114961
+  data required time                                             0.114969
+  --------------------------------------------------------------------------------
+  data required time                                             0.114969
+  data arrival time                                             -0.118685
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.003716
+
+
+
+  Startpoint: i_data[120] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[120] (in)                                 0.000000      0.067873 f
+  u_core/A18047/X (SAEDHVT14_OA22_U_0P5)           0.057316      0.125189 f
+  u_core/in_r_reg[10][0]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000019      0.125208 f
+  data arrival time                                              0.125208
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.069561      0.069561
+  u_core/in_r_reg[10][0]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.069561 r
+  clock uncertainty                                0.020000      0.089561
+  library hold time                                0.030597      0.120158
+  data required time                                             0.120166
+  --------------------------------------------------------------------------------
+  data required time                                             0.120166
+  data arrival time                                             -0.125208
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.005042
+
+
+
+  Startpoint: i_data[131] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][11] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[131] (in)                                 0.000000      0.067873 f
+  u_core/A18976/X (SAEDHVT14_OA22_U_0P5)           0.051880      0.119753 f
+  u_core/in_r_reg[10][11]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.119753 f
+  data arrival time                                              0.119753
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.086670      0.086670
+  u_core/in_r_reg[10][11]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.086670 r
+  clock uncertainty                                0.020000      0.106670
+  library hold time                                0.007804      0.114474
+  data required time                                             0.114482
+  --------------------------------------------------------------------------------
+  data required time                                             0.114482
+  data arrival time                                             -0.119753
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.005272
+
+
+
+  Startpoint: i_data[126] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][6] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[126] (in)                                 0.000000      0.067873 f
+  u_core/A16616/X (SAEDHVT14_OA22_U_0P5)           0.049572      0.117445 f
+  u_core/in_r_reg[10][6]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.117445 f
+  data arrival time                                              0.117445
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.085220      0.085220
+  u_core/in_r_reg[10][6]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.085220 r
+  clock uncertainty                                0.020000      0.105220
+  library hold time                                0.006943      0.112163
+  data required time                                             0.112172
+  --------------------------------------------------------------------------------
+  data required time                                             0.112172
+  data arrival time                                             -0.117445
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.005274
+
+
+
+  Startpoint: i_data[127] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][7] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[127] (in)                                 0.000000      0.067873 f
+  u_core/A16914/X (SAEDHVT14_OA22_U_0P5)           0.052185      0.120058 f
+  u_core/in_r_reg[10][7]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.120058 f
+  data arrival time                                              0.120058
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.086555      0.086555
+  u_core/in_r_reg[10][7]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.086555 r
+  clock uncertainty                                0.020000      0.106555
+  library hold time                                0.007697      0.114252
+  data required time                                             0.114260
+  --------------------------------------------------------------------------------
+  data required time                                             0.114260
+  data arrival time                                             -0.120058
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.005798
+
+
+
+  Startpoint: i_data[260] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[21][8] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[260] (in)                                 0.000000      0.067873 f
+  u_core/A10223/X (SAEDHVT14_OA22_U_0P5)           0.051098      0.118971 f
+  u_core/in_r_reg[21][8]/D (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.000000      0.118971 f
+  data arrival time                                              0.118971
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067635      0.067635
+  u_core/in_r_reg[21][8]/CK (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.000000      0.067635 r
+  clock uncertainty                                0.020000      0.087635
+  library hold time                                0.025508      0.113142
+  data required time                                             0.113151
+  --------------------------------------------------------------------------------
+  data required time                                             0.113151
+  data arrival time                                             -0.118971
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.005821
+
+
+
+  Startpoint: i_data[118] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[9][10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[118] (in)                                 0.000000      0.067873 f
+  u_core/A13073/X (SAEDHVT14_OA22_U_0P5)           0.049648      0.117522 f
+  u_core/in_r_reg[9][10]/D (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.000000      0.117522 f
+  data arrival time                                              0.117522
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.085163      0.085163
+  u_core/in_r_reg[9][10]/CK (SAEDRVT14_FSDP_V2LP_1)
+                                                   0.000000      0.085163 r
+  clock uncertainty                                0.020000      0.105163
+  library hold time                                0.006285      0.111448
+  data required time                                             0.111457
+  --------------------------------------------------------------------------------
+  data required time                                             0.111457
+  data arrival time                                             -0.117522
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.006065
+
+
+
+  Startpoint: i_data[129] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][9] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[129] (in)                                 0.000000      0.067873 f
+  u_core/A11669/X (SAEDHVT14_OA22_U_0P5)           0.052853      0.120726 f
+  u_core/in_r_reg[10][9]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.120726 f
+  data arrival time                                              0.120726
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.086555      0.086555
+  u_core/in_r_reg[10][9]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.086555 r
+  clock uncertainty                                0.020000      0.106555
+  library hold time                                0.007268      0.113824
+  data required time                                             0.113832
+  --------------------------------------------------------------------------------
+  data required time                                             0.113832
+  data arrival time                                             -0.120726
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.006894
+
+
+
+  Startpoint: i_data[130] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[130] (in)                                 0.000000      0.067873 f
+  u_core/A10795/X (SAEDHVT14_OA22_U_0P5)           0.053082      0.120955 f
+  u_core/in_r_reg[10][10]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.120955 f
+  data arrival time                                              0.120955
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.086575      0.086575
+  u_core/in_r_reg[10][10]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.086575 r
+  clock uncertainty                                0.020000      0.106575
+  library hold time                                0.007143      0.113718
+  data required time                                             0.113726
+  --------------------------------------------------------------------------------
+  data required time                                             0.113726
+  data arrival time                                             -0.120955
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.007229
+
+
+
+  Startpoint: i_data[109] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[9][1] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[109] (in)                                 0.000000      0.067873 f
+  u_core/A17559/X (SAEDHVT14_OA22_U_0P5)           0.054169      0.122042 f
+  u_core/in_r_reg[9][1]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000019      0.122061 f
+  data arrival time                                              0.122061
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067425      0.067425
+  u_core/in_r_reg[9][1]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.067425 r
+  clock uncertainty                                0.020000      0.087425
+  library hold time                                0.027144      0.114569
+  data required time                                             0.114577
+  --------------------------------------------------------------------------------
+  data required time                                             0.114577
+  data arrival time                                             -0.122061
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.007484
+
+
+
+  Startpoint: i_data[106] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[8][10] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[106] (in)                                 0.000000      0.067873 f
+  u_core/A13374/X (SAEDHVT14_OA22_U_0P5)           0.051174      0.119048 f
+  u_core/in_r_reg[8][10]/D (SAEDHVT14_FSDP_V2_2)   0.000000      0.119048 f
+  data arrival time                                              0.119048
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.089645      0.089645
+  u_core/in_r_reg[8][10]/CK (SAEDHVT14_FSDP_V2_2)
+                                                   0.000000      0.089645 r
+  clock uncertainty                                0.020000      0.109645
+  library hold time                                0.000964      0.110610
+  data required time                                             0.110618
+  --------------------------------------------------------------------------------
+  data required time                                             0.110618
+  data arrival time                                             -0.119048
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.008430
+
+
+
+  Startpoint: i_data[257] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[21][5] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[257] (in)                                 0.000000      0.067873 f
+  u_core/A11271/X (SAEDHVT14_OA22_U_0P5)           0.051079      0.118952 f
+  u_core/in_r_reg[21][5]/D (SAEDHVT14_FSDP_V2_2)   0.000000      0.118952 f
+  data arrival time                                              0.118952
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067444      0.067444
+  u_core/in_r_reg[21][5]/CK (SAEDHVT14_FSDP_V2_2)
+                                                   0.000000      0.067444 r
+  clock uncertainty                                0.020000      0.087444
+  library hold time                                0.021145      0.108589
+  data required time                                             0.108597
+  --------------------------------------------------------------------------------
+  data required time                                             0.108597
+  data arrival time                                             -0.118952
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.010355
+
+
+
+  Startpoint: i_data[261] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[21][9] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[261] (in)                                 0.000000      0.067873 f
+  u_core/A8276/X (SAEDHVT14_OA22_U_0P5)            0.051918      0.119791 f
+  u_core/in_r_reg[21][9]/D (SAEDHVT14_FSDP_V2_2)   0.000000      0.119791 f
+  data arrival time                                              0.119791
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067635      0.067635
+  u_core/in_r_reg[21][9]/CK (SAEDHVT14_FSDP_V2_2)
+                                                   0.000000      0.067635 r
+  clock uncertainty                                0.020000      0.087635
+  library hold time                                0.020642      0.108276
+  data required time                                             0.108284
+  --------------------------------------------------------------------------------
+  data required time                                             0.108284
+  data arrival time                                             -0.119791
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.011507
+
+
+
+  Startpoint: i_data[259] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[21][7] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[259] (in)                                 0.000000      0.067873 f
+  u_core/A15543/X (SAEDHVT14_OA22_U_0P5)           0.052261      0.120135 f
+  u_core/in_r_reg[21][7]/D (SAEDHVT14_FSDP_V2_2)   0.000000      0.120135 f
+  data arrival time                                              0.120135
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067635      0.067635
+  u_core/in_r_reg[21][7]/CK (SAEDHVT14_FSDP_V2_2)
+                                                   0.000000      0.067635 r
+  clock uncertainty                                0.020000      0.087635
+  library hold time                                0.020450      0.108085
+  data required time                                             0.108093
+  --------------------------------------------------------------------------------
+  data required time                                             0.108093
+  data arrival time                                             -0.120135
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.012042
+
+
+
+  Startpoint: i_data[123] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[10][3] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[123] (in)                                 0.000000      0.067873 f
+  u_core/A15726/X (SAEDHVT14_OA22_U_0P5)           0.049572      0.117445 f
+  u_core/in_r_reg[10][3]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.117445 f
+  data arrival time                                              0.117445
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.061016      0.061016
+  u_core/in_r_reg[10][3]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.061016 r
+  clock uncertainty                                0.020000      0.081016
+  library hold time                                0.023012      0.104028
+  data required time                                             0.104037
+  --------------------------------------------------------------------------------
+  data required time                                             0.104037
+  data arrival time                                             -0.117445
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.013409
+
+
+
+  Startpoint: i_rst (input port clocked by i_clk)
+  Endpoint: u_core/valid_r_reg (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_rst (in)                                       0.000000      0.067873 f
+  u_core/ctmi_37566/X (SAEDHVT14_INV_S_1)          0.000000      0.067873 r
+  u_core/valid_r_reg/RD (SAEDHVT14_FSDPSYNRBQ_V2LP_0P5)
+                                                   0.000000      0.067873 r
+  data arrival time                                              0.067873
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.061493      0.061493
+  u_core/valid_r_reg/CK (SAEDHVT14_FSDPSYNRBQ_V2LP_0P5)
+                                                   0.000000      0.061493 r
+  clock uncertainty                                0.020000      0.081493
+  library hold time                               -0.027464      0.054029
+  data required time                                             0.054037
+  --------------------------------------------------------------------------------
+  data required time                                             0.054037
+  data arrival time                                             -0.067873
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.013836
+
+
+
+  Startpoint: i_data[116] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[9][8] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[116] (in)                                 0.000000      0.067873 f
+  u_core/A12998/X (SAEDHVT14_OA22_U_0P5)           0.051041      0.118914 f
+  u_core/in_r_reg[9][8]/D (SAEDHVT14_FSDP_V2_2)    0.000000      0.118914 f
+  data arrival time                                              0.118914
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.085106      0.085106
+  u_core/in_r_reg[9][8]/CK (SAEDHVT14_FSDP_V2_2)   0.000000      0.085106 r
+  clock uncertainty                                0.020000      0.105106
+  library hold time                               -0.000407      0.104699
+  data required time                                             0.104707
+  --------------------------------------------------------------------------------
+  data required time                                             0.104707
+  data arrival time                                             -0.118914
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.014207
+
+
+
+  Startpoint: i_data[258] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[21][6] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[258] (in)                                 0.000000      0.067873 f
+  u_core/A17462/X (SAEDHVT14_OA22_U_0P5)           0.053844      0.121718 f
+  u_core/in_r_reg[21][6]/D (SAEDHVT14_FSDP_V2_2)   0.000019      0.121737 f
+  data arrival time                                              0.121737
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067444      0.067444
+  u_core/in_r_reg[21][6]/CK (SAEDHVT14_FSDP_V2_2)
+                                                   0.000000      0.067444 r
+  clock uncertainty                                0.020000      0.087444
+  library hold time                                0.019534      0.106978
+  data required time                                             0.106986
+  --------------------------------------------------------------------------------
+  data required time                                             0.106986
+  data arrival time                                             -0.121737
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.014751
+
+
+
+  Startpoint: i_data[119] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[9][11] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[119] (in)                                 0.000000      0.067873 f
+  u_core/A19343/X (SAEDHVT14_OA22_U_0P5)           0.049381      0.117255 f
+  u_core/in_r_reg[9][11]/D (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.117255 f
+  data arrival time                                              0.117255
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.058556      0.058556
+  u_core/in_r_reg[9][11]/CK (SAEDHVT14_FSDP_V2LP_1)
+                                                   0.000000      0.058556 r
+  clock uncertainty                                0.020000      0.078556
+  library hold time                                0.023360      0.101915
+  data required time                                             0.101923
+  --------------------------------------------------------------------------------
+  data required time                                             0.101923
+  data arrival time                                             -0.117255
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.015331
+
+
+
+  Startpoint: i_data[108] (input port clocked by i_clk)
+  Endpoint: u_core/in_r_reg[9][0] (rising edge-triggered flip-flop clocked by i_clk)
+  Mode: functional
+  Corner: slow
+  Scenario: func_slow
+  Path Group: **in2reg_default**
+  Path Type: min
+
+  Point                                              Incr          Path  
+  --------------------------------------------------------------------------------
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067873      0.067873
+  input external delay                             0.000000      0.067873 f
+  i_data[108] (in)                                 0.000000      0.067873 f
+  u_core/A17884/X (SAEDHVT14_OA22_U_0P5)           0.054474      0.122347 f
+  u_core/in_r_reg[9][0]/D (SAEDHVT14_FSDP_V2_2)    0.000019      0.122366 f
+  data arrival time                                              0.122366
+
+  clock i_clk (rise edge)                          0.000000      0.000000
+  clock network delay (propagated)                 0.067425      0.067425
+  u_core/in_r_reg[9][0]/CK (SAEDHVT14_FSDP_V2_2)   0.000000      0.067425 r
+  clock uncertainty                                0.020000      0.087425
+  library hold time                                0.019285      0.106710
+  data required time                                             0.106718
+  --------------------------------------------------------------------------------
+  data required time                                             0.106718
+  data arrival time                                             -0.122366
+  --------------------------------------------------------------------------------
+  slack (MET)                                                    0.015648
+
+
+1

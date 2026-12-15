@@ -1,7 +1,9 @@
 set TOP $::env(TOP)
 set VARIANT $::env(VARIANT)
+set OCC_TAG [expr {[info exists ::env(OCC_TAG)] ? $::env(OCC_TAG) : ""}]
 set LIB_BASE $::env(LIB_BASE)
 set PROJ_ROOT [file normalize [file dirname [info script]]/../..]
+set PWR_DIR ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}${OCC_TAG}
 set DB ${LIB_BASE}/db
 
 set link_path [list * \
@@ -18,10 +20,12 @@ current_design ${TOP}_top
 link_design
 read_sdc ${PROJ_ROOT}/syn/outputs/${VARIANT}/${TOP}.sdc
 
-read_saif ${PROJ_ROOT}/gls/waves/${TOP}_gls_${VARIANT}.saif -strip_path fir_tb/u_${TOP}
+read_saif ${PROJ_ROOT}/gls/waves/${TOP}_gls_${VARIANT}${OCC_TAG}.saif -strip_path fir_tb/u_${TOP}
     
 update_power
 
-report_power > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/power.rpt
-report_power -hierarchy > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/power_hier.rpt
-report_switching_activity -list_not_annotated > ${PROJ_ROOT}/power/outputs/${TOP}/${VARIANT}/activity.rpt
+file mkdir ${PWR_DIR}
+
+report_power > ${PWR_DIR}/power.rpt
+report_power -hierarchy > ${PWR_DIR}/power_hier.rpt
+report_switching_activity -list_not_annotated > ${PWR_DIR}/activity.rpt

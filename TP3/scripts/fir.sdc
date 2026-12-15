@@ -22,15 +22,12 @@ set OUT_LOAD    0.020                            ;# pF, carga que ve la salida
 create_clock -name $CLK_NAME -period $PERIOD [get_ports $CLK_PORT]
 
 # Jitter del PLL mas el skew que el arbol de reloj va a introducir.
-# SIN ESTO la STA de sintesis te da slack positivo y la GLS te falla.
 set_clock_uncertainty -setup $UNCERT_SU [get_clocks $CLK_NAME]
 set_clock_uncertainty -hold  $UNCERT_HD [get_clocks $CLK_NAME]
 
 # En sintesis el reloj es ideal, asi que le damos un slew representativo.
-# En PnR, despues de CTS, esto se reemplaza por set_propagated_clock.
 set_clock_transition $TRAN_IN [get_clocks $CLK_NAME]
 
-# El reloj no se toca: no se bufferea como dato ni se optimiza.
 set_ideal_network -no_propagate [get_ports $CLK_PORT]
 
 #-------------------------------------------------------------------------------

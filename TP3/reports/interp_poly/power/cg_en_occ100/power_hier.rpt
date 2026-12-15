@@ -1,0 +1,16 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+Design : interp_poly_top
+Version: Y-2026.03-SP1
+Date   : Mon Dec 14 20:39:06 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+interp_poly_top                       1.54e-02 9.87e-02 4.92e-05    0.114 100.0
+  u_core (interp_poly)                1.54e-02 9.87e-02 4.92e-05    0.114 100.0
+1
